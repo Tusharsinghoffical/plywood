@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" fill="none">
+  <rect width="800" height="600" fill="#002F32"/>
+  <circle cx="400" cy="300" r="340" fill="#003F40" opacity="0.6"/>
+
+  <!-- Blueprint & Carpentry Workbench Tools -->
+  <g transform="translate(160, 90)">
+    <!-- Workbench Table Surface -->
+    <rect x="0" y="240" width="480" height="40" rx="4" fill="#C9A57A" stroke="#D6B58C" stroke-width="2"/>
+    <rect x="40" y="280" width="30" height="120" fill="#8B5A2B"/>
+    <rect x="410" y="280" width="30" height="120" fill="#8B5A2B"/>
+
+    <!-- Plywood Cut Workpiece clamped on bench -->
+    <rect x="60" y="210" width="220" height="30" fill="#E2C7A3" stroke="#A67C52" stroke-width="2"/>
+
+    <!-- Japanese Hand Saw / Tenon Saw -->
+    <g transform="translate(180, 80) rotate(25)">
+      <!-- Blade with teeth -->
+      <polygon points="0,0 200,-10 200,40 0,40" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="2"/>
+      <path d="M0 40 L10 44 L20 40 L30 44 L40 40 L50 44 L60 40 L70 44 L80 40 L90 44 L100 40 L110 44 L120 40 L130 44 L140 40 L150 44 L160 40 L170 44 L180 40 L190 44 L200 40" stroke="#9CA3AF" stroke-width="2" fill="#E5E7EB"/>
+      <!-- Wooden handle -->
+      <rect x="-80" y="5" width="80" height="28" rx="6" fill="#8B5A2B" stroke="#D6B58C" stroke-width="2"/>
+      <circle cx="-50" cy="19" r="4" fill="#D6B58C"/>
+    </g>
+
+    <!-- Carpentry Try Square (Engineering 90-degree tool) -->
+    <g transform="translate(290, 160)">
+      <rect x="0" y="0" width="28" height="90" fill="#003F40" stroke="#D6B58C" stroke-width="2"/>
+      <rect x="0" y="0" width="140" height="24" fill="#D1D5DB" stroke="#9CA3AF" stroke-width="2"/>
+      <!-- Measurement tick marks -->
+      <line x1="40" y1="0" x2="40" y2="8" stroke="#1F2937" stroke-width="1.5"/>
+      <line x1="60" y1="0" x2="60" y2="8" stroke="#1F2937" stroke-width="1.5"/>
+      <line x1="80" y1="0" x2="80" y2="8" stroke="#1F2937" stroke-width="1.5"/>
+      <line x1="100" y1="0" x2="100" y2="8" stroke="#1F2937" stroke-width="1.5"/>
+      <line x1="120" y1="0" x2="120" y2="8" stroke="#1F2937" stroke-width="1.5"/>
+    </g>
+
+    <!-- Wooden Mallet -->
+    <g transform="translate(60, 120)">
+      <rect x="30" y="0" width="60" height="80" rx="8" fill="#8B5A2B" stroke="#D6B58C" stroke-width="2"/>
+      <rect x="52" y="80" width="16" height="120" rx="6" fill="#C9A57A" stroke="#8B5A2B" stroke-width="2"/>
+    </g>
+  </g>
+
+  <!-- Service Tag -->
+  <g transform="translate(48, 510)">
+    <rect width="320" height="48" rx="8" fill="#1E2525" stroke="#D6B58C" stroke-width="1.5"/>
+    <text x="16" y="24" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#D6B58C">CARPENTRY SERVICES</text>
+    <text x="16" y="38" font-family="system-ui, sans-serif" font-size="10" font-weight="500" fill="#E2C7A3">Craftsmanship for Furniture, Wardrobes &amp; Kitchens</text>
+  </g>
+</svg>

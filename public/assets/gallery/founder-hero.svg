@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 900" width="800" height="900" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#002F32" />
+      <stop offset="60%" stop-color="#003F40" />
+      <stop offset="100%" stop-color="#001F22" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D6B58C" />
+      <stop offset="50%" stop-color="#E2C7A3" />
+      <stop offset="100%" stop-color="#C9A57A" />
+    </linearGradient>
+    <pattern id="woodPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M0 20 Q10 15 20 20 T40 20" stroke="#D6B58C" stroke-width="0.5" fill="none" opacity="0.12" />
+      <path d="M0 35 Q15 30 30 35 T40 35" stroke="#D6B58C" stroke-width="0.5" fill="none" opacity="0.08" />
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="900" fill="url(#bgGrad)" />
+  <rect width="800" height="900" fill="url(#woodPattern)" />
+
+  <!-- Architectural framing border -->
+  <rect x="24" y="24" width="752" height="852" rx="16" stroke="#D6B58C" stroke-width="2" stroke-opacity="0.4" />
+  <rect x="36" y="36" width="728" height="828" rx="12" stroke="#E2C7A3" stroke-width="1" stroke-dasharray="4 4" stroke-opacity="0.3" />
+
+  <!-- Plywood Board Cut Corner Motif -->
+  <polygon points="24,24 84,24 24,84" fill="#D6B58C" opacity="0.25" />
+  <polygon points="776,24 716,24 776,84" fill="#D6B58C" opacity="0.25" />
+
+  <!-- Dignified Founder Silhouette & Trade Representation -->
+  <g transform="translate(400, 420)">
+    <!-- Shadow base -->
+    <ellipse cx="0" cy="240" rx="220" ry="24" fill="#000000" opacity="0.4" />
+
+    <!-- Torso / Blazer silhouette -->
+    <path d="M-170 300 C-160 160, -110 80, -70 50 L-30 180 L30 180 L70 50 C110 80, 160 160, 170 300 Z" fill="#1E2525" stroke="#D6B58C" stroke-width="2" stroke-opacity="0.6"/>
+    <!-- Collar & tie / lapel -->
+    <path d="M-60 60 L0 190 L60 60 L24 60 L0 140 L-24 60 Z" fill="#003F40" stroke="#E2C7A3" stroke-width="1.5" />
+    <polygon points="0,140 12,220 0,260 -12,220" fill="#D6B58C" opacity="0.8"/>
+
+    <!-- Head & Hair silhouette -->
+    <ellipse cx="0" cy="-30" rx="72" ry="90" fill="#E2C7A3" opacity="0.9" />
+    <path d="M-72 -50 C-70 -120, -30 -140, 0 -140 C30 -140, 70 -120, 72 -50 C60 -75, 40 -80, 0 -78 C-40 -80, -60 -75, -72 -50 Z" fill="#1E2525" />
+    <!-- Glasses / specs accent -->
+    <rect x="-48" y="-40" width="36" height="24" rx="4" fill="none" stroke="#003F40" stroke-width="3" />
+    <rect x="12" y="-40" width="36" height="24" rx="4" fill="none" stroke="#003F40" stroke-width="3" />
+    <line x1="-12" y1="-28" x2="12" y2="-28" stroke="#003F40" stroke-width="3" />
+  </g>
+
+  <!-- Plywood sheet carried in scene -->
+  <g transform="translate(110, 520)">
+    <rect x="0" y="0" width="580" height="220" rx="8" fill="#1E2525" stroke="#D6B58C" stroke-width="2" />
+    <!-- Layers -->
+    <rect x="8" y="8" width="564" height="28" rx="2" fill="#D6B58C" />
+    <rect x="8" y="40" width="564" height="28" rx="2" fill="#C9A57A" />
+    <rect x="8" y="72" width="564" height="28" rx="2" fill="#A67C52" />
+    <rect x="8" y="104" width="564" height="28" rx="2" fill="#E2C7A3" />
+    <text x="290" y="80" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700" letter-spacing="4" fill="#003F40">
+      AUTHENTIC PLYDOTCOM WHOLESALE
+    </text>
+    <text x="290" y="170" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" font-weight="900" letter-spacing="1" fill="#F8F5EF">
+      RAKESH PATIL
+    </text>
+    <text x="290" y="198" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" letter-spacing="3" fill="#D6B58C">
+      FOUNDER • PLYDOTCOM PUNE
+    </text>
+  </g>
+
+  <!-- Official verified badge -->
+  <g transform="translate(560, 60)">
+    <rect width="180" height="52" rx="26" fill="#003F40" stroke="#D6B58C" stroke-width="2"/>
+    <circle cx="28" cy="26" r="14" fill="#D6B58C"/>
+    <path d="M22 26 L27 31 L35 21" stroke="#003F40" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="52" y="31" font-family="system-ui, sans-serif" font-size="12" font-weight="800" letter-spacing="1" fill="#F8F5EF">FOUNDER</text>
+  </g>
+</svg>

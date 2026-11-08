@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" width="320" height="120" fill="none">
+  <rect width="320" height="120" rx="10" fill="#FFFFFF"/>
+  <rect x="2" y="2" width="316" height="116" rx="8" stroke="#E2C7A3" stroke-width="1.5"/>
+  <g transform="translate(20, 30)">
+    <!-- ArchidPly Geometric Triangle / A Icon -->
+    <path d="M15 50 L35 12 L55 50 Z" fill="#006837"/>
+    <path d="M25 50 L35 30 L45 50 Z" fill="#FFFFFF"/>
+    <rect x="42" y="32" width="22" height="18" fill="#F37023" />
+    <text x="76" y="36" font-family="'Trebuchet MS', 'Arial Black', sans-serif" font-size="26" font-weight="900" fill="#006837" letter-spacing="1.5">ARCHID<tspan fill="#F37023">PLY</tspan></text>
+    <text x="78" y="52" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#666666" letter-spacing="2">PLYWOOD &amp; LAMINATES</text>
+  </g>
+</svg>

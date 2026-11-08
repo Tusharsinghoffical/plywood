@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" fill="none">
+  <rect width="800" height="600" fill="#002F32"/>
+  <circle cx="400" cy="300" r="340" fill="#003F40" opacity="0.6"/>
+
+  <!-- Precision Hardware: Soft-Close Concealed Hinge & Telescopic Channel -->
+  <g transform="translate(160, 90)">
+    <!-- Telescopic Slide Channel (Dual Rails) -->
+    <g transform="translate(0, 40)">
+      <rect x="20" y="0" width="460" height="28" rx="4" fill="#6B7280" stroke="#E5E7EB" stroke-width="1.5"/>
+      <rect x="60" y="6" width="380" height="16" rx="3" fill="#9CA3AF"/>
+      <!-- Ball bearings -->
+      <circle cx="100" cy="14" r="5" fill="#F3F4F6"/>
+      <circle cx="140" cy="14" r="5" fill="#F3F4F6"/>
+      <circle cx="180" cy="14" r="5" fill="#F3F4F6"/>
+      <circle cx="220" cy="14" r="5" fill="#F3F4F6"/>
+      <circle cx="260" cy="14" r="5" fill="#F3F4F6"/>
+      <circle cx="300" cy="14" r="5" fill="#F3F4F6"/>
+    </g>
+
+    <!-- Soft-Close Concealed Cup Hinge Assembly -->
+    <g transform="translate(100, 120)">
+      <!-- Base Plate -->
+      <rect x="140" y="40" width="160" height="70" rx="8" fill="#9CA3AF" stroke="#E5E7EB" stroke-width="2"/>
+      <circle cx="160" cy="75" r="8" fill="#1F2937"/>
+      <circle cx="280" cy="75" r="8" fill="#1F2937"/>
+      <!-- Screws with Phillips cross -->
+      <path d="M156 75 L164 75 M160 71 L160 79" stroke="#E5E7EB" stroke-width="2"/>
+      <path d="M276 75 L284 75 M280 71 L280 79" stroke="#E5E7EB" stroke-width="2"/>
+
+      <!-- Hinge Arm (Polished Stainless Steel) -->
+      <path d="M120 75 L140 50 L200 50 L220 75 L160 95 Z" fill="#D1D5DB" stroke="#F3F4F6" stroke-width="2"/>
+      <!-- Hydraulic Piston Cylinder -->
+      <rect x="150" y="68" width="45" height="14" rx="3" fill="#D6B58C" stroke="#003F40" stroke-width="1"/>
+
+      <!-- Hinge Cup (inset into door) -->
+      <ellipse cx="60" cy="75" rx="45" ry="38" fill="#4B5563" stroke="#9CA3AF" stroke-width="2"/>
+      <circle cx="60" cy="75" r="28" fill="#1F2937"/>
+      <path d="M60 40 L120 75" stroke="#9CA3AF" stroke-width="12" stroke-linecap="round"/>
+    </g>
+
+    <!-- Architectural Pull Handle (Brass / Gold Finish) -->
+    <g transform="translate(80, 270)">
+      <path d="M60 40 L60 10 L340 10 L340 40" stroke="#D6B58C" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="52" y="36" width="16" height="8" rx="2" fill="#E2C7A3"/>
+      <rect x="332" y="36" width="16" height="8" rx="2" fill="#E2C7A3"/>
+    </g>
+  </g>
+
+  <!-- Spec Tag -->
+  <g transform="translate(48, 510)">
+    <rect width="280" height="48" rx="8" fill="#1E2525" stroke="#D6B58C" stroke-width="1.5"/>
+    <text x="16" y="24" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#D6B58C">HARDWARE SOLUTIONS</text>
+    <text x="16" y="38" font-family="system-ui, sans-serif" font-size="10" font-weight="500" fill="#E2C7A3">Soft-Close Hinges, Channels &amp; Handle Sets</text>
+  </g>
+</svg>

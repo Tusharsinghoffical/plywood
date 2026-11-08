@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" fill="none">
+  <rect width="800" height="600" fill="#002F32"/>
+  <circle cx="400" cy="300" r="340" fill="#003F40" opacity="0.6"/>
+
+  <!-- Solid Core Flush Door with Timber Frame -->
+  <g transform="translate(260, 60)">
+    <!-- Heavy Door Frame -->
+    <rect x="-24" y="-14" width="288" height="428" rx="6" fill="#3E240C" stroke="#D6B58C" stroke-width="2"/>
+    <!-- Door Leaf -->
+    <rect x="0" y="0" width="240" height="400" rx="4" fill="#C9A57A" stroke="#E2C7A3" stroke-width="2"/>
+
+    <!-- Subtle woodgrain -->
+    <line x1="20" y1="20" x2="20" y2="380" stroke="#A67C52" stroke-width="2" opacity="0.4"/>
+    <line x1="60" y1="20" x2="60" y2="380" stroke="#A67C52" stroke-width="2" opacity="0.3"/>
+    <line x1="140" y1="20" x2="140" y2="380" stroke="#A67C52" stroke-width="2" opacity="0.4"/>
+    <line x1="200" y1="20" x2="200" y2="380" stroke="#A67C52" stroke-width="2" opacity="0.3"/>
+
+    <!-- Cutaway revealing kiln-dried solid pine battens -->
+    <g transform="translate(100, 180)">
+      <polygon points="0,0 120,-40 120,120 0,160" fill="#1E2525" stroke="#D6B58C" stroke-width="1.5"/>
+      <!-- Internal Pine Battens -->
+      <line x1="10" y1="20" x2="110" y2="-20" stroke="#D6B58C" stroke-width="12" stroke-linecap="round"/>
+      <line x1="10" y1="60" x2="110" y2="20" stroke="#E2C7A3" stroke-width="12" stroke-linecap="round"/>
+      <line x1="10" y1="100" x2="110" y2="60" stroke="#C9A57A" stroke-width="12" stroke-linecap="round"/>
+      <line x1="10" y1="140" x2="110" y2="100" stroke="#D6B58C" stroke-width="12" stroke-linecap="round"/>
+    </g>
+
+    <!-- Brass Lever Handle with Rosette -->
+    <circle cx="210" cy="210" r="14" fill="#1E2525" stroke="#D6B58C" stroke-width="2"/>
+    <rect x="180" y="204" width="45" height="12" rx="3" fill="#D6B58C"/>
+    <rect x="210" y="235" width="8" height="14" rx="2" fill="#D6B58C"/>
+  </g>
+
+  <!-- Spec Tag -->
+  <g transform="translate(48, 510)">
+    <rect width="280" height="48" rx="8" fill="#1E2525" stroke="#D6B58C" stroke-width="1.5"/>
+    <text x="16" y="24" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#D6B58C">DOORS &amp; FRAMES</text>
+    <text x="16" y="38" font-family="system-ui, sans-serif" font-size="10" font-weight="500" fill="#E2C7A3">Solid Core Flush Doors &amp; Seasoned Timber</text>
+  </g>
+</svg>

@@ -1,0 +1,6 @@
+{
+  "name": "PLYDOTCOM — Wholesale Plywood & Interior Solutions",
+  "description": "Wholesale Plywood, Hardware, Laminates, Veneers & Interior Solutions in Sus Gaon, Pune. Authorised distributor of CenturyPly, ArchidPly, Greenply & Royale Touche.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

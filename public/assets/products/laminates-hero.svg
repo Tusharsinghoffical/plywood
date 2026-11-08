@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" fill="none">
+  <rect width="800" height="600" fill="#002F32"/>
+  <circle cx="400" cy="300" r="340" fill="#003F40" opacity="0.6"/>
+
+  <!-- Fanned Laminate Swatches -->
+  <g transform="translate(180, 80)">
+    <!-- Swatch 1: Deep Walnut -->
+    <g transform="rotate(-18, 200, 420)">
+      <rect x="140" y="40" width="160" height="380" rx="8" fill="#3D2314" stroke="#D6B58C" stroke-width="1.5"/>
+      <line x1="160" y1="40" x2="160" y2="420" stroke="#52321E" stroke-width="2"/>
+      <line x1="220" y1="40" x2="220" y2="420" stroke="#2B160B" stroke-width="3"/>
+      <rect x="156" y="380" width="128" height="24" rx="4" fill="#003F40" opacity="0.9"/>
+      <text x="220" y="396" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" fill="#D6B58C">SMOKED WALNUT</text>
+    </g>
+
+    <!-- Swatch 2: Natural Oak -->
+    <g transform="rotate(-6, 200, 420)">
+      <rect x="140" y="40" width="160" height="380" rx="8" fill="#C9A57A" stroke="#E2C7A3" stroke-width="1.5"/>
+      <path d="M150 100 Q200 80 250 120 T300 100" stroke="#A67C52" stroke-width="1.5" fill="none"/>
+      <path d="M150 200 Q220 180 280 220" stroke="#A67C52" stroke-width="1.5" fill="none"/>
+      <rect x="156" y="380" width="128" height="24" rx="4" fill="#003F40" opacity="0.9"/>
+      <text x="220" y="396" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" fill="#E2C7A3">NATURAL OAK</text>
+    </g>
+
+    <!-- Swatch 3: Royale Touche Matte Charcoal -->
+    <g transform="rotate(8, 200, 420)">
+      <rect x="140" y="40" width="160" height="380" rx="8" fill="#1E2525" stroke="#D6B58C" stroke-width="2"/>
+      <!-- Subtle stone texture -->
+      <circle cx="180" cy="140" r="2" fill="#D6B58C" opacity="0.3"/>
+      <circle cx="260" cy="220" r="2" fill="#D6B58C" opacity="0.3"/>
+      <rect x="156" y="380" width="128" height="24" rx="4" fill="#D6B58C"/>
+      <text x="220" y="396" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" fill="#003F40">MATTE GRAPHITE</text>
+    </g>
+
+    <!-- Swatch 4: Champagne Gold Metallic -->
+    <g transform="rotate(22, 200, 420)">
+      <rect x="140" y="40" width="160" height="380" rx="8" fill="#D6B58C" stroke="#F8F5EF" stroke-width="2"/>
+      <line x1="140" y1="40" x2="300" y2="420" stroke="#F8F5EF" stroke-width="40" opacity="0.2"/>
+      <rect x="156" y="380" width="128" height="24" rx="4" fill="#003F40"/>
+      <text x="220" y="396" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" fill="#D6B58C">CHAMPAGNE METALLIC</text>
+    </g>
+
+    <!-- Swatch Pivot Pin -->
+    <circle cx="220" cy="420" r="18" fill="#1E2525" stroke="#D6B58C" stroke-width="3"/>
+    <circle cx="220" cy="420" r="6" fill="#D6B58C"/>
+  </g>
+
+  <!-- Spec Tag -->
+  <g transform="translate(48, 510)">
+    <rect width="280" height="48" rx="8" fill="#1E2525" stroke="#D6B58C" stroke-width="1.5"/>
+    <text x="16" y="24" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#D6B58C">LAMINATES &amp; VENEERS</text>
+    <text x="16" y="38" font-family="system-ui, sans-serif" font-size="10" font-weight="500" fill="#E2C7A3">1.25mm Architectural &amp; Natural Swatches</text>
+  </g>
+</svg>

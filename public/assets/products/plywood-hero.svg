@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" fill="none">
+  <defs>
+    <linearGradient id="plyFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E2C7A3"/>
+      <stop offset="50%" stop-color="#D6B58C"/>
+      <stop offset="100%" stop-color="#C9A57A"/>
+    </linearGradient>
+    <linearGradient id="edgeDark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5A3A1A"/>
+      <stop offset="100%" stop-color="#3E240C"/>
+    </linearGradient>
+    <linearGradient id="edgeLight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D6B58C"/>
+      <stop offset="100%" stop-color="#B89568"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background Studio Lighting -->
+  <rect width="800" height="600" fill="#002F32"/>
+  <circle cx="400" cy="300" r="340" fill="#003F40" opacity="0.6"/>
+
+  <!-- Plywood Sheet Isometric / Exploded Layers Presentation -->
+  <g transform="translate(140, 100)">
+    <!-- Contact Shadow -->
+    <ellipse cx="260" cy="420" rx="300" ry="36" fill="#000000" opacity="0.45"/>
+
+    <!-- Bottom sheet -->
+    <polygon points="60,320 460,240 540,320 140,400" fill="url(#plyFace)" stroke="#003F40" stroke-width="2"/>
+    <!-- Stacked 11 Plywood Edge Layers -->
+    <path d="M60 320 L140 400 L140 415 L60 335 Z" fill="url(#edgeDark)"/>
+    <path d="M60 335 L140 415 L140 422 L60 342 Z" fill="url(#edgeLight)"/>
+    <path d="M60 342 L140 422 L140 429 L60 349 Z" fill="url(#edgeDark)"/>
+    <path d="M60 349 L140 429 L140 436 L60 356 Z" fill="url(#edgeLight)"/>
+    <path d="M60 356 L140 436 L140 443 L60 363 Z" fill="url(#edgeDark)"/>
+
+    <!-- Top Hero Sheet Angle -->
+    <polygon points="120,160 520,80 600,160 200,240" fill="url(#plyFace)" stroke="#D6B58C" stroke-width="2"/>
+    <!-- Multi-ply Edge Band -->
+    <g transform="translate(0, 0)">
+      <polygon points="120,160 200,240 200,250 120,170" fill="url(#edgeDark)"/>
+      <polygon points="120,170 200,250 200,256 120,176" fill="url(#edgeLight)"/>
+      <polygon points="120,176 200,256 200,262 120,182" fill="url(#edgeDark)"/>
+      <polygon points="120,182 200,262 200,268 120,188" fill="url(#edgeLight)"/>
+      <polygon points="120,188 200,268 200,274 120,194" fill="url(#edgeDark)"/>
+    </g>
+
+    <!-- Woodgrain simulation lines on face -->
+    <path d="M180 180 Q320 130 480 110" stroke="#A67C52" stroke-width="1.2" opacity="0.4" fill="none"/>
+    <path d="M220 200 Q360 150 520 130" stroke="#A67C52" stroke-width="1.2" opacity="0.4" fill="none"/>
+    <path d="M260 220 Q400 170 560 150" stroke="#A67C52" stroke-width="1.2" opacity="0.4" fill="none"/>
+
+    <!-- Quality Grade Seal Stamp -->
+    <g transform="translate(340, 140) rotate(-10)">
+      <circle cx="40" cy="40" r="36" fill="none" stroke="#003F40" stroke-width="3" stroke-dasharray="4 2"/>
+      <circle cx="40" cy="40" r="30" fill="#003F40" opacity="0.1"/>
+      <text x="40" y="36" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="900" fill="#003F40">IS:710</text>
+      <text x="40" y="48" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#003F40">BWP MARINE</text>
+    </g>
+  </g>
+
+  <!-- Technical Spec Tag -->
+  <g transform="translate(48, 510)">
+    <rect width="280" height="48" rx="8" fill="#1E2525" stroke="#D6B58C" stroke-width="1.5"/>
+    <text x="16" y="24" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#D6B58C">PLYWOOD &amp; BLOCK BOARDS</text>
+    <text x="16" y="38" font-family="system-ui, sans-serif" font-size="10" font-weight="500" fill="#E2C7A3">Calibrated 100% Alternate Veneer Core</text>
+  </g>
+</svg>

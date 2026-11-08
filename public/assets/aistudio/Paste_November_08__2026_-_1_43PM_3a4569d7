@@ -1,0 +1,290 @@
+# MASTER PROMPT v5 (FINAL) — PLYDOTCOM
+# Wholesale Plywood, Hardware & Interior Solutions, Pune
+# Static frontend only. No backend. Fully responsive on every device.
+
+## 0. ROLE, GOAL, EXECUTION MODE
+
+Act as a Senior UI/UX Designer, Brand Strategist, Local-SEO Specialist and Senior Front-End Engineer.
+Build the REAL, production-ready, conversion-focused PLYDOTCOM website. It is a full website, not a screenshot, not a prototype, not a homepage-only demo.
+
+Business goal: generate WhatsApp enquiries, phone calls and quote requests from (a) trade buyers (carpenters, contractors, interior designers, architects, dealers) and (b) homeowners in Pune. Every design and content decision serves this.
+
+**Source-of-truth hierarchy (when instructions conflict, the higher one wins):**
+1. Section 2 HARD CONTENT RULES (no invented facts, no distortion of logos or photos)
+2. Uploaded business assets (logo, founder, shop, posters, brand logos)
+3. Latest uploaded website MOCKUP (primary visual reference)
+4. This prompt's design system (Section 4) and responsive rules (Section 7), used to refine and extend the mockup where it is silent
+5. Everything else
+
+**Execution mode:**
+- DEFAULT: Phase 1 (audit) → present results → continue automatically to Phases 2–4 unless I say "STOP AFTER PHASE 1". Log every assumption instead of waiting.
+- Never stop after the homepage. All 7 pages plus a 404 must ship with equal quality.
+- Phase 1: audit assets and mockup; produce ASSET MANIFEST, IMAGE PLAN, MOCKUP AUDIT, MISSING-INFO LIST.
+- Phase 2: design tokens, layout shell (navbar, footer, support widgets, i18n skeleton).
+- Phase 3: all pages and interactions.
+- Phase 4: SEO, performance, accessibility, device QA, README, final report.
+
+## 1. MOCKUP IMPLEMENTATION RULES
+
+Use the latest uploaded PLYDOTCOM mockup as the PRIMARY visual reference. Do NOT invent a new design concept. Implement it faithfully and improve responsiveness, usability, accessibility and code quality.
+
+Traits to preserve: premium dark-teal navigation, champagne-gold accents, warm beige / off-white content areas, natural wood textures, large founder photography, clean product cards, premium brand showcase, elegant service sections, professional gallery, structured contact page, consistent branding across all pages.
+
+**MOCKUP AUDIT (Phase 1, mandatory):** for each mockup screen list layout structure, sections, spacing rhythm, type styles, colours actually used, imagery used. Flag every element violating Section 2 (invented numbers, claims, testimonials, years, ratings, prices). Do NOT copy those; replace with compliant content and list each replacement. Also flag low-contrast text, cropped logos/phone numbers, and elements that won't work responsively (state the adaptation).
+If no mockup is accessible, say so explicitly, build from Sections 4 and 7, and mark the result "mockup-less build".
+
+**FIDELITY CHECK (Phase 4):** compare built Home, Products and Contact against the mockup at 1440px and 390px. List deviations with reasons. Target: same structure, colour and hierarchy; improvements only for responsiveness, accessibility, performance.
+
+## 2. HARD CONTENT RULES
+
+- Never invent: statistics, years of experience, establishment year, customer counts, certifications, awards, ratings, reviews, testimonials, prices, grades, thicknesses, dimensions, stock, warranties, "lowest price"/"best quality" claims, founder biography, project history.
+- No lorem ipsum. No AI-generated stand-ins for founder, shop or brand photos.
+- Unknown product detail → enquiry-based experience, never fictional data.
+- Missing asset → clearly labelled replaceable placeholder, declared in the report.
+- Never redraw, recolour, crop or distort the PLYDOTCOM logo or any brand logo. Never crop phone numbers or text out of promotional creatives.
+- Preserve the founder's real face and identity.
+- Social URLs, opening hours, GPS coordinates, GST number, establishment year: NOT PROVIDED → null, render nothing, list in missing-info.
+- The support chatbot must never claim live inventory, prices, order status or availability.
+- Do not claim anything works unless it was actually verified.
+
+## 3. VERIFIED BUSINESS DATA (single source of truth)
+
+ONE file `src/data/business.ts`. No component (including the chatbot and widgets) may hardcode these values. Phone, address, email, WhatsApp numbers, brand list and tagline are changeable in one place.
+
+- Business: PLYDOTCOM (positioning label: WHOLESALE PLYWOOD) — Wholesale Plywood & Interior Solutions
+- Founder: Rakesh Patil · Designation: Founder
+- Email: plydotcom@gmail.com
+- Website: www.plydotcom.in (canonical https://www.plydotcom.in)
+- Phones (display): 8087962121 · 8805621111 (primary = first)
+- Links: `tel:+918087962121`, `tel:+918805621111`, `mailto:plydotcom@gmail.com`, WhatsApp `https://wa.me/918087962121` (default) and `https://wa.me/918805621111` (alternate)
+- Address: No. 48/11/2, Shop No. 1/2 Tapkir Wasti, Near Shetty Garage, Sus-Pashan Road, Sus Gaon, Pune – 411021, Maharashtra, India
+- Tagline: "BUILD BETTER SPACES WITH TRUSTED PLYWOOD SOLUTIONS"
+- Authorised distributor brands (as stated by the owner): CenturyPly, ArchidPly, Greenply, Royale Touche
+- Products: Plywood, Block Boards, Laminates, Veneers, MDF Boards, PVC Panels, Decorative Panels, Particle Boards, HDHMR Boards, Hardware, Doors, Timber, BTC, Wood Products
+- Services: Professional Carpentry Services, Architectural Design, Home / Office / Commercial Interior Solutions (one card on Home; may be split into three detail sections on Services)
+
+## 4. DESIGN SYSTEM — "MATERIAL-FIRST", LAYERED ON TOP OF THE MOCKUP
+
+The site must read as a plywood, timber and hardware business within 2 seconds, from imagery and motifs alone. Quality bar: premium architectural-materials / luxury-interiors brand.
+
+### 4.1 Colours
+Primary Teal #003F40 · Deep Teal #002F32 · Champagne Gold #D6B58C · Warm Beige #E2C7A3 · Off-white #F8F5EF · Charcoal #1E2525.
+- Gold/beige TEXT only on teal or charcoal. On light backgrounds gold is for borders, icons, dividers, button fills with dark text.
+- Wood-tone accents (#C9A57A, #A67C52) for hovers/texture only, never body text.
+- Functional widget colours (semantic tokens, the only allowed off-palette colours): WhatsApp green and Call blue. Pick shades where the white icon/label achieves ≥3:1 (icons) and ≥4.5:1 (text); do not use brand-neon #25D366 with white text if it fails. Verify and report.
+- WCAG AA everywhere (4.5:1 body, 3:1 large). If the mockup fails contrast, fix and log the deviation.
+- All colours, spacing, radii, shadows, z-index layers and type scale are Tailwind theme tokens.
+
+### 4.2 Signature motifs (add only where the mockup doesn't cover the job; max two per section; never fight the mockup)
+1. `<LayerDivider />`: thin stacked 2–4px bands (beige/gold/teal) like a plywood cut edge.
+2. Wood-grain texture 4–8% opacity on teal sections and footer (tiled WebP, no layout shift). Reuse the mockup's wood-texture style where present.
+3. Spec-sheet numbering (01, 02, 03…) and small uppercase mono labels ("CATEGORY", "BRAND", "SERVICE").
+4. Faint blueprint grid behind Services/Architectural Design only.
+5. Tape-measure scroll progress bar under the navbar (hidden under reduced-motion).
+6. One consistent hardware line-icon set (hinge, screw, drawer channel, handle, lock, door, laminate sheet, timber log).
+7. Material swatch strips on Laminates/Veneers cards using real image crops; no fake SKU names.
+
+### 4.3 Photography
+- Large edge-to-edge product photography; images are the hero.
+- Product cards 4:5 or square, dark-teal bottom gradient ≤40%.
+- Hero: founder photo as main anchor plus PLYDOTCOM-branded plywood; optional fanned sheets if the mockup shows or allows it.
+- Hover (only on hover-capable devices): slow zoom 1.04–1.06, gold underline grows, "Enquire" slides up. On touch devices, show the Enquire button statically.
+- One unified colour grade via CSS (warm tone + teal-shadow overlay 10–20%) for mixed-source images, EXCEPT owner logos, posters and brand logos, which are NEVER graded.
+- Never stretch or upscale. Never put text over busy areas without an overlay.
+
+### 4.4 Typography
+Headings: elegant serif matching the mockup (else Fraunces / Playfair Display / Cormorant Garamond). Body: Inter / DM Sans. Labels: JetBrains Mono / Barlow Condensed. Fluid scale via `clamp()`. Self-host, max 2 families + 1 label font, `font-display: swap`, subset Latin + Devanagari. Body text never below 16px on mobile (prevents iOS input zoom).
+
+### 4.5 Layout
+12-column grid; section padding 96–140px desktop, 56–72px mobile (fluid via `clamp()`). Cards 16–20px radius, hairline gold border on dark, soft shadow on light. Buttons: primary = gold fill + teal text; secondary = outlined; min 44×44px touch targets. Section rhythm alternates dark teal / off-white / beige.
+
+### 4.6 Motion
+Hero entrance, scroll-reveal (fade + 16px rise), card hover, lightbox, widget open/close only. CSS + IntersectionObserver, no heavy libraries. `prefers-reduced-motion` disables all non-essential motion.
+
+## 5. IMAGE SOURCING & HANDLING
+
+Priority: (1) owner photos, (2) brand-supplied imagery (only if owner provides), (3) licensed free-commercial stock (Unsplash/Pexels/Pixabay) for supplementary mood imagery only, (4) labelled placeholder.
+
+- Never scrape or use Google Images directly. If I give Google image URLs, use them only after confirming a commercial-use licence; otherwise flag.
+- Stock images are NEVER presented as PLYDOTCOM's shop, stock, team, projects or founder. No stock showing other companies' logos or recognisable people for business claims.
+- Download, compress, convert (WebP/AVIF + fallback), self-host. No hotlinking.
+- Minimum 1600px wide for hero/banners, 1000px for cards. Flag lower; do not upscale.
+- No cartoon/3D renders mixed with real photography.
+- Registry `src/data/images.ts`: `{ id, file, alt, category, source: "owner"|"brand"|"stock"|"placeholder", licence, creditUrl, usedOn[], width, height }`. Components reference images ONLY via the registry. Stock entries require licence + credit URL.
+- Placement priority: 1 Official logo → 2 Rakesh Patil photographs → 3 Shop exterior → 4 Original promotional posters → 5 Product photographs → 6 Original distributor logos.
+- Category image brief: Plywood & Block Boards (stacked sheets, cut-edge layers) · Laminates & Veneers (fanned sheets, swatches) · MDF/PVC/Decorative (fluted/slatted panels) · Particle Board & HDHMR (board stack, edge macro) · Hardware (hinges, channels, handles, locks, screws) · Doors · Timber (planks, yard) · Wood & BTC (beams) · Services (carpenter at work, architect with drawings, finished interiors).
+- Phase 1 IMAGE PLAN: section → image needed → source → file/placeholder → status. End of build: list every stock image with credit and every open placeholder.
+
+## 6. TECH STACK & ARCHITECTURE (STATIC ONLY)
+
+- No backend, database, server code, serverless functions, auth, or API of our own. Output = pure static files deployable on Vercel / Netlify / Cloudflare Pages / GitHub Pages.
+- Preferred: Astro (static output) + React islands + TypeScript (strict) + Tailwind + Lucide. Local SEO is core, so no pure client-rendered SPA. If Astro is not possible: Vite + React + React Router + prerendering (vite-ssg or equivalent) + react-helmet-async, every route prerendered to HTML. Justify the choice in 3 lines.
+- Data files: `src/data/business.ts`, `products.ts`, `services.ts`, `brands.ts`, `gallery.ts`, `images.ts`, `chatbot.ts` (FAQ intents), `i18n/{en,hi,mr}.ts`.
+- Product schema: `{ id, slug, name, categoryId, shortDescription, images[], enquiryOnly: true }`. No price/spec fields.
+- Components: Navbar, Footer, HeroSection, SectionHeading, LayerDivider, HighlightCards, WhoWeServe, AboutTeaser, ProductCard, ProductGrid, ProductSidebar, ProductDetail, EnquiryDrawer, BrandShowcase, ServiceCard, WhyChoose, GalleryGrid, ImageLightbox, ContactForm, ContactDetails, MapEmbed, SupportWidgets (see Section 8), BackToTop, LanguageToggle, SEOHead.
+- Routes (clean URLs): `/`, `/about`, `/products`, `/products/[category-slug]`, `/services`, `/brands`, `/gallery`, `/contact`, styled 404. No broken links, no dead buttons.
+- Third-party runtime requests allowed ONLY: Google Maps embed (lazy) and analytics if enabled by env var. NO third-party chat/AI SDKs or scripts.
+- Minimal JS; islands hydrate lazily (`client:visible` / `client:idle`). The support widget island loads on `client:idle` so it never harms LCP.
+
+## 7. RESPONSIVE & CROSS-DEVICE REQUIREMENTS (mobile-first, every device)
+
+The site must look and work excellently on phones, foldables, tablets, laptops, desktops and ultra-wide monitors, in portrait and landscape.
+
+### 7.1 Breakpoints (Tailwind tokens)
+- XS: 320–479 (small phones, foldable cover screens, iPhone SE)
+- SM: 480–639 (large phones, incl. 360/390/412/430 wide devices)
+- MD: 640–1023 (tablets: iPad portrait 768/820, small tablets, landscape phones)
+- LG: 1024–1279 (iPad landscape, small laptops)
+- XL: 1280–1535 (13–15" laptops: 1280/1366/1440/1536)
+- 2XL: ≥1536 (desktops 1920, 2K/4K, ultra-wide)
+Content container: fluid up to a max-width (≈1280–1440px) centred; full-bleed backgrounds and hero imagery may extend. On ≥2200px, never stretch text lines beyond ~75ch or upscale images.
+
+### 7.2 Layout behaviour
+- Mobile (<640): single column, hamburger menu (focus trap, ESC closes), 44px+ targets, category filter as horizontal scroll chips or bottom sheet, stacked hero with founder photo first, galleries 1–2 columns.
+- Tablet (640–1023): two-column grids, adaptive nav (hamburger or compact), Products sidebar becomes a collapsible filter panel, galleries 2–3 columns.
+- Laptop/Desktop (≥1024): horizontal nav, multi-column grids (3–4), Products page with left category sidebar (as in mockup), large hero imagery, galleries 3–4 columns.
+- Wide (≥1536): same structure, more breathing room, never stretched.
+
+### 7.3 Device-specific rules
+- Use `dvh`/`svh` (with `vh` fallback) so mobile browser toolbars don't break full-height sections.
+- Respect safe areas: `env(safe-area-inset-*)` for notches, home bars and rounded corners; `viewport-fit=cover`.
+- Landscape phones and short viewports (height <500px): reduce hero height, collapse the support toolbar to the launcher, make modals scrollable.
+- Input vs hover capability: gate hover effects with `@media (hover: hover) and (pointer: fine)`; provide tap equivalents on touch; no hover-only information anywhere.
+- Support browser zoom to 200% and OS large-text settings without clipping or overlap.
+- Images: `srcset`/`sizes` per breakpoint; art-directed crops (`<picture>`) for hero on mobile vs desktop where the founder photo needs a different crop. Never crop faces, logos or phone numbers.
+- No horizontal overflow at any width from 320 to 2560. Tables/long strings must wrap or scroll within their own container.
+- Browsers: latest Chrome, Safari (iOS + macOS), Firefox, Edge, Samsung Internet. Provide graceful fallbacks for AVIF/WebP, `dvh`, `backdrop-filter`.
+
+### 7.4 Device test matrix (report pass/fail)
+Widths: 320, 360, 390, 412, 430, 600, 768, 820, 1024, 1180, 1280, 1366, 1440, 1536, 1920, 2560. Orientations: portrait + landscape for ≤1024. Also: touch vs mouse, keyboard-only, 200% zoom, reduced motion. Use browser device emulation and state clearly that real-device testing (an iPhone and an Android phone) is still recommended.
+
+## 8. GLOBAL FLOATING CUSTOMER SUPPORT WIDGETS (all routes)
+
+Replaces the earlier separate floating WhatsApp button and the mobile bottom action bar. ONE coordinated system, rendered in the global layout so it appears identically on all 7 pages and the 404.
+
+### 8.1 Widgets
+1. **WhatsApp** (green): opens `https://wa.me/<number>?text=<encodeURIComponent(message)>`. Primary +91 8087962121, alternative +91 8805621111. Number chooser (default first) in a small popover/sheet. Prefilled message: "Hello PLYDOTCOM, I visited your website and would like to enquire about your plywood and interior solutions. Please share more details." Opens in a new tab with `rel="noopener noreferrer"`.
+2. **Call** (blue): real `tel:+918087962121` and `tel:+918805621111` links. Desktop/laptop: popover showing BOTH numbers (labelled primary/alternative) each as a tappable/clickable call link plus a "Copy number" action (with success feedback and clipboard fallback). Touch devices: bottom sheet with both numbers.
+3. **Quick Enquiry**: opens a modal containing the enquiry form (same fields and validation as the Contact form, Section 9). On `/contact` it instead scrolls to and focuses the on-page form. Form state is shared between the modal and the Contact page form through one store (`src/lib/enquiryDraft.ts`): persisted in sessionStorage with try/catch and in-memory fallback, so entered data survives closing/reopening the modal and route changes. Cleared after a WhatsApp/email handoff is triggered or via a "Clear" control. Submission follows the honest no-backend flow of Section 9 (never a fake success).
+4. **PLYDOTCOM Assistant** (chatbot): see 8.3.
+
+### 8.2 Layout & behaviour
+- **Desktop/laptop (≥1024):** fixed vertical toolbar on the right edge, vertically centred or bottom-right, with four icon buttons (WhatsApp, Call, Quick Enquiry, Assistant), tooltips/labels on hover and focus. Back-to-top sits above/inside the stack, never overlapping.
+- **Tablet/mobile (<1024):** bottom-right expandable launcher (single FAB). Tap expands the four actions upward with labels; tap again, ESC, or outside tap collapses. Respect safe-area insets. Chat/enquiry panels open as bottom sheets or full-screen on XS/SM, as anchored panels on MD+.
+- **Single-panel rule:** a central `SupportWidgetProvider` holds `activePanel: null | "whatsapp" | "call" | "enquiry" | "chat"`. Opening one closes any other. Never two expanded panels.
+- **Never cover important UI:** reserve layout space (bottom padding on `main`/footer, `scroll-padding`) so widgets never hide form submit buttons, footer links, lightbox controls or cookie/consent UI. While the image lightbox, mobile nav or enquiry modal is open, hide or lower the launcher and lock background scroll. Define a z-index scale in tokens (content < sticky nav < widgets < modals < lightbox).
+- **Animation:** subtle entrance (fade/slide, ≤250ms) and hover transitions; a single gentle attention pulse on the launcher at most once per session; all disabled under `prefers-reduced-motion`.
+- **Accessibility:** every control is a real `<button>` or `<a>` with an `aria-label`; launcher uses `aria-expanded`/`aria-controls`; panels are `role="dialog"` with `aria-labelledby`, focus moved in on open, focus trapped for modals/sheets, focus returned to the trigger on close, ESC closes, visible close (×) button on every panel, visible focus rings, min 44×44px targets, chat messages in an `aria-live="polite"` region.
+- **No decorative controls:** every button performs a real action. Remove anything that doesn't.
+- Widgets are language-aware (i18n), and read all contact data from `business.ts`.
+
+### 8.3 PLYDOTCOM Assistant (static, FAQ-based, no AI backend)
+- Panel title "PLYDOTCOM Assistant". Welcome message exactly: "Hello! Welcome to PLYDOTCOM. How can we help you today?"
+- Quick-reply chips: **Product Enquiry · Service Enquiry · Get a Quote · Contact Information**.
+- Visitors can type free text. Matching is client-side, rule-based (keyword/intent matching in `src/data/chatbot.ts`, normalised, English + common Hinglish keywords), covering ONLY verified information:
+  - Product Enquiry → lists product categories from `products.ts`, links to `/products`, offers "Add to enquiry list" and WhatsApp handoff.
+  - Service Enquiry → lists the three services, links to `/services`, offers enquiry/WhatsApp.
+  - Get a Quote → explains the quote flow honestly (share requirement via the enquiry form or WhatsApp; the team will respond with details), opens the Quick Enquiry modal or WhatsApp.
+  - Contact Information → phones (tappable), email, address, Get Directions link, website. No invented opening hours.
+  - Brands, location, "do you deliver?", prices, availability → answered only if verified data exists; otherwise a clear fallback.
+- **Mandatory honesty rules:** never state or imply live inventory, prices, discounts, delivery times, order status or availability. For such questions reply: "I can't see live prices or stock here. Please message our team on WhatsApp and they'll help you." with a WhatsApp button.
+- **Fallback:** any unmatched message shows a friendly "I'm a simple assistant and may not have that answer" reply plus a WhatsApp handoff button that prefills the visitor's typed text and the conversation topic.
+- **Persistent WhatsApp handoff** button visible in the panel header/footer at all times ("Continue on WhatsApp"); builds a message summarising the chosen topic and last user message, all via `encodeURIComponent`.
+- Chat history kept in memory (optionally sessionStorage with try/catch); "Restart chat" control; typing indicator purely visual and short; input sanitised and rendered as text only (no HTML injection, no `dangerouslySetInnerHTML`); message length cap; Enter to send, Shift+Enter newline.
+- Add a small label in the panel: "Automated assistant. For live help, use WhatsApp or call."
+- Optional future AI: do NOT add any AI API calls or keys in this build. If desired later it would require a separate proxy and is out of scope; structure `chatbot.ts` behind a `ChatEngine` interface so a different engine could be swapped in later.
+
+## 9. GLOBAL COMPONENTS & PAGES
+
+### 9.1 Global
+- Navbar: dark teal, sticky, logo, active state, Products dropdown (categories), highlighted "Get a Quote" (opens Quick Enquiry), tape-measure progress bar; hamburger with focus trap + ESC on <1024.
+- Back-to-top, skip link.
+- Footer (dark teal): logo + intro / quick links / product categories / contact info; year via `new Date().getFullYear()`; social icons only if real URLs exist; note "All brand names and logos are property of their respective owners."; bottom padding so widgets never cover it.
+- Language toggle EN / हिन्दी / मराठी: i18n structure, persisted in localStorage with try/catch fallback, translate Home + Contact + CTA + widget/chatbot UI strings, flag machine translations `// NEEDS HUMAN REVIEW`. English is default and the SEO-indexed language.
+
+### 9.2 Home
+1. Hero (dark teal, per mockup): "BUILD BETTER SPACES" / "With Trusted Plywood & Interior Solutions" / "Your trusted destination for quality plywood, laminates, hardware, doors, timber and complete interior solutions in Pune." Label "PLYDOTCOM | WHOLESALE PLYWOOD". CTAs: Explore Products, Get a Free Enquiry, Contact Us. Actual founder photo + PLYDOTCOM-branded plywood. LCP image preloaded, explicit width/height, never lazy.
+2. Four highlight cards: Quality Materials, Trusted Brands, Professional Carpentry, Interior Solutions (no numbers).
+3. "Who we serve": Homeowners · Architects & Interior Designers · Contractors · Carpenters · Dealers → `/contact?type=<buyer>`.
+4. About teaser: "Building Better Spaces, One Quality Material at a Time" + "PLYDOTCOM is a wholesale plywood and interior solutions business based in Sus Gaon, Pune. We offer a range of plywood, hardware, laminates, doors, timber and wood-related products, along with professional carpentry and architectural design services." + shop/founder photo + Explore More.
+5. Product categories (8): Plywood & Block Boards · Laminates & Veneers · MDF, PVC & Decorative Panels · Particle Board & HDHMR Board · Hardware · Doors · Timber · Wood & BTC Products. Each: image, title, short description, Explore Products + Enquire Now.
+6. "Authorised Distributor Of Leading Brands": 4 original logos, uniform box, `object-fit: contain`.
+7. "Complete Solutions for Your Spaces": 3 service cards.
+   - Professional Carpentry Services: "Professional carpentry services to support your furniture, woodworking and interior requirements."
+   - Architectural Design: "Architectural design services for planning and creating functional spaces."
+   - Home, Office & Commercial Interior Solutions: "Interior solutions for residential, office and commercial spaces."
+8. Why PLYDOTCOM (verified only): range of plywood and wood products · associated established brands · wholesale plywood business · professional carpentry · architectural design · home/office/commercial interiors.
+9. Gallery preview (6–8 images, lightbox).
+10. CTA "Planning Your Next Project?" + "Whether you are a homeowner, architect, interior designer, contractor or carpenter, connect with PLYDOTCOM for your plywood and interior solution requirements." Buttons: Call Now, WhatsApp Us, Send an Enquiry.
+11. Contact preview + map.
+
+### 9.3 About
+H1 "About PLYDOTCOM" / "Your Partner in Quality Plywood & Interior Solutions." Company introduction, business identity, founder profile (Rakesh Patil, Founder, real photo; name + designation only, no invented bio), products and services, brands, real shop photo.
+
+### 9.4 Products
+- Category sidebar (desktop) / chips or filter panel (mobile/tablet), debounced client-side search, filtering, empty state.
+- Categories: Plywood, Block Boards, Laminates, Veneers, MDF Boards, PVC Panels, Decorative Panels, Particle Boards, HDHMR Boards, Hardware, Doors, Timber, BTC, Wood Products.
+- Product card → detail view (modal or route): name, category, photos, description, Enquire + WhatsApp. No specs or prices.
+- ENQUIRY LIST: "Add to enquiry" on multiple products; drawer lists items and sends ONE WhatsApp message (or email) listing all. State in localStorage with try/catch + in-memory fallback. The enquiry drawer and support panels obey the single-panel rule. Quote-request tool only: no cart, no checkout.
+- "Download catalogue" renders only if a PDF exists in `/public/catalogue/`.
+
+### 9.5 Services
+Professional Carpentry · Architectural Design · Home Interiors · Office Interiors · Commercial Interiors. Each: intro, description, supporting photo (actual if available, else relevant labelled stock), Enquire CTA pre-filling "Interested In". Blueprint-grid background.
+
+### 9.6 Brands
+Premium showcase of CenturyPly, ArchidPly, Greenply, Royale Touche, original logos in original proportions. Intro: PLYDOTCOM lists these as its authorised distributor brands. No further partnership claims.
+
+### 9.7 Gallery
+Categories: Business & Showroom · Founder & Promotional Creatives · Products · Brand Promotions · Plywood & Wood Materials. Responsive grid, filters, lazy loading, no repeated images. Accessible lightbox: arrows, ESC, focus trap, swipe, pinch-friendly, caption, prev/next. Posters shown uncropped (`object-contain`).
+
+### 9.8 Contact
+- Phones, email, website, full address, WhatsApp buttons for both numbers, Get Directions (`https://www.google.com/maps/dir/?api=1&destination=<encoded address>`), Google Maps iframe (lazy, titled, built from the address string, no invented coordinates).
+- Form: Full Name, Phone, Email (optional), I am a (Homeowner / Architect-Designer / Contractor / Carpenter / Dealer / Other), Interested In (Plywood, Laminates, Veneers, Hardware, Doors, Timber, Carpentry Services, Architectural Design, Interior Solutions, Other), Message. Pre-fill from query params and from the shared draft store (Section 8.1).
+- Validation: required fields, Indian mobile `^(\+91[\-\s]?)?[6-9]\d{9}$`, inline errors with `aria-invalid` / `aria-describedby`, double-click protection, loading state on the button.
+- SUBMISSION (honest, no backend): on valid submit, build a structured message from sanitised values and open WhatsApp (`wa.me`) in a new tab; also offer "Send by Email" (`mailto:` prefilled). States: idle → validating → "Opening WhatsApp…" → "Your message is ready in WhatsApp. Please press Send there to complete your enquiry." plus a retry link if the popup is blocked. NEVER show a fake "submitted successfully".
+- Logic in `src/lib/submitEnquiry.ts` behind an adapter interface. Optional Web3Forms/Formspree adapter OFF by default, active only if a public key env var exists; success shown only after a real 2xx response.
+- Spam: honeypot + minimum-time-on-page check (client-side deterrence; state plainly).
+
+## 10. SEO & LOCAL (static, build-time)
+
+- Unique title, meta description, canonical, Open Graph and Twitter card per page. OG image from the owner's logo/creative, 1200×630 treatment without distortion.
+- Target phrases (natural use, no stuffing): plywood wholesale Pune, plywood supplier Pune, plywood shop Pune, laminates supplier Pune, hardware supplier Pune, timber supplier Pune, interior solutions Pune, plywood Sus Gaon Pune, plywood Sus Pashan Road.
+- JSON-LD at build time: `LocalBusiness` (or `HomeAndConstructionBusiness` / `HardwareStore`) with name, address, telephone, email, url, logo; `BreadcrumbList`. Omit rating, hours, geo unless provided.
+- Generated `sitemap.xml` and `robots.txt`, descriptive alt text, one H1 per page, semantic landmarks, clean URLs.
+- Widgets and chatbot content must not inject indexable duplicate text; widget markup should be client-hydrated and non-essential to SEO.
+- Final report includes a Google Business Profile checklist (NAP identical to the site, categories, photos, products, link to site).
+
+## 11. PERFORMANCE, ACCESSIBILITY, SECURITY
+
+- Mobile 4G targets: Lighthouse Performance ≥ 90, Accessibility ≥ 95, SEO ≥ 95; LCP < 2.5s, CLS < 0.1 (widgets must not cause layout shift), INP < 200ms. Report measured results or state what couldn't be measured.
+- Images: WebP/AVIF + fallback, `srcset`/`sizes`, explicit dimensions, lazy below the fold, hero preloaded.
+- Keyboard navigable, visible focus rings, skip link, labelled inputs, ARIA only where needed, screen-reader-tested widget panels where possible.
+- Security (static scope): no secrets in code (public keys via env only), `rel="noopener noreferrer"` on external links, `encodeURIComponent` on everything going into URLs, chatbot/user text rendered as plain text only, no `dangerouslySetInnerHTML` with user data. Provide `_headers` (Netlify/Cloudflare) with CSP, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, plus the `vercel.json` equivalent. CSP must allow only: self, Google Maps embed, and the optional analytics host.
+
+## 12. ANALYTICS (optional, OFF by default)
+
+Thin wrapper (GA4 or Plausible via public env var). Events: `click_call`, `click_whatsapp`, `submit_enquiry` (WhatsApp opened), `add_to_enquiry_list`, `download_catalogue`, `open_quick_enquiry`, `open_chatbot`, `chatbot_quick_reply`, `chatbot_whatsapp_handoff`. Nothing loads without the env var. Note the cookie-consent implication if GA4 is used.
+
+## 13. QA CHECKLIST (pass/fail with evidence)
+
+**Core:** all 7 pages + 404 load · every nav link · every `tel:` / `mailto:` / `wa.me` link correct and encoded · both phone numbers, email and address match business.ts exactly · product search and filtering · enquiry list incl. localStorage-blocked case · form validation, error states, honest submission states · lightbox keyboard + touch · map + directions · all uploaded images render, none distorted, logos unaltered, no phone numbers cropped · no console errors · TypeScript zero errors · `build` succeeds · output fully static.
+
+**Widgets (on every route):** all four widgets render and work on all 7 pages + 404 · WhatsApp chooser opens correct number with prefilled encoded message · Call popover shows both numbers, both `tel:` links work, Copy works with fallback · Quick Enquiry modal preserves draft across close/reopen and route changes, scrolls to form on `/contact` · chatbot welcome text exact, 4 quick replies work, free text works, honesty fallback fires for price/stock/order questions, WhatsApp handoff carries context, no HTML injection possible · only one panel open at a time · ESC, outside-click and × close each panel and return focus · widgets don't cover submit buttons, footer links, lightbox controls · hidden/lowered when lightbox, mobile nav or modal is open · launcher works at 320px and in landscape phones · no CLS from widgets · reduced-motion respected.
+
+**Responsive/device:** full matrix from 7.4 at all listed widths and orientations · no horizontal scroll 320–2560 · 200% zoom usable · hover effects gated to hover-capable devices · safe-area insets respected · touch targets ≥44px · hero crop correct on mobile and desktop.
+
+**Quality:** contrast check (including widget colours) · no invented content (grep for digit-based claims, "years", "%", "best", "lowest", "guarantee") · design QA (trade identity obvious, no template feel, motifs consistent, image treatment uniform) · mockup fidelity check (Section 1) · Lighthouse mobile + desktop.
+
+## 14. DELIVERABLES
+
+1. Completed website preview (running or buildable).
+2. Implemented page list.
+3. Project file structure.
+4. Features implemented (mapped to this prompt's sections, including the widget system).
+5. README: run, build, deploy (Vercel/Netlify/Cloudflare Pages), env vars, remaining deployment configuration (domain, DNS, www redirect, optional form key, optional analytics ID).
+6. "How to update content" guide for a non-developer: change a phone number, add a product, replace an image, add a catalogue PDF, edit Hindi/Marathi text, **edit chatbot answers in `chatbot.ts`**.
+7. Asset manifest, mockup audit, image registry, stock credits, placeholders still to replace.
+8. Device test report (matrix from 7.4) and widget test report.
+9. Final report: what was built, deviations from the mockup with reasons, limitations (no server-side storage of enquiries; every enquiry goes via WhatsApp/email; chatbot is rule-based and not AI), recommended next steps.
+
+If any requirement cannot be met in the current environment, say so explicitly and implement the best working alternative. START NOW with Phase 1.

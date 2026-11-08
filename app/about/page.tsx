@@ -1,0 +1,210 @@
+"use client";
+
+import React, { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ShieldCheck, Award, MapPin, Phone, Mail, ArrowRight, CheckCircle2, UserCheck } from "lucide-react";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import SupportWidgets, { ActivePanel } from "@/components/SupportWidgets";
+import BackToTop from "@/components/BackToTop";
+import LayerDivider from "@/components/LayerDivider";
+import { BUSINESS } from "@/data/business";
+import { BRANDS } from "@/data/brands";
+import { Locale } from "@/data/i18n";
+import { saveEnquiryDraft } from "@/lib/enquiryDraft";
+
+export default function AboutPage() {
+  const [currentLocale, setCurrentLocale] = useState<Locale>("en");
+  const [activePanel, setActivePanel] = useState<ActivePanel>(null);
+
+  const openEnquiry = (prefill?: string) => {
+    if (prefill) saveEnquiryDraft({ interestedIn: prefill });
+    setActivePanel("enquiry");
+  };
+
+  return (
+    <div className="min-h-screen bg-[#F8F5EF] text-[#1E2525] flex flex-col font-sans selection:bg-[#D6B58C] selection:text-[#003F40]">
+      <Navbar
+        currentLocale={currentLocale}
+        onLocaleChange={setCurrentLocale}
+        onOpenQuickEnquiry={() => openEnquiry()}
+      />
+
+      <main className="flex-1">
+        {/* Hero Header */}
+        <section className="bg-[#002F32] text-[#F8F5EF] py-14 lg:py-20 border-b border-[#D6B58C]/25 relative">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+            <span className="text-xs font-mono font-bold tracking-widest text-[#D6B58C] uppercase bg-[#003F40] px-3 py-1 rounded-full border border-[#D6B58C]/30">
+              WHOLESALE BUSINESS PROFILE
+            </span>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black text-white leading-tight">
+              About PLYDOTCOM
+            </h1>
+            <p className="text-lg sm:text-xl font-serif text-[#D6B58C]">
+              Your Partner in Quality Plywood &amp; Interior Solutions
+            </p>
+          </div>
+        </section>
+
+        <LayerDivider />
+
+        {/* Founder & Business Identity Section */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            {/* Founder Photography */}
+            <div className="lg:col-span-5 relative">
+              <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border-2 border-[#D6B58C]/40 shadow-2xl bg-[#001F22]">
+                <Image
+                  src="/assets/founder-rakesh-patil.svg"
+                  alt="Rakesh Patil, Founder of PLYDOTCOM"
+                  fill
+                  className="object-cover"
+                  priority
+                  referrerPolicy="no-referrer"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#001F22] via-transparent to-transparent opacity-80" />
+                <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-[#002F32]/90 border border-[#D6B58C]/30">
+                  <div className="flex items-center gap-2">
+                    <UserCheck className="w-5 h-5 text-[#D6B58C]" />
+                    <div>
+                      <h3 className="text-base font-bold text-white">{BUSINESS.founder.name}</h3>
+                      <p className="text-xs font-mono text-[#D6B58C]">{BUSINESS.founder.designation} • PLYDOTCOM</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Narrative & Scope */}
+            <div className="lg:col-span-7 space-y-6">
+              <span className="text-xs font-mono font-bold tracking-widest text-[#003F40] uppercase bg-[#E2C7A3]/40 px-3 py-1 rounded-full">
+                FOUNDER &amp; LEADERSHIP
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#003F40] leading-snug">
+                Built on Trade Integrity, Brand Authenticity &amp; Responsive Local Supply
+              </h2>
+              <div className="space-y-4 text-sm sm:text-base text-gray-700 leading-relaxed">
+                <p>
+                  PLYDOTCOM is a wholesale plywood and interior solutions establishment operating from Tapkir Wasti, Sus Gaon, Pune. Founded and directed by Rakesh Patil, the firm specializes in supplying direct wholesale volumes to contractors, carpenters, interior architects, and homeowners across western Pune and surrounding regions.
+                </p>
+                <p>
+                  Recognizing the challenges of counterfeit plywood and inconsistent core densities in the market, PLYDOTCOM partners directly with accredited manufacturers as an authorised distributor. Our inventory encompasses boiling water proof (BWP IS:710) marine plywood, calibrated commercial BWR boards, solid batten block boards, 1.25mm luxury architectural laminates, high-density HDHMR green core substrates, and specialized hardware.
+                </p>
+                <p>
+                  Beyond board distribution, PLYDOTCOM maintains dedicated in-house execution capabilities, offering professional on-site carpentry services and architectural spatial planning drawings to ensure seamless woodwork transitions from raw sheet to finished room.
+                </p>
+              </div>
+
+              <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono text-[#003F40]">
+                <div className="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-[#D6B58C]/40">
+                  <CheckCircle2 className="w-4 h-4 text-[#003F40]" />
+                  <span>Wholesale Depot in Sus Gaon</span>
+                </div>
+                <div className="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-[#D6B58C]/40">
+                  <CheckCircle2 className="w-4 h-4 text-[#003F40]" />
+                  <span>4 Leading Authorised Brands</span>
+                </div>
+                <div className="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-[#D6B58C]/40">
+                  <CheckCircle2 className="w-4 h-4 text-[#003F40]" />
+                  <span>Carpentry &amp; Millwork Teams</span>
+                </div>
+                <div className="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-[#D6B58C]/40">
+                  <CheckCircle2 className="w-4 h-4 text-[#003F40]" />
+                  <span>Direct Site Deliveries in Pune</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Authorised Brand Relationships */}
+        <section className="bg-[#002F32] text-[#F8F5EF] py-16 border-y border-[#D6B58C]/25">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div className="text-center max-w-2xl mx-auto space-y-2">
+              <span className="text-xs font-mono font-bold tracking-widest text-[#D6B58C] uppercase">
+                DISTRIBUTION CHANNELS
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white">
+                Our Authorised Distributor Brands
+              </h2>
+              <p className="text-xs sm:text-sm text-[#E2C7A3]">
+                PLYDOTCOM is an authorised distributor for leading manufacturers, ensuring full product warranty and genuine core veneers.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {BRANDS.map((brand) => (
+                <div
+                  key={brand.id}
+                  className="p-5 rounded-2xl bg-[#001F22] border border-[#D6B58C]/30 flex flex-col items-center text-center space-y-3"
+                >
+                  <div className="relative w-40 h-14">
+                    <Image
+                      src={brand.logo}
+                      alt={brand.name}
+                      fill
+                      className="object-contain"
+                      referrerPolicy="no-referrer"
+                    />
+                  </div>
+                  <span className="text-[11px] font-mono text-[#D6B58C] font-semibold bg-[#003F40] px-2.5 py-0.5 rounded-full">
+                    {brand.badge}
+                  </span>
+                  <p className="text-xs text-gray-300 leading-relaxed">
+                    {brand.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Depot & Trade Counter Details */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <div className="p-8 sm:p-12 rounded-3xl bg-white border border-[#D6B58C]/50 shadow-xl grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            <div className="space-y-4">
+              <span className="text-xs font-mono font-bold tracking-widest text-[#003F40] uppercase bg-[#E2C7A3]/40 px-3 py-1 rounded-full">
+                LOCATION &amp; CONTACT
+              </span>
+              <h2 className="text-2xl font-serif font-bold text-[#003F40]">
+                Visit Our Trade Counter at Sus Gaon, Pune
+              </h2>
+              <p className="text-sm text-gray-700 leading-relaxed">
+                Contractors, interior designers and homeowners are welcome to visit our depot to inspect physical board cutaways, flip through laminate catalogs, and discuss project cut-lists.
+              </p>
+              <div className="space-y-2 text-xs font-mono text-gray-800">
+                <p className="flex items-start gap-2">
+                  <MapPin className="w-4 h-4 text-[#003F40] shrink-0 mt-0.5" />
+                  <span>{BUSINESS.address.full}</span>
+                </p>
+                <p className="flex items-center gap-2">
+                  <Phone className="w-4 h-4 text-[#003F40] shrink-0" />
+                  <span>Phones: {BUSINESS.phones.primary.display} / {BUSINESS.phones.alternative.display}</span>
+                </p>
+                <p className="flex items-center gap-2">
+                  <Mail className="w-4 h-4 text-[#003F40] shrink-0" />
+                  <span>Email: {BUSINESS.email}</span>
+                </p>
+              </div>
+            </div>
+
+            <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-[#D6B58C]/40 bg-[#002F32]">
+              <Image
+                src="/assets/gallery/showroom-counter.svg"
+                alt="PLYDOTCOM Depot Counter"
+                fill
+                className="object-cover"
+                referrerPolicy="no-referrer"
+              />
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+      <SupportWidgets externalOpenPanel={activePanel} onPanelChange={setActivePanel} />
+      <BackToTop />
+    </div>
+  );
+}
