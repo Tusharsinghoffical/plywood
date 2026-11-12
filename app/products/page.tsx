@@ -19,9 +19,23 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SupportWidgets, { ActivePanel } from "@/components/SupportWidgets";
 import BackToTop from "@/components/BackToTop";
+import dynamic from "next/dynamic";
 import EnquiryDrawer from "@/components/EnquiryDrawer";
 import LayerDivider from "@/components/LayerDivider";
-import PlywoodVisualizer3D from "@/components/3d/PlywoodVisualizer3D";
+import PlydotcomWatermark from "@/components/PlydotcomWatermark";
+
+const PlywoodVisualizer3D = dynamic(
+  () => import("@/components/3d/PlywoodVisualizer3D"),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="w-full h-full min-h-[460px] rounded-2xl bg-[#001F22] flex flex-col items-center justify-center p-8 text-center text-[#D6B58C]/70">
+        <div className="w-8 h-8 border-2 border-[#D6B58C] border-t-transparent rounded-full animate-spin mb-3" />
+        <p className="text-xs font-mono">Initializing 3D Joinery Studio...</p>
+      </div>
+    ),
+  }
+);
 import { PRODUCTS, PRODUCT_CATEGORIES, ProductItem } from "@/data/products";
 import { BUSINESS } from "@/data/business";
 import { Locale } from "@/data/i18n";
@@ -33,6 +47,7 @@ export default function ProductsPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null);
+  const [modalImageIndex, setModalImageIndex] = useState<number>(0);
 
   // Enquiry list state (persisted in localStorage with try/catch)
   const [enquiryItems, setEnquiryItems] = useState<string[]>(() => {
@@ -128,10 +143,10 @@ export default function ProductsPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
-                <span className="text-xs font-mono font-bold tracking-widest text-[#D6B58C] uppercase bg-[#003F40] px-3 py-1 rounded-full border border-[#D6B58C]/30">
-                  WHOLESALE CATALOG • SUS GAON DEPOT
-                </span>
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black text-white mt-2">
+                <div className="flex flex-wrap items-center gap-3">
+                  <PlydotcomWatermark variant="hero-badge" />
+                </div>
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black text-white mt-3">
                   Products &amp; Material Catalog
                 </h1>
                 <p className="text-sm sm:text-base text-[#E2C7A3] max-w-2xl mt-1">
@@ -176,6 +191,47 @@ export default function ProductsPage() {
             </div>
           </section>
         )}
+
+        {/* Authentic Wholesale Pricing Guarantee Banner */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+          <div className="rounded-3xl overflow-hidden border-2 border-[#D6B58C]/40 bg-gradient-to-r from-[#8B1E1E] via-[#002F32] to-[#001F22] shadow-xl text-white">
+            <div className="grid grid-cols-1 md:grid-cols-12 items-center">
+              <div className="md:col-span-5 relative aspect-[16/10] md:aspect-auto md:h-64 w-full bg-[#1A0505]">
+                <Image
+                  src="/assets/aistudio/IMG-20261102-WA0033_fa127fe5.jpg"
+                  alt="Wholesale Plywood Starting at ₹52/sft Guaranteed Low Price Banner"
+                  fill
+                  className="object-contain p-2"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
+              <div className="md:col-span-7 p-6 sm:p-8 space-y-3">
+                <span className="text-[11px] font-mono font-bold uppercase tracking-wider bg-[#FFDE59] text-[#8B1E1E] px-3 py-1 rounded-full">
+                  GUARANTEED LOW WHOLESALE PRICE
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white">
+                  Plywood Starting at ₹52 Per Sft. (incl. GST)
+                </h2>
+                <p className="text-xs sm:text-sm text-[#F8F5EF]/90 leading-relaxed">
+                  2X Refund if you find it cheaper elsewhere on verified like-for-like brand quotes. Direct volume rates on Plynerr, Greenply, and CenturyPly from our Sus Gaon, Pune depot.
+                </p>
+                <div className="pt-2 flex flex-wrap items-center gap-3">
+                  <a
+                    href="https://wa.me/918087962121?text=Hello%20PLYDOTCOM%2C%20I%20want%20to%20enquire%20about%20the%20Rs%2052%2Fsft%20wholesale%20plywood%20offer."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-5 py-2.5 rounded-xl bg-[#FFDE59] text-[#8B1E1E] font-bold text-xs font-mono hover:bg-yellow-300 transition-colors shadow-md"
+                  >
+                    Claim ₹52/sft Wholesale Rate →
+                  </a>
+                  <span className="text-[11px] font-mono text-gray-300">
+                    *T&amp;C Apply • Valid on bulk orders
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* Catalog Main Body */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16">
@@ -332,20 +388,33 @@ export default function ProductsPage() {
                       >
                         {/* Image Preview */}
                         <div
-                          onClick={() => setSelectedProduct(prod)}
-                          className="relative aspect-[4/3] w-full bg-[#002F32] overflow-hidden cursor-pointer"
+                          onClick={() => {
+                            setSelectedProduct(prod);
+                            setModalImageIndex(0);
+                          }}
+                          className="relative aspect-[4/3] w-full bg-[#00181A] overflow-hidden cursor-pointer"
                         >
                           <Image
                             src={prod.images[0]}
                             alt={prod.name}
                             fill
-                            className="object-cover group-hover:scale-105 transition-transform duration-300"
+                            className={`transition-transform duration-300 group-hover:scale-105 ${
+                              prod.images[0].includes("Architect_Ply") || prod.images[0].includes("10-mm") || prod.images[0].includes("WA0030") || prod.images[0].includes("WA0032") || prod.images[0].includes("DSC_")
+                                ? "object-contain p-2 bg-[#001416]"
+                                : "object-cover"
+                            }`}
                             referrerPolicy="no-referrer"
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-[#001F22] via-transparent to-transparent opacity-60" />
-                          <span className="absolute top-2.5 left-2.5 text-[10px] font-mono font-bold text-[#003F40] bg-[#D6B58C] px-2 py-0.5 rounded">
+                          <span className="absolute top-2.5 left-2.5 text-[10px] font-mono font-bold text-[#003F40] bg-[#D6B58C] px-2 py-0.5 rounded shadow">
                             {prod.categoryName}
                           </span>
+                          <span className="absolute top-2.5 right-2.5 text-[9px] font-mono text-white/90 bg-black/60 backdrop-blur-xs px-2 py-0.5 rounded border border-white/10">
+                            {prod.images[0].includes("e85f023a4f") ? "1:2 Sheet" : prod.images[0].includes("c93e4e06dd") || prod.images[0].includes("10-mm") ? "1:1 Macro" : "Proportional"}
+                          </span>
+
+                          {/* Branded Watermark Stamp */}
+                          <PlydotcomWatermark variant="stamp" position="bottom-right" className="m-1" />
                         </div>
 
                         {/* Content */}
@@ -425,25 +494,58 @@ export default function ProductsPage() {
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 animate-in fade-in duration-150"
         >
           <div className="bg-white rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl border border-[#D6B58C]/50 flex flex-col max-h-[90vh]">
-            <div className="relative aspect-[16/9] w-full bg-[#002F32]">
+            <div className="relative aspect-[16/10] w-full bg-[#00181A]">
               <Image
-                src={selectedProduct.images[0]}
+                src={selectedProduct.images[modalImageIndex] || selectedProduct.images[0]}
                 alt={selectedProduct.name}
                 fill
-                className="object-cover"
+                className="object-contain p-3"
                 referrerPolicy="no-referrer"
               />
               <button
                 onClick={() => setSelectedProduct(null)}
                 aria-label="Close detail modal"
-                className="absolute top-3 right-3 p-1.5 rounded-full bg-black/60 text-white hover:bg-black"
+                className="absolute top-3 right-3 p-1.5 rounded-full bg-black/70 text-white hover:bg-black transition-colors z-20"
               >
                 <X className="w-5 h-5" />
               </button>
-              <span className="absolute bottom-3 left-3 text-xs font-mono font-bold bg-[#D6B58C] text-[#003F40] px-2.5 py-1 rounded">
-                {selectedProduct.categoryName}
-              </span>
+              <div className="absolute bottom-3 left-3 flex items-center gap-2 z-10">
+                <span className="text-xs font-mono font-bold bg-[#D6B58C] text-[#003F40] px-2.5 py-1 rounded">
+                  {selectedProduct.categoryName}
+                </span>
+                <span className="text-[10px] font-mono bg-black/60 text-white px-2 py-0.5 rounded">
+                  View {modalImageIndex + 1} of {selectedProduct.images.length}
+                </span>
+              </div>
+              {/* Branded Watermark Component */}
+              <PlydotcomWatermark variant="watermark" size="md" position="bottom-right" className="m-2" />
             </div>
+
+            {/* Thumbnail switcher if multiple images available */}
+            {selectedProduct.images.length > 1 && (
+              <div className="px-6 pt-3 flex items-center gap-2 border-b border-gray-100 bg-gray-50 pb-2 overflow-x-auto">
+                <span className="text-[11px] font-mono text-gray-500 mr-1 shrink-0">Available Views:</span>
+                {selectedProduct.images.map((img, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setModalImageIndex(i)}
+                    className={`relative w-12 h-12 rounded-lg overflow-hidden border shrink-0 transition-all ${
+                      modalImageIndex === i
+                        ? "border-[#003F40] ring-2 ring-[#003F40] bg-black scale-105"
+                        : "border-[#D6B58C]/50 bg-black/80 opacity-70 hover:opacity-100"
+                    }`}
+                  >
+                    <Image
+                      src={img}
+                      alt={`View ${i + 1}`}
+                      fill
+                      className="object-contain"
+                      referrerPolicy="no-referrer"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
 
             <div className="p-6 overflow-y-auto space-y-4">
               <div>

@@ -9,6 +9,7 @@ import SupportWidgets, { ActivePanel } from "@/components/SupportWidgets";
 import BackToTop from "@/components/BackToTop";
 import ImageLightbox from "@/components/ImageLightbox";
 import LayerDivider from "@/components/LayerDivider";
+import PlydotcomWatermark from "@/components/PlydotcomWatermark";
 import { GALLERY_ITEMS, GalleryItem } from "@/data/gallery";
 import { Locale } from "@/data/i18n";
 import { saveEnquiryDraft } from "@/lib/enquiryDraft";
@@ -73,9 +74,12 @@ export default function GalleryPage() {
         {/* Header */}
         <section className="bg-[#002F32] text-[#F8F5EF] py-14 lg:py-20 border-b border-[#D6B58C]/25">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-            <span className="text-xs font-mono font-bold tracking-widest text-[#D6B58C] uppercase bg-[#003F40] px-3 py-1 rounded-full border border-[#D6B58C]/30">
-              VISUAL REPOSITORY
-            </span>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <span className="text-xs font-mono font-bold tracking-widest text-[#D6B58C] uppercase bg-[#003F40] px-3 py-1 rounded-full border border-[#D6B58C]/30 self-start">
+                VISUAL REPOSITORY
+              </span>
+              <PlydotcomWatermark variant="hero-badge" />
+            </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black text-white leading-tight">
               Showroom, Products &amp; Creatives Gallery
             </h1>
@@ -107,47 +111,87 @@ export default function GalleryPage() {
           </div>
         </section>
 
-        {/* Gallery Grid */}
+        {/* Gallery Grid - Natural Aspect Ratio & Oriented Alignment */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredItems.map((item) => (
-              <div
-                key={item.id}
-                onClick={() => setSelectedItem(item)}
-                className="group rounded-2xl bg-white border border-[#D6B58C]/40 shadow-sm overflow-hidden flex flex-col cursor-pointer hover:shadow-xl hover:border-[#003F40] transition-all"
-              >
-                {/* Media Container (Uncropped posters shown with object-contain) */}
-                <div className="relative aspect-[4/3] w-full bg-[#002F32] overflow-hidden">
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    className={`transition-transform duration-300 group-hover:scale-102 ${
-                      item.aspect === "portrait" ? "object-contain p-2" : "object-cover"
-                    }`}
-                    referrerPolicy="no-referrer"
-                  />
-                  <div className="absolute inset-0 bg-[#002F32]/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                    <span className="p-2.5 rounded-full bg-[#D6B58C] text-[#003F40] shadow-lg">
-                      <Eye className="w-5 h-5" />
-                    </span>
-                  </div>
-                  <span className="absolute top-3 left-3 text-[10px] font-mono font-bold text-[#003F40] bg-[#D6B58C] px-2 py-0.5 rounded shadow-sm">
-                    {item.category}
-                  </span>
-                </div>
+          <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
+            {filteredItems.map((item) => {
+              // Exact container aspect ratio matching image native orientation
+              const aspectClass =
+                item.aspect === "tall"
+                  ? "aspect-[1/2]"
+                  : item.aspectRatio === "2/1"
+                  ? "aspect-[2/1]"
+                  : item.aspectRatio === "16/9"
+                  ? "aspect-[16/9]"
+                  : item.aspectRatio === "4/3"
+                  ? "aspect-[4/3]"
+                  : item.aspectRatio === "5/3"
+                  ? "aspect-[5/3]"
+                  : item.aspectRatio === "4/5"
+                  ? "aspect-[4/5]"
+                  : item.aspect === "portrait"
+                  ? "aspect-[2/3]"
+                  : item.aspect === "square"
+                  ? "aspect-square"
+                  : "aspect-[16/10]";
 
-                {/* Content */}
-                <div className="p-4 flex-1 flex flex-col justify-between space-y-2">
-                  <h3 className="text-sm font-bold text-[#003F40] group-hover:underline">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs text-gray-600 line-clamp-2 leading-relaxed">
-                    {item.caption}
-                  </p>
+              return (
+                <div
+                  key={item.id}
+                  onClick={() => setSelectedItem(item)}
+                  className="break-inside-avoid group rounded-2xl bg-white border border-[#D6B58C]/40 shadow-sm overflow-hidden flex flex-col cursor-pointer hover:shadow-2xl hover:border-[#003F40] transition-all transform hover:-translate-y-1"
+                >
+                  {/* Media Container sized strictly to native orientation */}
+                  <div className={`relative ${aspectClass} w-full bg-[#001F22] overflow-hidden`}>
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      className={`transition-transform duration-300 group-hover:scale-102 ${
+                        item.aspect === "tall" || item.aspect === "portrait"
+                          ? "object-contain p-1.5"
+                          : "object-cover"
+                      }`}
+                      referrerPolicy="no-referrer"
+                    />
+                    <div className="absolute inset-0 bg-[#002F32]/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                      <span className="p-3 rounded-full bg-[#D6B58C] text-[#003F40] shadow-lg transform scale-90 group-hover:scale-100 transition-transform">
+                        <Eye className="w-5 h-5" />
+                      </span>
+                    </div>
+
+                    {/* Category & Orientation Badges */}
+                    <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
+                      <span className="text-[10px] font-mono font-bold text-[#003F40] bg-[#D6B58C] px-2 py-0.5 rounded shadow-sm">
+                        {item.category}
+                      </span>
+                      <span className="text-[9px] font-mono font-medium text-white/90 bg-black/60 backdrop-blur-xs px-2 py-0.5 rounded border border-white/20">
+                        {item.orientationLabel || item.aspect}
+                      </span>
+                    </div>
+
+                    {/* Branded Watermark Stamp */}
+                    <PlydotcomWatermark variant="stamp" position="bottom-right" className="m-1" />
+                  </div>
+
+                  {/* Content */}
+                  <div className="p-4 flex-1 flex flex-col justify-between space-y-2 border-t border-[#D6B58C]/20">
+                    <div>
+                      <h3 className="text-sm font-bold text-[#003F40] group-hover:text-[#002F32] group-hover:underline">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs text-gray-600 mt-1 line-clamp-3 leading-relaxed">
+                        {item.caption}
+                      </p>
+                    </div>
+                    <div className="pt-2 flex items-center justify-between text-[11px] font-mono text-[#D6B58C] font-semibold">
+                      <span>Click to enlarge</span>
+                      <span className="text-[#003F40]">PLYDOTCOM Trade Archive</span>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
       </main>

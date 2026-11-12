@@ -101,13 +101,11 @@ export default function RootLayout({
 
   return (
     <html lang="en" className="scroll-smooth">
-      <head>
+      <body className="antialiased bg-[#F8F5EF] text-[#1E2525]" suppressHydrationWarning>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-      </head>
-      <body className="antialiased bg-[#F8F5EF] text-[#1E2525]" suppressHydrationWarning>
         {children}
       </body>
     </html>

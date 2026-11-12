@@ -3,13 +3,14 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Award, CheckCircle2, MessageCircle, ExternalLink, ShieldCheck } from "lucide-react";
+import { Award, CheckCircle2, MessageCircle, ExternalLink, ShieldCheck, PhoneCall, ChevronDown, Sparkles, Layers, Shield } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SupportWidgets, { ActivePanel } from "@/components/SupportWidgets";
 import BackToTop from "@/components/BackToTop";
 import LayerDivider from "@/components/LayerDivider";
-import { BRANDS } from "@/data/brands";
+import PlydotcomWatermark from "@/components/PlydotcomWatermark";
+import { BRANDS, CENTURYPLY_PRODUCTS, CENTURYPLY_FAQS } from "@/data/brands";
 import { BUSINESS } from "@/data/business";
 import { Locale } from "@/data/i18n";
 import { saveEnquiryDraft } from "@/lib/enquiryDraft";
@@ -17,6 +18,7 @@ import { saveEnquiryDraft } from "@/lib/enquiryDraft";
 export default function BrandsPage() {
   const [currentLocale, setCurrentLocale] = useState<Locale>("en");
   const [activePanel, setActivePanel] = useState<ActivePanel>(null);
+  const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
 
   const openEnquiry = (brandName: string) => {
     saveEnquiryDraft({ interestedIn: `${brandName} Plywood & Panels` });
@@ -35,25 +37,34 @@ export default function BrandsPage() {
         {/* Header */}
         <section className="bg-[#002F32] text-[#F8F5EF] py-14 lg:py-20 border-b border-[#D6B58C]/25">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-            <span className="text-xs font-mono font-bold tracking-widest text-[#D6B58C] uppercase bg-[#003F40] px-3 py-1 rounded-full border border-[#D6B58C]/30">
-              DIRECT WHOLESALE DISTRIBUTION
-            </span>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-mono font-bold tracking-widest text-[#D6B58C] uppercase bg-[#003F40] px-3 py-1 rounded-full border border-[#D6B58C]/30">
+                  DIRECT WHOLESALE DISTRIBUTION
+                </span>
+                <span className="text-xs font-mono text-gray-300 hidden sm:inline-block">
+                  PUNE DEPOT
+                </span>
+              </div>
+              <PlydotcomWatermark variant="hero-badge" />
+            </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black text-white leading-tight">
               Authorised Distributor Brands
             </h1>
             <p className="text-sm sm:text-base text-[#E2C7A3] max-w-2xl leading-relaxed">
-              PLYDOTCOM lists these as its authorised distributor brands. Direct wholesale supply ensures 100% genuine core veneers, manufacturer warranty coverage, and consistent density standards.
+              PLYDOTCOM lists CenturyPly, ArchidPly, Greenply, and Royale Touche as its authorised distributor brands. Direct wholesale supply ensures 100% genuine core veneers, manufacturer warranty coverage, and verified factory batch codes.
             </p>
           </div>
         </section>
 
         <LayerDivider />
 
-        {/* Brands Detail Showcase */}
+        {/* 4 Main Brand Summary Cards */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12">
-          {BRANDS.map((brand, idx) => (
+          {BRANDS.map((brand) => (
             <div
               key={brand.id}
+              id={brand.id}
               className="p-8 sm:p-10 rounded-3xl bg-white border border-[#D6B58C]/40 shadow-xl grid grid-cols-1 md:grid-cols-12 gap-8 items-center"
             >
               {/* Brand Logo in original box with object-contain */}
@@ -108,7 +119,7 @@ export default function BrandsPage() {
                 </div>
 
                 {/* Actions */}
-                <div className="pt-3 flex gap-3">
+                <div className="pt-3 flex flex-wrap gap-3">
                   <button
                     onClick={() => openEnquiry(brand.name)}
                     className="px-5 py-2.5 rounded-xl bg-[#003F40] text-[#D6B58C] hover:bg-[#002F32] hover:text-white font-mono text-xs font-bold transition-colors shadow-md"
@@ -132,8 +143,177 @@ export default function BrandsPage() {
           ))}
         </section>
 
+        {/* ======================================================== */}
+        {/* DEEP DIVE: CENTURYPLY AUTHORISED PRODUCT RANGE & KNOWLEDGE */}
+        {/* ======================================================== */}
+        <section className="bg-[#002F32] text-[#F8F5EF] py-16 lg:py-20 border-y border-[#D6B58C]/30">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            {/* Century Header Banner */}
+            <div className="p-8 rounded-3xl bg-[#001F22] border-2 border-[#D6B58C]/40 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6">
+              <div className="space-y-2">
+                <span className="text-xs font-mono font-bold tracking-widest text-[#D6B58C] uppercase">
+                  CENTURY PLYBOARDS (INDIA) LIMITED • AUTHORISED DISTRIBUTOR
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white">
+                  CenturyPly Premium Plywood Portfolio in Pune
+                </h2>
+                <p className="text-xs sm:text-sm text-[#E2C7A3] max-w-2xl leading-relaxed">
+                  CenturyPly is renowned across India for groundbreaking technologies including ViroKill and Firewall. Available in direct pallet and sheet wholesale at our Sus Gaon depot.
+                </p>
+              </div>
+
+              {/* Customer Care Verification Badge */}
+              <div className="p-4 rounded-2xl bg-[#003F40] border border-[#D6B58C]/30 text-center shrink-0 space-y-1">
+                <span className="text-[10px] font-mono text-[#D6B58C] block uppercase">
+                  Century Customer Care Helpline
+                </span>
+                <a
+                  href="tel:18005722122"
+                  className="text-lg font-mono font-bold text-white hover:text-[#D6B58C] transition-colors flex items-center justify-center gap-2"
+                >
+                  <PhoneCall className="w-4 h-4 text-[#D6B58C]" />
+                  <span>1800-5722-122</span>
+                </a>
+                <span className="text-[10px] text-gray-300 block">
+                  Verify CenturyPromise Digital Warranty
+                </span>
+              </div>
+            </div>
+
+            {/* Product Cards with True Oriented Thumbnails */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {CENTURYPLY_PRODUCTS.map((prod) => (
+                <div
+                  key={prod.id}
+                  className="rounded-3xl bg-white text-[#1E2525] border-2 border-[#D6B58C]/40 overflow-hidden shadow-xl flex flex-col justify-between group hover:border-[#D6B58C] transition-all"
+                >
+                  <div>
+                    {/* Media Container - Native Aspect Ratio Alignment */}
+                    <div className="relative aspect-[16/9] w-full bg-[#00181A] overflow-hidden flex items-center justify-center">
+                      {prod.image && (
+                        <Image
+                          src={prod.image}
+                          alt={prod.name}
+                          fill
+                          className={`group-hover:scale-102 transition-transform duration-300 ${
+                            prod.aspectRatio === "1/2" ? "object-contain p-2" : "object-cover"
+                          }`}
+                          referrerPolicy="no-referrer"
+                        />
+                      )}
+                      <div className="absolute top-3 left-3 flex items-center gap-2">
+                        <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-[#D6B58C] text-[#003F40]">
+                          {prod.tier}
+                        </span>
+                        {prod.waterproof && (
+                          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[#003F40] text-white">
+                            WATERPROOF BWP
+                          </span>
+                        )}
+                      </div>
+                      {/* Branded Watermark Stamp */}
+                      <PlydotcomWatermark variant="stamp" position="bottom-right" className="m-2" />
+                    </div>
+
+                    <div className="p-6 space-y-4">
+                      <div>
+                        <h3 className="text-xl font-bold font-serif text-[#003F40]">
+                          {prod.name}
+                        </h3>
+                        <p className="text-xs font-mono font-bold text-[#8B1E1E] mt-0.5">
+                          {prod.warranty}
+                        </p>
+                        {prod.mrpNote && (
+                          <p className="text-[11px] font-mono text-gray-600 mt-1 bg-yellow-50 p-2 rounded border border-yellow-200">
+                            {prod.mrpNote}
+                          </p>
+                        )}
+                      </div>
+
+                      <p className="text-xs text-gray-700 leading-relaxed">
+                        {prod.description}
+                      </p>
+
+                      {/* Tech Chips */}
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {prod.technologies.map((tech, idx) => (
+                          <span
+                            key={idx}
+                            className="text-[10px] font-mono bg-[#F8F5EF] text-[#003F40] border border-[#D6B58C]/40 px-2.5 py-0.5 rounded-md"
+                          >
+                            ✓ {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-6 pt-0 border-t border-gray-100 flex items-center justify-between mt-4">
+                    <button
+                      onClick={() => openEnquiry(`CenturyPly ${prod.name}`)}
+                      className="px-4 py-2 rounded-xl bg-[#003F40] hover:bg-[#002F32] text-[#D6B58C] text-xs font-mono font-bold transition-colors"
+                    >
+                      Enquire Rate →
+                    </button>
+                    <span className="text-[11px] font-mono text-gray-500">
+                      Wholesale Dispatch Pune
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* CenturyPly Frequently Asked Questions Accordion */}
+            <div className="pt-6 space-y-6">
+              <div className="text-center max-w-2xl mx-auto space-y-2">
+                <span className="text-xs font-mono font-bold tracking-widest text-[#D6B58C] uppercase">
+                  FREQUENTLY ASKED QUESTIONS
+                </span>
+                <h3 className="text-2xl font-serif font-bold text-white">
+                  CenturyPly Buyer FAQs &amp; Warranty Verification
+                </h3>
+                <p className="text-xs sm:text-sm text-[#E2C7A3]">
+                  Common contractor, architect, and homeowner questions regarding waterproof testing, Total Cover Warranty, and care.
+                </p>
+              </div>
+
+              <div className="max-w-4xl mx-auto space-y-3">
+                {CENTURYPLY_FAQS.map((faq, idx) => {
+                  const isOpen = expandedFaq === idx;
+                  return (
+                    <div
+                      key={idx}
+                      className="rounded-2xl bg-[#001F22] border border-[#D6B58C]/35 overflow-hidden transition-all shadow-md"
+                    >
+                      <button
+                        onClick={() => setExpandedFaq(isOpen ? null : idx)}
+                        className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 focus:outline-none"
+                      >
+                        <span className="text-sm font-bold text-[#F8F5EF]">
+                          {faq.question}
+                        </span>
+                        <ChevronDown
+                          className={`w-4 h-4 text-[#D6B58C] shrink-0 transition-transform duration-200 ${
+                            isOpen ? "rotate-180" : ""
+                          }`}
+                        />
+                      </button>
+
+                      {isOpen && (
+                        <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-[#E2C7A3] leading-relaxed border-t border-[#D6B58C]/20 bg-[#002629]/50">
+                          {faq.answer}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Disclaimer Note */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="p-4 rounded-xl bg-[#002F32]/10 border border-[#002F32]/20 text-center text-xs font-mono text-gray-600">
             Note: All brand names, trademarks, certifications and logos (CenturyPly, ArchidPly, Greenply, Royale Touche) are property of their respective owners. PLYDOTCOM is an authorised distributor partner in Pune.
           </div>

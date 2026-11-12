@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import { usePathname } from "next/navigation";
 import {
   Phone,
@@ -10,6 +10,8 @@ import {
   X,
   Copy,
   Check,
+  CheckCircle2,
+  AlertCircle,
   Send,
   ExternalLink,
   RotateCcw,
@@ -21,6 +23,7 @@ import { BUSINESS } from "@/data/business";
 import { StaticChatEngine, ChatMessage, buildWhatsAppChatHandoff, WELCOME_MESSAGE, QUICK_REPLIES } from "@/data/chatbot";
 import { getEnquiryDraft, saveEnquiryDraft, clearEnquiryDraft, EnquiryDraft } from "@/lib/enquiryDraft";
 import { prepareEnquirySubmission, validatePhone } from "@/lib/submitEnquiry";
+import EnquirySuccessConfirmation from "@/components/EnquirySuccessConfirmation";
 
 export type ActivePanel = null | "whatsapp" | "call" | "enquiry" | "chat";
 
@@ -70,6 +73,37 @@ export default function SupportWidgets({
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
   const [submissionState, setSubmissionState] = useState<"idle" | "submitting" | "opened">("idle");
   const [lastSubmissionUrl, setLastSubmissionUrl] = useState<string>("");
+
+  // Real-time Phone Validation State in SupportWidgets
+  const [phoneTouched, setPhoneTouched] = useState(false);
+  const cleanPhone = draft.phone ? draft.phone.replace(/\D/g, "") : "";
+  const phoneFeedback = useMemo(() => {
+    if (!draft.phone.trim()) {
+      return { isValid: false, message: "10-digit mobile number is required" };
+    }
+    if (cleanPhone.length < 10) {
+      return {
+        isValid: false,
+        message: `Enter 10 digits (${cleanPhone.length}/10 entered)`,
+      };
+    }
+    if (cleanPhone.length === 10) {
+      if (!/^[6-9]/.test(cleanPhone)) {
+        return {
+          isValid: false,
+          message: "Mobile numbers must start with 6, 7, 8, or 9",
+        };
+      }
+      return {
+        isValid: true,
+        message: "Valid 10-digit mobile number",
+      };
+    }
+    return {
+      isValid: false,
+      message: `Exceeds 10 digits (${cleanPhone.length} entered)`,
+    };
+  }, [draft.phone, cleanPhone]);
 
   // Chatbot State
   const chatEngineRef = useRef<StaticChatEngine | null>(null);
@@ -128,13 +162,14 @@ export default function SupportWidgets({
   // Enquiry Submission Handler
   const handleEnquirySubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setPhoneTouched(true);
     const errors: Record<string, string> = {};
 
     if (!draft.fullName.trim()) {
       errors.fullName = "Please enter your name";
     }
-    if (!draft.phone.trim() || !validatePhone(draft.phone)) {
-      errors.phone = "Please enter a valid 10-digit Indian phone number";
+    if (!draft.phone.trim() || !phoneFeedback.isValid) {
+      errors.phone = phoneFeedback.message || "Please enter a valid 10-digit Indian phone number";
     }
 
     if (Object.keys(errors).length > 0) {
@@ -566,48 +601,20 @@ export default function SupportWidgets({
             </div>
 
             {submissionState === "opened" ? (
-              <div className="space-y-4 text-center py-4">
-                <div className="w-12 h-12 rounded-full bg-[#128C7E]/20 text-[#128C7E] flex items-center justify-center mx-auto">
-                  <Check className="w-6 h-6" />
-                </div>
-                <h4 className="text-base font-bold text-white">
-                  Your Enquiry is Ready in WhatsApp
-                </h4>
-                <p className="text-xs text-[#E2C7A3] leading-relaxed max-w-sm mx-auto">
-                  Please press <strong className="text-white">Send</strong> in WhatsApp to deliver your requirement directly to our Sus Gaon team.
-                </p>
-                {lastSubmissionUrl && (
-                  <div className="pt-2">
-                    <a
-                      href={lastSubmissionUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs text-[#D6B58C] hover:underline font-mono"
-                    >
-                      <span>If WhatsApp did not open automatically, click here</span>
-                      <ExternalLink className="w-3 h-3" />
-                    </a>
-                  </div>
-                )}
-                <div className="pt-3 flex gap-2 justify-center">
-                  <button
-                    onClick={() => {
-                      setSubmissionState("idle");
-                      clearEnquiryDraft();
-                      setDraft(getEnquiryDraft());
-                    }}
-                    className="px-4 py-2 rounded-xl bg-[#003F40] text-xs font-mono text-[#D6B58C] hover:bg-[#001F22]"
-                  >
-                    Submit Another Enquiry
-                  </button>
-                  <button
-                    onClick={() => setActivePanel(null)}
-                    className="px-4 py-2 rounded-xl bg-[#D6B58C] text-[#003F40] text-xs font-bold"
-                  >
-                    Done
-                  </button>
-                </div>
-              </div>
+              <EnquirySuccessConfirmation
+                theme="dark"
+                whatsappUrl={lastSubmissionUrl}
+                fullName={draft.fullName}
+                phone={draft.phone}
+                category={draft.interestedIn}
+                onReset={() => {
+                  setSubmissionState("idle");
+                  clearEnquiryDraft();
+                  setDraft(getEnquiryDraft());
+                  setPhoneTouched(false);
+                }}
+                onClose={() => setActivePanel(null)}
+              />
             ) : (
               <form onSubmit={handleEnquirySubmit} className="space-y-3.5">
                 {/* Full Name */}
@@ -632,24 +639,70 @@ export default function SupportWidgets({
                   )}
                 </div>
 
-                {/* Phone */}
+                {/* Phone Field with Real-Time Validation */}
                 <div>
-                  <label htmlFor="quick-phone" className="block text-xs font-mono text-[#D6B58C] mb-1">
-                    Phone Number (10 digits) <span className="text-red-400">*</span>
-                  </label>
-                  <input
-                    id="quick-phone"
-                    type="tel"
-                    required
-                    value={draft.phone}
-                    onChange={(e) => {
-                      const updated = saveEnquiryDraft({ phone: e.target.value });
-                      setDraft(updated);
-                    }}
-                    placeholder="e.g. 9823012345"
-                    className="w-full px-3 py-2 rounded-xl bg-[#001F22] border border-[#D6B58C]/30 text-white text-sm focus:outline-none focus:ring-1 focus:ring-[#D6B58C]"
-                  />
-                  {formErrors.phone && (
+                  <div className="flex items-center justify-between mb-1">
+                    <label htmlFor="quick-phone" className="block text-xs font-mono text-[#D6B58C]">
+                      Phone Number (10 digits) <span className="text-red-400">*</span>
+                    </label>
+                    {phoneTouched && (
+                      <span
+                        className={`text-[10px] font-mono font-semibold ${
+                          phoneFeedback.isValid ? "text-green-400" : "text-amber-300"
+                        }`}
+                      >
+                        {cleanPhone.length}/10 digits
+                      </span>
+                    )}
+                  </div>
+                  <div className="relative">
+                    <input
+                      id="quick-phone"
+                      type="tel"
+                      required
+                      value={draft.phone}
+                      onFocus={() => setPhoneTouched(true)}
+                      onChange={(e) => {
+                        setPhoneTouched(true);
+                        const updated = saveEnquiryDraft({ phone: e.target.value });
+                        setDraft(updated);
+                        if (formErrors.phone) {
+                          setFormErrors((prev) => {
+                            const n = { ...prev };
+                            delete n.phone;
+                            return n;
+                          });
+                        }
+                      }}
+                      placeholder="e.g. 9823012345"
+                      className={`w-full px-3 py-2 pr-9 rounded-xl bg-[#001F22] text-white text-sm focus:outline-none transition-all border ${
+                        phoneTouched && draft.phone.trim()
+                          ? phoneFeedback.isValid
+                            ? "border-green-500 ring-1 ring-green-500/30 bg-green-950/20"
+                            : "border-red-400 ring-1 ring-red-400/30 bg-red-950/20"
+                          : "border-[#D6B58C]/30 focus:ring-1 focus:ring-[#D6B58C]"
+                      }`}
+                    />
+                    <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
+                      {phoneTouched && draft.phone.trim() ? (
+                        phoneFeedback.isValid ? (
+                          <CheckCircle2 className="w-4 h-4 text-green-400" />
+                        ) : (
+                          <AlertCircle className="w-4 h-4 text-red-400" />
+                        )
+                      ) : null}
+                    </div>
+                  </div>
+                  {phoneTouched && draft.phone.trim() && (
+                    <p
+                      className={`text-[11px] font-mono mt-1 flex items-center gap-1 ${
+                        phoneFeedback.isValid ? "text-green-400" : "text-red-400"
+                      }`}
+                    >
+                      <span>{phoneFeedback.message}</span>
+                    </p>
+                  )}
+                  {formErrors.phone && !phoneTouched && (
                     <p className="text-[11px] text-red-400 mt-0.5">{formErrors.phone}</p>
                   )}
                 </div>

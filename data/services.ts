@@ -20,7 +20,7 @@ export const SERVICES: ServiceDetail[] = [
     slug: "professional-carpentry-services",
     title: "Professional Carpentry Services",
     subtitle: "Precision woodworking, hardware fitting & modular joinery",
-    heroImage: "/assets/services/carpentry.svg",
+    heroImage: "/assets/aistudio/DSC_5399_e46c113b.JPG",
     shortDesc: "Professional carpentry services to support your furniture, woodworking and interior requirements.",
     overview: "Our carpentry team brings seasoned woodworking expertise to residential and commercial projects across Pune. From precision sheet cutting and edge-banding alignment to custom carcass framing and concealed hardware installations, we ensure high structural integrity.",
     scopePoints: [
@@ -65,7 +65,7 @@ export const SERVICES: ServiceDetail[] = [
     slug: "home-office-commercial-interiors",
     title: "Home, Office & Commercial Interior Solutions",
     subtitle: "End-to-end interior execution for living & work environments",
-    heroImage: "/assets/services/interiors.svg",
+    heroImage: "/assets/aistudio/IMG-20261102-WA0030_a5d5e7ac.jpg",
     shortDesc: "Interior solutions for residential, office and commercial spaces.",
     overview: "A holistic interior solution bridging wholesale plywood supply with dependable craftsmanship. We coordinate complete interior woodwork requirements for 1/2/3 BHK residences, corporate offices, retail showrooms, and clinics in Pune.",
     scopePoints: [

@@ -23,9 +23,24 @@ import { PRODUCT_CATEGORIES } from "@/data/products";
 import { BRANDS } from "@/data/brands";
 import { SERVICES } from "@/data/services";
 import { GALLERY_ITEMS, GalleryItem } from "@/data/gallery";
+import dynamic from "next/dynamic";
 import LayerDivider from "@/components/LayerDivider";
-import PlywoodVisualizer3D from "@/components/3d/PlywoodVisualizer3D";
+
+const PlywoodVisualizer3D = dynamic(
+  () => import("@/components/3d/PlywoodVisualizer3D"),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="w-full h-full min-h-[460px] rounded-2xl bg-[#001F22] flex flex-col items-center justify-center p-8 text-center text-[#D6B58C]/70">
+        <div className="w-8 h-8 border-2 border-[#D6B58C] border-t-transparent rounded-full animate-spin mb-3" />
+        <p className="text-xs font-mono">Initializing 3D Joinery Studio...</p>
+      </div>
+    ),
+  }
+);
 import ImageLightbox from "@/components/ImageLightbox";
+import PlywoodFurnitureShowcase from "@/components/PlywoodFurnitureShowcase";
+import PlydotcomWatermark from "@/components/PlydotcomWatermark";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SupportWidgets, { ActivePanel } from "@/components/SupportWidgets";
@@ -75,12 +90,15 @@ export default function HomePage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
               {/* Left Column: Headlines & Call to Actions */}
               <div className="lg:col-span-7 space-y-6">
-                {/* Positioning Label Badge */}
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#003F40] border border-[#D6B58C]/40 shadow-sm">
-                  <span className="w-2 h-2 rounded-full bg-[#D6B58C]" />
-                  <span className="text-xs font-mono font-bold tracking-widest text-[#D6B58C] uppercase">
-                    {t.hero.badge}
-                  </span>
+                {/* Positioning Label Badge with Official 3D Gold Logo */}
+                <div className="flex flex-wrap items-center gap-3">
+                  <PlydotcomWatermark variant="hero-badge" />
+                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#003F40] border border-[#D6B58C]/40 shadow-sm">
+                    <span className="w-2 h-2 rounded-full bg-[#D6B58C]" />
+                    <span className="text-xs font-mono font-bold tracking-widest text-[#D6B58C] uppercase">
+                      {t.hero.badge}
+                    </span>
+                  </div>
                 </div>
 
                 <div className="space-y-2">
@@ -142,7 +160,7 @@ export default function HomePage() {
               <div className="lg:col-span-5 relative flex justify-center">
                 <div className="relative w-full max-w-md aspect-[4/5] rounded-2xl overflow-hidden border-2 border-[#D6B58C]/40 shadow-2xl bg-[#001F22]">
                   <Image
-                    src="/assets/founder-rakesh-patil.svg"
+                    src="/assets/aistudio/DSC_5382_52a98927.JPG"
                     alt="Rakesh Patil, Founder of PLYDOTCOM Wholesale Plywood Pune"
                     fill
                     className="object-cover"
@@ -151,6 +169,9 @@ export default function HomePage() {
                   />
                   {/* Subtle Dark Teal Gradient Overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-[#001F22] via-transparent to-transparent opacity-80" />
+
+                  {/* Branded Watermark Stamp */}
+                  <PlydotcomWatermark variant="watermark" size="sm" position="top-right" className="m-3" />
 
                   {/* Founder Caption Pill */}
                   <div className="absolute bottom-4 left-4 right-4 p-3.5 rounded-xl bg-[#002F32]/90 border border-[#D6B58C]/35 backdrop-blur-xs">
@@ -303,8 +324,8 @@ export default function HomePage() {
             <div className="lg:col-span-5 relative">
               <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border-2 border-[#D6B58C]/40 shadow-xl bg-[#002F32]">
                 <Image
-                  src="/assets/gallery/showroom-counter.svg"
-                  alt="PLYDOTCOM Wholesale Counter and Sus Gaon Depot"
+                  src="/assets/aistudio/IMG-20261102-WA0034_68b39730.jpg"
+                  alt="PLYDOTCOM Physical Wholesale Depot Storefront at Sus Gaon, Pune"
                   fill
                   className="object-cover"
                   referrerPolicy="no-referrer"
@@ -468,6 +489,48 @@ export default function HomePage() {
             ))}
           </div>
 
+          {/* Official Authorised Distributor Creative Banner */}
+          <div className="mt-10 rounded-3xl overflow-hidden border-2 border-[#D6B58C]/40 bg-[#002F32] shadow-xl">
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
+              <div className="lg:col-span-7 relative aspect-[16/9] w-full bg-[#001F22]">
+                <Image
+                  src="/assets/aistudio/IMG-20261102-WA0031_ffcea62b.jpg"
+                  alt="Official Authorised Distributor Banner — CenturyPly, ArchidPly, Greenply, Royale Touche"
+                  fill
+                  className="object-contain p-2"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
+              <div className="lg:col-span-5 p-6 sm:p-8 space-y-4 text-white">
+                <span className="text-xs font-mono font-bold text-[#D6B58C] uppercase tracking-wider bg-[#003F40] px-3 py-1 rounded-full border border-[#D6B58C]/30">
+                  VERIFIED TRADE PARTNERSHIP
+                </span>
+                <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#F8F5EF]">
+                  Direct Factory Channels &amp; 100% Genuine Manufacturer Guarantee
+                </h3>
+                <p className="text-xs sm:text-sm text-[#E2C7A3] leading-relaxed">
+                  Every board supplied through our Sus Gaon depot carries authentic QR codes, manufacturer batch stamps, and brand warranties across CenturyPly, ArchidPly, Greenply, and Royale Touche.
+                </p>
+                <div className="pt-2 flex flex-wrap gap-3">
+                  <Link
+                    href="/brands"
+                    className="px-4 py-2.5 rounded-xl bg-[#D6B58C] text-[#003F40] text-xs font-bold font-mono hover:bg-[#E2C7A3] transition-colors shadow-sm"
+                  >
+                    View All 4 Brands →
+                  </Link>
+                  <a
+                    href={BUSINESS.phones.primary.waLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-2.5 rounded-xl border border-[#D6B58C]/40 text-[#E2C7A3] hover:text-white text-xs font-mono transition-colors"
+                  >
+                    WhatsApp Trade Desk
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div className="mt-8 text-center">
             <Link
               href="/brands"
@@ -511,6 +574,7 @@ export default function HomePage() {
                         className="object-cover group-hover:scale-105 transition-transform duration-300"
                         referrerPolicy="no-referrer"
                       />
+                      <PlydotcomWatermark variant="stamp" position="bottom-right" className="m-1.5" />
                     </div>
                     <span className="text-[11px] font-mono text-[#D6B58C] font-semibold">
                       SERVICE 0{idx + 1}
@@ -542,6 +606,13 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        {/* ======================================================== */}
+        {/* 8.5 PLYWOOD FURNITURE & INTERIOR APPLICATIONS SHOWCASE */}
+        {/* ======================================================== */}
+        <PlywoodFurnitureShowcase onOpenEnquiry={(prefill) => openQuickEnquiry(prefill)} />
+
+        <LayerDivider />
 
         {/* ======================================================== */}
         {/* 9. WHY PLYDOTCOM (6 Verified Trade Points) */}
@@ -606,13 +677,15 @@ export default function HomePage() {
                 <div
                   key={item.id}
                   onClick={() => setSelectedGalleryItem(item)}
-                  className="relative aspect-square rounded-xl overflow-hidden bg-[#002F32] border border-[#D6B58C]/30 cursor-pointer group hover:border-[#D6B58C] transition-all"
+                  className="relative aspect-square rounded-xl overflow-hidden bg-[#001F22] border border-[#D6B58C]/30 cursor-pointer group hover:border-[#D6B58C] transition-all"
                 >
                   <Image
                     src={item.image}
                     alt={item.title}
                     fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                    className={`transition-transform duration-300 group-hover:scale-105 ${
+                      item.aspect === "tall" || item.aspect === "portrait" ? "object-contain p-2" : "object-cover"
+                    }`}
                     referrerPolicy="no-referrer"
                   />
                   <div className="absolute inset-0 bg-[#002F32]/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-3 text-center">
@@ -621,6 +694,13 @@ export default function HomePage() {
                       <span>View</span>
                     </span>
                   </div>
+                  {/* Subtle Orientation pill */}
+                  <span className="absolute top-2 left-2 text-[9px] font-mono text-white/90 bg-black/70 px-1.5 py-0.5 rounded border border-white/20">
+                    {item.orientationLabel ? item.orientationLabel.split(" ")[0] : item.aspect}
+                  </span>
+
+                  {/* Branded Watermark Stamp */}
+                  <PlydotcomWatermark variant="stamp" position="bottom-right" className="m-1" />
                 </div>
               ))}
             </div>

@@ -20,12 +20,12 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
           {/* Col 1: Business Identity & Founder */}
           <div className="lg:col-span-2 space-y-4">
-            <div className="relative w-56 h-14">
+            <div className="relative w-56 h-16">
               <Image
-                src="/assets/logo.svg"
+                src="/assets/aistudio/file_00000000f38c82118b091ee25a335375_a48a552e.png"
                 alt="PLYDOTCOM Wholesale Plywood Logo"
                 fill
-                className="object-contain object-left"
+                className="object-contain object-left drop-shadow-md"
                 referrerPolicy="no-referrer"
               />
             </div>

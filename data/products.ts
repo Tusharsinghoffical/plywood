@@ -29,7 +29,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     slug: "plywood-blockboards",
     name: "Plywood & Block Boards",
     shortDescription: "Calibrated commercial, marine grade BWP/BWR, and heavy-load block boards for durable furniture carcasses.",
-    image: "/assets/products/plywood-hero.svg",
+    image: "/assets/aistudio/IMG-20261102-WA0029_1f8ca1cb.jpg",
     featuredOnHome: true,
     highlightPoints: ["Alternate hardwood veneer plies", "Resin bonding & boiling water proof options", "Calibrated uniform thickness"],
   },
@@ -101,15 +101,45 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
 export const PRODUCTS: ProductItem[] = [
   // Plywood & Block Boards
   {
-    id: "ply-01",
-    slug: "marine-grade-bwp-plywood",
-    name: "BWP Marine Grade Plywood (710 IS)",
+    id: "ply-00",
+    slug: "centuryply-architect-ply-bwp-marine",
+    name: "CenturyPly Architect Ply (Luxury BWP IS:710)",
     categoryId: "plywood-blockboards",
     categoryName: "Plywood & Block Boards",
-    shortDescription: "Boiling Water Proof marine ply bonded with synthetic phenol formaldehyde resin, ideal for kitchens and wet zones.",
-    images: ["/assets/products/plywood-hero.svg"],
+    shortDescription: "CenturyPly's flagship luxury BWP marine plywood with Firewall & ViroKill technology, backed by 10-year Total Cover Warranty.",
+    images: [
+      "/assets/aistudio/Architect_Ply_Plywood_Facelift_72_mm_030826_1_e85f023a4f_bb14d4e1.jpg",
+      "/assets/aistudio/Architect_Ply_Plywood_Facelift_72_mm_030826_1_c93e4e06dd_36808ad3.jpg",
+    ],
     enquiryOnly: true,
-    features: ["Calibrated Core & Face", "Phenolic Resin Bonding", "Termite & Borer Treated", "Ideal for Wet Areas"],
+    features: [
+      "10-Year Total Cover Warranty",
+      "Firewall Delay Ignition Tech",
+      "ViroKill 99.99% Anti-Microbial",
+      "Boiling Water Proof IS:710-2024",
+      "GLP Borer & Termite Proof",
+    ],
+  },
+  {
+    id: "ply-01",
+    slug: "marine-grade-bwp-plywood",
+    name: "CenturyPly Club Prime & BWP Marine Grade",
+    categoryId: "plywood-blockboards",
+    categoryName: "Plywood & Block Boards",
+    shortDescription: "Passes 25 stringent BIS tests with One India One Price commitment (₹171/unit MRP for 19mm approx). Phenolic resin bonded for kitchens and damp areas.",
+    images: [
+      "/assets/aistudio/Architect_Ply_Plywood_Facelift_72_mm_030826_1_c93e4e06dd_36808ad3.jpg",
+      "/assets/aistudio/IMG-20261102-WA0033_fa127fe5.jpg",
+      "/assets/aistudio/IMG-20261102-WA0029_1f8ca1cb.jpg",
+    ],
+    enquiryOnly: true,
+    features: [
+      "Passes 25 BIS Tests",
+      "Total Cover Warranty",
+      "Calibrated Core & Face",
+      "Phenolic Resin Bonding",
+      "Termite & Borer Treated",
+    ],
   },
   {
     id: "ply-02",
@@ -135,6 +165,24 @@ export const PRODUCTS: ProductItem[] = [
   },
 
   // Laminates & Veneers
+  {
+    id: "lam-00",
+    slug: "10mm-wooden-laminate-plywood-sheets",
+    name: "10mm Decorative Wooden Laminate Plywood Sheets",
+    categoryId: "laminates-veneers",
+    categoryName: "Laminates & Veneers",
+    shortDescription: "Factory-pressed natural teak, walnut and light oak decorative laminate sheets on 10mm calibrated plywood.",
+    images: [
+      "/assets/aistudio/10-mm-wooden-laminate-plywood-sheet-500x500_89dd5106.jpg",
+    ],
+    enquiryOnly: true,
+    features: [
+      "Natural Woodgrain Textures",
+      "Cold-Press Factory Adhesion",
+      "10mm Calibrated Core",
+      "Ready for Wardrobes & Wall Cladding",
+    ],
+  },
   {
     id: "lam-01",
     slug: "royale-touche-luxury-laminates",

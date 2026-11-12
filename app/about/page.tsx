@@ -9,6 +9,7 @@ import Footer from "@/components/Footer";
 import SupportWidgets, { ActivePanel } from "@/components/SupportWidgets";
 import BackToTop from "@/components/BackToTop";
 import LayerDivider from "@/components/LayerDivider";
+import PlydotcomWatermark from "@/components/PlydotcomWatermark";
 import { BUSINESS } from "@/data/business";
 import { BRANDS } from "@/data/brands";
 import { Locale } from "@/data/i18n";
@@ -35,9 +36,12 @@ export default function AboutPage() {
         {/* Hero Header */}
         <section className="bg-[#002F32] text-[#F8F5EF] py-14 lg:py-20 border-b border-[#D6B58C]/25 relative">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-            <span className="text-xs font-mono font-bold tracking-widest text-[#D6B58C] uppercase bg-[#003F40] px-3 py-1 rounded-full border border-[#D6B58C]/30">
-              WHOLESALE BUSINESS PROFILE
-            </span>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <span className="text-xs font-mono font-bold tracking-widest text-[#D6B58C] uppercase bg-[#003F40] px-3 py-1 rounded-full border border-[#D6B58C]/30 self-start">
+                WHOLESALE BUSINESS PROFILE
+              </span>
+              <PlydotcomWatermark variant="hero-badge" />
+            </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black text-white leading-tight">
               About PLYDOTCOM
             </h1>
@@ -56,7 +60,7 @@ export default function AboutPage() {
             <div className="lg:col-span-5 relative">
               <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border-2 border-[#D6B58C]/40 shadow-2xl bg-[#001F22]">
                 <Image
-                  src="/assets/founder-rakesh-patil.svg"
+                  src="/assets/aistudio/DSC_5382_52a98927.JPG"
                   alt="Rakesh Patil, Founder of PLYDOTCOM"
                   fill
                   className="object-cover"
@@ -64,6 +68,7 @@ export default function AboutPage() {
                   referrerPolicy="no-referrer"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#001F22] via-transparent to-transparent opacity-80" />
+                <PlydotcomWatermark variant="watermark" size="sm" position="top-right" className="m-3" />
                 <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-[#002F32]/90 border border-[#D6B58C]/30">
                   <div className="flex items-center gap-2">
                     <UserCheck className="w-5 h-5 text-[#D6B58C]" />
@@ -191,12 +196,86 @@ export default function AboutPage() {
 
             <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-[#D6B58C]/40 bg-[#002F32]">
               <Image
-                src="/assets/gallery/showroom-counter.svg"
-                alt="PLYDOTCOM Depot Counter"
+                src="/assets/aistudio/IMG-20261102-WA0034_68b39730.jpg"
+                alt="PLYDOTCOM Physical Depot Storefront at Sus Gaon, Pune"
                 fill
                 className="object-cover"
                 referrerPolicy="no-referrer"
               />
+              <PlydotcomWatermark variant="watermark" size="md" position="bottom-right" className="m-3" />
+            </div>
+          </div>
+        </section>
+
+        {/* Official Brand Campaign & Trade Credentials */}
+        <section className="bg-[#001F22] text-[#F8F5EF] py-16 border-t border-[#D6B58C]/30">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div className="text-center max-w-2xl mx-auto space-y-2">
+              <span className="text-xs font-mono font-bold tracking-widest text-[#D6B58C] uppercase">
+                BRAND CAMPAIGN &amp; TRADE CARDS
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white">
+                Authentic Brand Collateral &amp; Regional Identity
+              </h2>
+              <p className="text-xs sm:text-sm text-[#E2C7A3]">
+                Verified official marketing posters, regional Marathi campaigns, and trade desk credentials directly from our management.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {/* Card 1: Marathi campaign */}
+              <div className="rounded-2xl bg-[#002F32] border border-[#D6B58C]/30 overflow-hidden shadow-lg flex flex-col">
+                <div className="relative aspect-[2/3] w-full bg-[#001F22]">
+                  <Image
+                    src="/assets/aistudio/IMG-20261102-WA0032_080ab9b1.jpg"
+                    alt="दर्जेदार प्लायवूड म्हणजे प्लाय डॉट कॉम — Official Marathi Campaign"
+                    fill
+                    className="object-contain p-2"
+                    referrerPolicy="no-referrer"
+                  />
+                  <PlydotcomWatermark variant="stamp" position="bottom-right" className="m-2" />
+                </div>
+                <div className="p-4 space-y-1">
+                  <h3 className="text-sm font-bold text-white">दर्जेदार प्लायवूड म्हणजे प्लाय डॉट कॉम</h3>
+                  <p className="text-xs text-[#E2C7A3]">Regional Marathi brand campaign emphasizing certified wholesale plywood and carpentry solutions.</p>
+                </div>
+              </div>
+
+              {/* Card 2: Build Better Spaces Poster */}
+              <div className="rounded-2xl bg-[#002F32] border border-[#D6B58C]/30 overflow-hidden shadow-lg flex flex-col">
+                <div className="relative aspect-[2/3] w-full bg-[#001F22]">
+                  <Image
+                    src="/assets/aistudio/IMG-20261102-WA0030_a5d5e7ac.jpg"
+                    alt="Build Better Spaces with Trusted Plywood Solutions — Official Poster"
+                    fill
+                    className="object-contain p-2"
+                    referrerPolicy="no-referrer"
+                  />
+                  <PlydotcomWatermark variant="stamp" position="bottom-right" className="m-2" />
+                </div>
+                <div className="p-4 space-y-1">
+                  <h3 className="text-sm font-bold text-white">Build Better Spaces</h3>
+                  <p className="text-xs text-[#E2C7A3]">Brand ambassador poster with Founder Rakesh Patil highlighting complete wood &amp; hardware supplies.</p>
+                </div>
+              </div>
+
+              {/* Card 3: Official Luxury Visiting Card */}
+              <div className="rounded-2xl bg-[#002F32] border border-[#D6B58C]/30 overflow-hidden shadow-lg flex flex-col">
+                <div className="relative aspect-[4/5] w-full bg-[#001F22]">
+                  <Image
+                    src="/assets/aistudio/Screenshot_20261112-182111_ee894086.jpg"
+                    alt="Official Trade Desk Visiting Card & Distributor Credentials"
+                    fill
+                    className="object-contain p-2"
+                    referrerPolicy="no-referrer"
+                  />
+                  <PlydotcomWatermark variant="stamp" position="bottom-right" className="m-2" />
+                </div>
+                <div className="p-4 space-y-1">
+                  <h3 className="text-sm font-bold text-white">Trade Desk Credentials</h3>
+                  <p className="text-xs text-[#E2C7A3]">Official visiting card verifying founder details, email, website, and authorized brand associations.</p>
+                </div>
+              </div>
             </div>
           </div>
         </section>

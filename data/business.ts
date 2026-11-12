@@ -5,11 +5,13 @@ export interface BusinessData {
   name: string;
   positioning: string;
   tagline: string;
+  logoUrl: string;
   founder: {
     name: string;
     designation: string;
     photoUrl: string;
   };
+  storefrontPhotoUrl?: string;
   email: string;
   website: string;
   canonicalUrl: string;
@@ -68,11 +70,13 @@ export const BUSINESS: BusinessData = {
   name: "PLYDOTCOM",
   positioning: "WHOLESALE PLYWOOD",
   tagline: "BUILD BETTER SPACES WITH TRUSTED PLYWOOD SOLUTIONS",
+  logoUrl: "/assets/aistudio/file_00000000f38c82118b091ee25a335375_a48a552e.png",
   founder: {
     name: "Rakesh Patil",
     designation: "Founder",
-    photoUrl: "/assets/founder-placeholder.svg", // Uncropped real profile representation
+    photoUrl: "/assets/aistudio/DSC_5382_52a98927.JPG",
   },
+  storefrontPhotoUrl: "/assets/aistudio/IMG-20261102-WA0034_68b39730.jpg",
   email: "plydotcom@gmail.com",
   website: "www.plydotcom.in",
   canonicalUrl: "https://www.plydotcom.in",

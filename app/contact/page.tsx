@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
+import Image from "next/image";
 import {
   Phone,
   Mail,
@@ -8,6 +9,7 @@ import {
   MessageCircle,
   ExternalLink,
   CheckCircle2,
+  AlertCircle,
   Clock,
   Send,
   Building2,
@@ -18,10 +20,15 @@ import Footer from "@/components/Footer";
 import SupportWidgets, { ActivePanel } from "@/components/SupportWidgets";
 import BackToTop from "@/components/BackToTop";
 import LayerDivider from "@/components/LayerDivider";
+import ContactFaq from "@/components/ContactFaq";
+import PlydotcomWatermark from "@/components/PlydotcomWatermark";
+import EnquirySuccessConfirmation from "@/components/EnquirySuccessConfirmation";
 import { BUSINESS } from "@/data/business";
 import { Locale } from "@/data/i18n";
 import { getEnquiryDraft, saveEnquiryDraft, clearEnquiryDraft, EnquiryDraft } from "@/lib/enquiryDraft";
 import { prepareEnquirySubmission, validatePhone } from "@/lib/submitEnquiry";
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function ContactPage() {
   const [currentLocale, setCurrentLocale] = useState<Locale>("en");
@@ -34,6 +41,57 @@ export default function ContactPage() {
   const [lastWaUrl, setLastWaUrl] = useState("");
   const [honeypot, setHoneypot] = useState("");
   const [mountTime] = useState(() => Date.now());
+
+  // Real-time field interaction tracking
+  const [phoneTouched, setPhoneTouched] = useState(false);
+  const [emailTouched, setEmailTouched] = useState(false);
+
+  // Real-time Phone Validation Calculation
+  const cleanPhone = draft.phone ? draft.phone.replace(/\D/g, "") : "";
+  const phoneFeedback = useMemo(() => {
+    if (!draft.phone.trim()) {
+      return { isValid: false, message: "Mobile number is required for quote dispatch" };
+    }
+    if (cleanPhone.length < 10) {
+      return {
+        isValid: false,
+        message: `Must be 10 digits (${cleanPhone.length}/10 entered)`,
+      };
+    }
+    if (cleanPhone.length === 10) {
+      if (!/^[6-9]/.test(cleanPhone)) {
+        return {
+          isValid: false,
+          message: "Indian mobile numbers must start with 6, 7, 8, or 9",
+        };
+      }
+      return {
+        isValid: true,
+        message: "Valid 10-digit Indian mobile number",
+      };
+    }
+    return {
+      isValid: false,
+      message: `Number exceeds 10 digits (${cleanPhone.length} entered)`,
+    };
+  }, [draft.phone, cleanPhone]);
+
+  // Real-time Email Validation Calculation
+  const emailFeedback = useMemo(() => {
+    if (!draft.email.trim()) {
+      return { isValid: true, message: "" }; // Optional
+    }
+    if (EMAIL_REGEX.test(draft.email.trim())) {
+      return {
+        isValid: true,
+        message: "Valid email address format",
+      };
+    }
+    return {
+      isValid: false,
+      message: "Please enter a valid email address (e.g. name@example.com)",
+    };
+  }, [draft.email]);
 
   // Check URL query parameters for pre-filling buyer type or category
   useEffect(() => {
@@ -62,12 +120,18 @@ export default function ContactPage() {
       return;
     }
 
+    setPhoneTouched(true);
+    setEmailTouched(true);
+
     const errs: Record<string, string> = {};
     if (!draft.fullName.trim()) {
       errs.fullName = "Please enter your full name";
     }
-    if (!draft.phone.trim() || !validatePhone(draft.phone)) {
-      errs.phone = "Please enter a valid 10-digit Indian mobile number";
+    if (!draft.phone.trim() || !phoneFeedback.isValid) {
+      errs.phone = phoneFeedback.message || "Please enter a valid 10-digit Indian mobile number";
+    }
+    if (draft.email.trim() && !emailFeedback.isValid) {
+      errs.email = emailFeedback.message;
     }
 
     if (Object.keys(errs).length > 0) {
@@ -101,9 +165,12 @@ export default function ContactPage() {
         {/* Header */}
         <section className="bg-[#002F32] text-[#F8F5EF] py-14 lg:py-20 border-b border-[#D6B58C]/25">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-            <span className="text-xs font-mono font-bold tracking-widest text-[#D6B58C] uppercase bg-[#003F40] px-3 py-1 rounded-full border border-[#D6B58C]/30">
-              TRADE INQUIRIES &amp; DEPOT VISIT
-            </span>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <span className="text-xs font-mono font-bold tracking-widest text-[#D6B58C] uppercase bg-[#003F40] px-3 py-1 rounded-full border border-[#D6B58C]/30 self-start">
+                TRADE INQUIRIES &amp; DEPOT VISIT
+              </span>
+              <PlydotcomWatermark variant="hero-badge" />
+            </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black text-white leading-tight">
               Contact PLYDOTCOM
             </h1>
@@ -130,6 +197,23 @@ export default function ContactPage() {
                 <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
                   Located near Shetty Garage on Sus-Pashan Road, our depot handles direct vehicle loading, pallet distribution, and carpenter cutting orders.
                 </p>
+
+                {/* Depot Real Storefront Photo */}
+                <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden border border-[#D6B58C]/40 shadow-md bg-[#002F32]">
+                  <Image
+                    src="/assets/aistudio/IMG-20261102-WA0034_68b39730.jpg"
+                    alt="PLYDOTCOM Wholesale Counter & Storefront on Sus-Pashan Road, Sus Gaon, Pune"
+                    fill
+                    className="object-cover"
+                    priority
+                    referrerPolicy="no-referrer"
+                  />
+                  <PlydotcomWatermark variant="watermark" size="md" position="bottom-right" className="m-2" />
+                  <div className="absolute bottom-2 left-2 right-2 px-3 py-1.5 rounded-lg bg-[#002F32]/85 border border-[#D6B58C]/30 text-[11px] font-mono text-[#D6B58C] flex items-center justify-between">
+                    <span>Depot Entrance • Sus Gaon</span>
+                    <span className="text-white font-bold">Pune - 411021</span>
+                  </div>
+                </div>
               </div>
 
               {/* Verified Information Cards */}
@@ -224,6 +308,30 @@ export default function ContactPage() {
                   </a>
                 </div>
               </div>
+
+              {/* Official Trade Visiting Card */}
+              <div className="p-4 rounded-2xl bg-[#002F32] border border-[#D6B58C]/40 text-white space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-mono font-bold text-[#D6B58C] uppercase tracking-wider">
+                    OFFICIAL TRADE VISITING CARD
+                  </span>
+                  <span className="text-[10px] font-mono bg-[#003F40] px-2 py-0.5 rounded text-gray-300">
+                    DIRECT CONTACT
+                  </span>
+                </div>
+                <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#001F22] border border-[#D6B58C]/30">
+                  <Image
+                    src="/assets/aistudio/IMG-20261102-WA0028_86c50157.jpg"
+                    alt="PLYDOTCOM Founder Rakesh Patil Official Trade Visiting Card"
+                    fill
+                    className="object-contain"
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
+                <p className="text-[11px] text-[#E2C7A3] leading-relaxed">
+                  Founder Rakesh Patil • Tapkir Wasti, Sus Gaon, Pune. Save or screenshot for direct trade dispatch.
+                </p>
+              </div>
             </div>
 
             {/* Right 7 Cols: On-Page Enquiry Form */}
@@ -245,42 +353,20 @@ export default function ContactPage() {
                 </div>
 
                 {submissionState === "opened" ? (
-                  <div className="space-y-5 text-center py-8">
-                    <div className="w-14 h-14 rounded-full bg-[#128C7E]/20 text-[#128C7E] flex items-center justify-center mx-auto">
-                      <Check className="w-8 h-8" />
-                    </div>
-                    <h4 className="text-lg font-bold text-[#003F40]">
-                      Your Message is Ready in WhatsApp
-                    </h4>
-                    <p className="text-xs sm:text-sm text-gray-700 leading-relaxed max-w-md mx-auto">
-                      Please press <strong className="text-gray-900">Send</strong> in WhatsApp to deliver your requirement directly to our Sus Gaon team.
-                    </p>
-                    {lastWaUrl && (
-                      <div className="pt-2">
-                        <a
-                          href={lastWaUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs text-[#003F40] font-bold hover:underline font-mono"
-                        >
-                          <span>If WhatsApp did not open automatically, click here to retry</span>
-                          <ExternalLink className="w-3.5 h-3.5" />
-                        </a>
-                      </div>
-                    )}
-                    <div className="pt-4 flex gap-3 justify-center">
-                      <button
-                        onClick={() => {
-                          setSubmissionState("idle");
-                          clearEnquiryDraft();
-                          setDraft(getEnquiryDraft());
-                        }}
-                        className="px-5 py-2.5 rounded-xl bg-[#003F40] text-[#D6B58C] text-xs font-mono font-bold hover:bg-[#002F32]"
-                      >
-                        Submit Another Inquiry
-                      </button>
-                    </div>
-                  </div>
+                  <EnquirySuccessConfirmation
+                    theme="light"
+                    whatsappUrl={lastWaUrl}
+                    fullName={draft.fullName}
+                    phone={draft.phone}
+                    category={draft.interestedIn}
+                    onReset={() => {
+                      setSubmissionState("idle");
+                      clearEnquiryDraft();
+                      setDraft(getEnquiryDraft());
+                      setPhoneTouched(false);
+                      setEmailTouched(false);
+                    }}
+                  />
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-4">
                     {/* Honeypot anti-spam field */}
@@ -316,44 +402,141 @@ export default function ContactPage() {
                       )}
                     </div>
 
-                    {/* Phone & Email Row */}
+                    {/* Phone & Email Row with Real-Time Inline Validation */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      {/* Mobile Number Field */}
                       <div>
-                        <label htmlFor="contact-phone" className="block text-xs font-mono font-bold text-[#003F40] mb-1">
-                          Mobile Number <span className="text-red-500">*</span>
-                        </label>
-                        <input
-                          id="contact-phone"
-                          type="tel"
-                          required
-                          value={draft.phone}
-                          onChange={(e) => {
-                            const upd = saveEnquiryDraft({ phone: e.target.value });
-                            setDraft(upd);
-                          }}
-                          placeholder="10-digit Indian mobile"
-                          className="w-full px-4 py-2.5 rounded-xl bg-[#F8F5EF] border border-[#D6B58C]/40 text-sm focus:outline-none focus:ring-1 focus:ring-[#003F40]"
-                        />
-                        {errors.phone && (
+                        <div className="flex items-center justify-between mb-1">
+                          <label htmlFor="contact-phone" className="block text-xs font-mono font-bold text-[#003F40]">
+                            Mobile Number <span className="text-red-500">*</span>
+                          </label>
+                          {phoneTouched && (
+                            <span
+                              className={`text-[10px] font-mono font-semibold ${
+                                phoneFeedback.isValid ? "text-green-600" : "text-amber-600"
+                              }`}
+                            >
+                              {cleanPhone.length}/10 digits
+                            </span>
+                          )}
+                        </div>
+                        <div className="relative">
+                          <input
+                            id="contact-phone"
+                            type="tel"
+                            required
+                            value={draft.phone}
+                            onFocus={() => setPhoneTouched(true)}
+                            onChange={(e) => {
+                              setPhoneTouched(true);
+                              const upd = saveEnquiryDraft({ phone: e.target.value });
+                              setDraft(upd);
+                              if (errors.phone) {
+                                setErrors((prev) => {
+                                  const n = { ...prev };
+                                  delete n.phone;
+                                  return n;
+                                });
+                              }
+                            }}
+                            placeholder="e.g. 9823012345"
+                            className={`w-full px-4 py-2.5 pr-10 rounded-xl bg-[#F8F5EF] text-sm transition-all focus:outline-none border ${
+                              phoneTouched && draft.phone.trim()
+                                ? phoneFeedback.isValid
+                                  ? "border-green-500 focus:ring-2 focus:ring-green-500/20 bg-green-50/20"
+                                  : "border-red-400 focus:ring-2 focus:ring-red-400/20 bg-red-50/20"
+                                : "border-[#D6B58C]/40 focus:ring-1 focus:ring-[#003F40]"
+                            }`}
+                          />
+                          <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
+                            {phoneTouched && draft.phone.trim() ? (
+                              phoneFeedback.isValid ? (
+                                <CheckCircle2 className="w-4 h-4 text-green-600" />
+                              ) : (
+                                <AlertCircle className="w-4 h-4 text-red-500" />
+                              )
+                            ) : null}
+                          </div>
+                        </div>
+                        {phoneTouched && draft.phone.trim() && (
+                          <p
+                            className={`text-[11px] font-mono mt-1 flex items-center gap-1 ${
+                              phoneFeedback.isValid ? "text-green-600" : "text-red-500"
+                            }`}
+                          >
+                            <span>{phoneFeedback.message}</span>
+                          </p>
+                        )}
+                        {errors.phone && !phoneTouched && (
                           <p className="text-[11px] text-red-500 mt-1">{errors.phone}</p>
                         )}
                       </div>
 
+                      {/* Email Address Field */}
                       <div>
-                        <label htmlFor="contact-email" className="block text-xs font-mono font-bold text-[#003F40] mb-1">
-                          Email Address <span className="text-gray-400 font-normal">(Optional)</span>
-                        </label>
-                        <input
-                          id="contact-email"
-                          type="email"
-                          value={draft.email}
-                          onChange={(e) => {
-                            const upd = saveEnquiryDraft({ email: e.target.value });
-                            setDraft(upd);
-                          }}
-                          placeholder="name@example.com"
-                          className="w-full px-4 py-2.5 rounded-xl bg-[#F8F5EF] border border-[#D6B58C]/40 text-sm focus:outline-none focus:ring-1 focus:ring-[#003F40]"
-                        />
+                        <div className="flex items-center justify-between mb-1">
+                          <label htmlFor="contact-email" className="block text-xs font-mono font-bold text-[#003F40]">
+                            Email Address <span className="text-gray-400 font-normal">(Optional)</span>
+                          </label>
+                          {draft.email.trim() && (
+                            <span
+                              className={`text-[10px] font-mono ${
+                                emailFeedback.isValid ? "text-green-600" : "text-amber-600"
+                              }`}
+                            >
+                              {emailFeedback.isValid ? "Valid" : "Check format"}
+                            </span>
+                          )}
+                        </div>
+                        <div className="relative">
+                          <input
+                            id="contact-email"
+                            type="email"
+                            value={draft.email}
+                            onFocus={() => setEmailTouched(true)}
+                            onChange={(e) => {
+                              setEmailTouched(true);
+                              const upd = saveEnquiryDraft({ email: e.target.value });
+                              setDraft(upd);
+                              if (errors.email) {
+                                setErrors((prev) => {
+                                  const n = { ...prev };
+                                  delete n.email;
+                                  return n;
+                                });
+                              }
+                            }}
+                            placeholder="name@example.com"
+                            className={`w-full px-4 py-2.5 pr-10 rounded-xl bg-[#F8F5EF] text-sm transition-all focus:outline-none border ${
+                              emailTouched && draft.email.trim()
+                                ? emailFeedback.isValid
+                                  ? "border-green-500 focus:ring-2 focus:ring-green-500/20 bg-green-50/20"
+                                  : "border-red-400 focus:ring-2 focus:ring-red-400/20 bg-red-50/20"
+                                : "border-[#D6B58C]/40 focus:ring-1 focus:ring-[#003F40]"
+                            }`}
+                          />
+                          <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
+                            {emailTouched && draft.email.trim() ? (
+                              emailFeedback.isValid ? (
+                                <CheckCircle2 className="w-4 h-4 text-green-600" />
+                              ) : (
+                                <AlertCircle className="w-4 h-4 text-red-500" />
+                              )
+                            ) : null}
+                          </div>
+                        </div>
+                        {emailTouched && draft.email.trim() && (
+                          <p
+                            className={`text-[11px] font-mono mt-1 flex items-center gap-1 ${
+                              emailFeedback.isValid ? "text-green-600" : "text-red-500"
+                            }`}
+                          >
+                            <span>{emailFeedback.message}</span>
+                          </p>
+                        )}
+                        {errors.email && (
+                          <p className="text-[11px] text-red-500 mt-1">{errors.email}</p>
+                        )}
                       </div>
                     </div>
 
@@ -456,6 +639,13 @@ export default function ContactPage() {
             </div>
           </div>
         </section>
+
+        <LayerDivider />
+
+        {/* Frequently Asked Questions Section */}
+        <ContactFaq />
+
+        <LayerDivider />
 
         {/* Lazy Google Maps Embed Section */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">

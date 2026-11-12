@@ -4,6 +4,7 @@ import React, { useEffect } from "react";
 import Image from "next/image";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { GalleryItem } from "@/data/gallery";
+import PlydotcomWatermark from "@/components/PlydotcomWatermark";
 
 export interface ImageLightboxProps {
   item: GalleryItem | null;
@@ -74,7 +75,7 @@ export default function ImageLightbox({
 
       {/* Image Container */}
       <div className="relative max-w-5xl max-h-[85vh] w-full flex flex-col items-center">
-        <div className="relative w-full h-[65vh] sm:h-[72vh]">
+        <div className="relative w-full h-[65vh] sm:h-[72vh] rounded-xl overflow-hidden bg-[#001416]/80 border border-[#D6B58C]/20">
           <Image
             src={item.image}
             alt={item.title}
@@ -83,6 +84,8 @@ export default function ImageLightbox({
             priority
             referrerPolicy="no-referrer"
           />
+          {/* Branded Watermark Component */}
+          <PlydotcomWatermark variant="watermark" size="md" position="bottom-right" className="m-2" />
         </div>
 
         {/* Caption */}

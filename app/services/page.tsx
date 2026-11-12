@@ -9,6 +9,7 @@ import Footer from "@/components/Footer";
 import SupportWidgets, { ActivePanel } from "@/components/SupportWidgets";
 import BackToTop from "@/components/BackToTop";
 import LayerDivider from "@/components/LayerDivider";
+import PlydotcomWatermark from "@/components/PlydotcomWatermark";
 import { SERVICES } from "@/data/services";
 import { BUSINESS } from "@/data/business";
 import { Locale } from "@/data/i18n";
@@ -51,9 +52,12 @@ export default function ServicesPage() {
           />
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 relative z-10">
-            <span className="text-xs font-mono font-bold tracking-widest text-[#D6B58C] uppercase bg-[#003F40] px-3 py-1 rounded-full border border-[#D6B58C]/30">
-              CRAFTSMANSHIP &amp; SPATIAL PLANNING
-            </span>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <span className="text-xs font-mono font-bold tracking-widest text-[#D6B58C] uppercase bg-[#003F40] px-3 py-1 rounded-full border border-[#D6B58C]/30 self-start">
+                CRAFTSMANSHIP &amp; SPATIAL PLANNING
+              </span>
+              <PlydotcomWatermark variant="hero-badge" />
+            </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black text-white leading-tight">
               Woodworking &amp; Interior Services
             </h1>
@@ -80,10 +84,15 @@ export default function ServicesPage() {
                     src={srv.heroImage}
                     alt={srv.title}
                     fill
-                    className="object-cover"
+                    className={
+                      srv.heroImage.includes("DSC_") || srv.heroImage.includes("WA0030")
+                        ? "object-contain p-2 bg-[#00181A]"
+                        : "object-cover"
+                    }
                     referrerPolicy="no-referrer"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#001F22] via-transparent to-transparent opacity-60" />
+                  <PlydotcomWatermark variant="stamp" position="bottom-right" className="m-2" />
                   <div className="absolute top-4 left-4 p-2.5 rounded-xl bg-[#002F32]/90 border border-[#D6B58C]/40">
                     {getServiceIcon(srv.id)}
                   </div>

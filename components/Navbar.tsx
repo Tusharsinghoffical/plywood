@@ -105,12 +105,12 @@ export default function Navbar({
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between" aria-label="Main Navigation">
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-3 py-2 group focus:outline-none focus:ring-2 focus:ring-[#D6B58C] rounded-lg">
-          <div className="relative w-44 sm:w-56 h-12">
+          <div className="relative w-44 sm:w-56 h-12 sm:h-14">
             <Image
-              src="/assets/logo.svg"
-              alt="PLYDOTCOM Wholesale Plywood & Interior Solutions Logo"
+              src="/assets/aistudio/file_00000000f38c82118b091ee25a335375_a48a552e.png"
+              alt="PLYDOTCOM Wholesale Plywood & Interior Solutions 3D Gold Logo"
               fill
-              className="object-contain object-left"
+              className="object-contain object-left drop-shadow-md"
               priority
               referrerPolicy="no-referrer"
             />
