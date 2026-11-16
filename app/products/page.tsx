@@ -390,19 +390,19 @@ export default function ProductsPage() {
                             src={prod.images[0]}
                             alt={prod.name}
                             fill
-                            className={`transition-transform duration-300 group-hover:scale-105 ${
-                              prod.images[0].includes("Architect_Ply") || prod.images[0].includes("10-mm") || prod.images[0].includes("WA0030") || prod.images[0].includes("WA0032") || prod.images[0].includes("DSC_")
-                                ? "object-contain p-2 bg-[#100E0C]"
-                                : "object-cover"
+                            className={`transition-transform duration-300 group-hover:scale-[1.03] ${
+                              prod.images[0].endsWith(".svg")
+                                ? "object-cover"
+                                : "object-contain p-1.5 bg-[#100E0C]"
                             }`}
                             referrerPolicy="no-referrer"
                           />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#14110F] via-transparent to-transparent opacity-60" />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#14110F] via-transparent to-transparent opacity-50 pointer-events-none" />
                           <span className="absolute top-2.5 left-2.5 text-[10px] font-mono font-bold text-[#27211C] bg-[#D49B4B] px-2 py-0.5 rounded shadow">
                             {prod.categoryName}
                           </span>
                           <span className="absolute top-2.5 right-2.5 text-[9px] font-mono text-white/90 bg-black/60 backdrop-blur-xs px-2 py-0.5 rounded border border-white/10">
-                            {prod.images[0].includes("e85f023a4f") ? "1:2 Sheet" : prod.images[0].includes("c93e4e06dd") || prod.images[0].includes("10-mm") ? "1:1 Macro" : "Proportional"}
+                            {prod.images[0].includes("e85f023a4f") ? "1:1 Sheet" : prod.images[0].includes("c93e4e06dd") || prod.images[0].includes("10-mm") ? "1:1 Macro" : "Proportional"}
                           </span>
 
                           {/* Branded Watermark Stamp */}

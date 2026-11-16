@@ -279,17 +279,19 @@ export default function ContactPage() {
                 </p>
 
                 {/* Depot Real Storefront Photo */}
-                <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden border border-[#D49B4B]/40 shadow-md bg-[#181411]">
-                  <Image
-                    src="/assets/aistudio/IMG-20261102-WA0034_68b39730.jpg"
-                    alt="PLYDOTCOM Wholesale Counter & Storefront on Sus-Pashan Road, Sus Gaon, Pune"
-                    fill
-                    className="object-cover"
-                    priority
-                    referrerPolicy="no-referrer"
-                  />
-                  <PlydotcomWatermark variant="watermark" size="md" position="bottom-right" className="m-2" />
-                  <div className="absolute bottom-2 left-2 right-2 px-3 py-1.5 rounded-lg bg-[#181411]/85 border border-[#D49B4B]/30 text-[11px] font-mono text-[#D49B4B] flex items-center justify-between">
+                <div className="rounded-2xl overflow-hidden border border-[#D49B4B]/40 shadow-md bg-[#100E0C]">
+                  <div className="relative aspect-[2/1] w-full">
+                    <Image
+                      src="/assets/aistudio/IMG-20261102-WA0034_68b39730.jpg"
+                      alt="PLYDOTCOM Wholesale Counter & Storefront on Sus-Pashan Road, Sus Gaon, Pune"
+                      fill
+                      className="object-contain"
+                      priority
+                      referrerPolicy="no-referrer"
+                    />
+                    <PlydotcomWatermark variant="watermark" size="md" position="bottom-right" className="m-2" />
+                  </div>
+                  <div className="px-3.5 py-2 bg-[#181411] border-t border-[#D49B4B]/30 text-[11px] font-mono text-[#D49B4B] flex items-center justify-between">
                     <span>Depot Entrance • Sus Gaon</span>
                     <span className="text-white font-bold">Pune - 411021</span>
                   </div>

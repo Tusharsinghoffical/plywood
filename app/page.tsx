@@ -149,7 +149,7 @@ export default function HomePage() {
                     src="/assets/aistudio/DSC_5382_52a98927.JPG"
                     alt="Rakesh Patil, Founder of PLYDOTCOM Wholesale Plywood Pune"
                     fill
-                    className="object-cover"
+                    className="object-cover object-top"
                     priority
                     referrerPolicy="no-referrer"
                   />
@@ -289,12 +289,12 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             {/* Visual Column */}
             <div className="lg:col-span-5 relative">
-              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border-2 border-[#D49B4B]/40 shadow-xl bg-[#181411]">
+              <div className="relative aspect-[2/1] rounded-2xl overflow-hidden border-2 border-[#D49B4B]/40 shadow-xl bg-[#100E0C]">
                 <Image
                   src="/assets/aistudio/IMG-20261102-WA0034_68b39730.jpg"
                   alt="PLYDOTCOM Physical Wholesale Depot Storefront at Sus Gaon, Pune"
                   fill
-                  className="object-cover"
+                  className="object-contain"
                   referrerPolicy="no-referrer"
                 />
               </div>
@@ -367,15 +367,17 @@ export default function HomePage() {
                   className="rounded-2xl bg-[#14110F] border border-[#D49B4B]/30 overflow-hidden flex flex-col group hover:border-[#D49B4B] transition-all hover:shadow-2xl"
                 >
                   {/* Category Image */}
-                  <div className="relative aspect-[4/3] w-full bg-[#181411] overflow-hidden">
+                  <div className="relative aspect-[4/3] w-full bg-[#100E0C] overflow-hidden">
                     <Image
                       src={cat.image}
                       alt={cat.name}
                       fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
+                      className={`transition-transform duration-300 group-hover:scale-105 ${
+                        cat.image.endsWith(".svg") ? "object-cover" : "object-contain p-1.5"
+                      }`}
                       referrerPolicy="no-referrer"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#14110F] via-transparent to-transparent opacity-80" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#14110F] via-transparent to-transparent opacity-60 pointer-events-none" />
                     <span className="absolute top-3 left-3 text-[10px] font-mono font-bold text-[#27211C] bg-[#D49B4B] px-2 py-0.5 rounded">
                       CAT 0{idx + 1}
                     </span>
@@ -533,12 +535,12 @@ export default function HomePage() {
                   className="rounded-2xl bg-[#14110F] border border-[#D49B4B]/30 p-6 flex flex-col justify-between space-y-5 hover:border-[#D49B4B] transition-all hover:shadow-xl group"
                 >
                   <div className="space-y-4">
-                    <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden bg-[#27211C]">
+                    <div className="relative h-80 sm:h-96 w-full rounded-xl overflow-hidden bg-[#100E0C] border border-[#D49B4B]/20">
                       <Image
                         src={srv.heroImage}
                         alt={srv.title}
                         fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="object-contain p-2 group-hover:scale-[1.02] transition-transform duration-300"
                         referrerPolicy="no-referrer"
                       />
                       <PlydotcomWatermark variant="stamp" position="bottom-right" className="m-1.5" />
@@ -650,8 +652,8 @@ export default function HomePage() {
                     src={item.image}
                     alt={item.title}
                     fill
-                    className={`transition-transform duration-300 group-hover:scale-105 ${
-                      item.aspect === "tall" || item.aspect === "portrait" ? "object-contain p-2" : "object-cover"
+                    className={`transition-transform duration-300 group-hover:scale-[1.03] ${
+                      item.image.endsWith(".svg") ? "object-cover" : "object-contain p-1.5"
                     }`}
                     referrerPolicy="no-referrer"
                   />

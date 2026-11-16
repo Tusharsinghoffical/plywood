@@ -190,21 +190,19 @@ export default function PlywoodFurnitureShowcase({ onOpenEnquiry }: PlywoodFurni
 
             {/* Container respecting item's natural aspect ratio */}
             <div
-              className={`relative w-full rounded-2xl overflow-hidden bg-[#100E0C] border border-[#D49B4B]/30 ${
-                activeItem.aspectRatio === "1/2"
-                  ? "aspect-[1/2] max-h-[460px] mx-auto"
-                  : activeItem.aspectRatio === "1/1"
-                  ? "aspect-square"
+              className={`relative rounded-2xl overflow-hidden bg-[#100E0C] border border-[#D49B4B]/30 mx-auto ${
+                activeItem.aspectRatio === "1/1"
+                  ? "w-full max-w-[420px] aspect-square"
                   : activeItem.aspectRatio === "16/9"
-                  ? "aspect-[16/9]"
-                  : "aspect-[2/3] max-h-[460px] mx-auto"
+                  ? "w-full aspect-[16/9]"
+                  : "w-full max-w-[300px] aspect-[2/3]"
               }`}
             >
               <Image
                 src={activeItem.image}
                 alt={`${activeItem.name} Material Specification`}
                 fill
-                className="object-contain p-2"
+                className="object-contain p-1.5"
                 referrerPolicy="no-referrer"
               />
               {/* Branded Watermark Component */}

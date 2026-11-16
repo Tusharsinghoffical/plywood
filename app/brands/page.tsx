@@ -227,15 +227,13 @@ export default function BrandsPage() {
                 >
                   <div>
                     {/* Media Container - Native Aspect Ratio Alignment */}
-                    <div className="relative aspect-[16/9] w-full bg-[#12100E] overflow-hidden flex items-center justify-center">
+                    <div className="relative aspect-[4/3] w-full bg-[#100E0C] overflow-hidden flex items-center justify-center">
                       {prod.image && (
                         <Image
                           src={prod.image}
                           alt={prod.name}
                           fill
-                          className={`group-hover:scale-102 transition-transform duration-300 ${
-                            prod.aspectRatio === "1/2" ? "object-contain p-2" : "object-cover"
-                          }`}
+                          className="object-contain p-2 group-hover:scale-[1.02] transition-transform duration-300"
                           referrerPolicy="no-referrer"
                         />
                       )}

@@ -171,10 +171,8 @@ export default function GalleryPage() {
                       src={item.image}
                       alt={item.title}
                       fill
-                      className={`transition-transform duration-300 group-hover:scale-102 ${
-                        item.aspect === "tall" || item.aspect === "portrait"
-                          ? "object-contain p-1.5"
-                          : "object-cover"
+                      className={`transition-transform duration-300 group-hover:scale-[1.02] ${
+                        item.image.endsWith(".svg") ? "object-cover" : "object-contain p-1.5"
                       }`}
                       referrerPolicy="no-referrer"
                     />

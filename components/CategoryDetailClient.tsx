@@ -108,12 +108,14 @@ export default function CategoryDetailClient({
                 className="rounded-2xl bg-white border border-[#D49B4B]/40 shadow-sm overflow-hidden flex flex-col justify-between p-5 space-y-4 hover:shadow-xl transition-all"
               >
                 <div className="space-y-3">
-                  <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#181411]">
+                  <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-[#100E0C]">
                     <Image
                       src={prod.images[0]}
                       alt={prod.name}
                       fill
-                      className="object-cover"
+                      className={
+                        prod.images[0].endsWith(".svg") ? "object-cover" : "object-contain p-1.5"
+                      }
                       referrerPolicy="no-referrer"
                     />
                   </div>

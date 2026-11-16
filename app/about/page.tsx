@@ -86,7 +86,7 @@ export default function AboutPage() {
                   src="/assets/aistudio/DSC_5382_52a98927.JPG"
                   alt="Rakesh Patil, Founder of PLYDOTCOM"
                   fill
-                  className="object-cover"
+                  className="object-cover object-top"
                   priority
                   referrerPolicy="no-referrer"
                 />
@@ -217,12 +217,12 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-[#D49B4B]/40 bg-[#181411]">
+            <div className="relative aspect-[2/1] rounded-2xl overflow-hidden border border-[#D49B4B]/40 bg-[#100E0C]">
               <Image
                 src="/assets/aistudio/IMG-20261102-WA0034_68b39730.jpg"
                 alt="PLYDOTCOM Physical Depot Storefront at Sus Gaon, Pune"
                 fill
-                className="object-cover"
+                className="object-contain"
                 referrerPolicy="no-referrer"
               />
               <PlydotcomWatermark variant="watermark" size="md" position="bottom-right" className="m-3" />

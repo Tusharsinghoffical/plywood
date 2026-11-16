@@ -42,7 +42,7 @@ export const PLYWOOD_FURNITURE: PlywoodFurnitureItem[] = [
     hardwarePairing: "Hydraulic soft-close clip-on hinges & full-extension tandem boxes",
     warrantyCoverage: "10-Year Comprehensive Total Cover Warranty",
     image: "/assets/aistudio/Architect_Ply_Plywood_Facelift_72_mm_030826_1_e85f023a4f_bb14d4e1.jpg",
-    aspectRatio: "1/2",
+    aspectRatio: "1/1",
   },
   {
     id: "furn-02",

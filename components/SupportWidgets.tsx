@@ -269,132 +269,116 @@ export default function SupportWidgets({
   return (
     <>
       {/* ======================================================== */}
-      {/* Desktop / Laptop Bottom-Right Architectural Dock (>= 1024px) */}
+      {/* Desktop / Laptop Bottom-Right Circular Stack (>= 1024px) */}
+      {/* Bottom margin bottom-24 keeps clear separation above bottom-6 BackToTop */}
       {/* ======================================================== */}
       <aside
-        className="hidden lg:flex fixed right-5 bottom-6 z-30 flex-col items-center gap-2 bg-[#181411]/95 border border-[#D49B4B]/35 p-2 rounded-2xl shadow-2xl backdrop-blur-md"
-        aria-label="Customer Support Toolbar"
+        className="hidden lg:flex fixed right-6 bottom-24 z-40 flex-col items-center gap-3"
+        aria-label="Customer Support Actions"
       >
-        {/* WhatsApp Button */}
+        {/* WhatsApp Circular Button */}
         <div className="relative group">
           <button
             onClick={() => setActivePanel(activePanel === "whatsapp" ? null : "whatsapp")}
             aria-label="Chat on WhatsApp"
             aria-expanded={activePanel === "whatsapp"}
-            className={`w-11 h-11 rounded-xl bg-gradient-to-br from-[#22C55E] to-[#128C7E] text-white flex items-center justify-center transition-all duration-200 hover:-translate-x-0.5 active:scale-95 shadow-md ${
-              activePanel === "whatsapp" ? "ring-2 ring-white" : ""
+            className={`w-12 h-12 rounded-full bg-gradient-to-br from-[#25D366] to-[#128C7E] text-white border border-white/25 flex items-center justify-center shadow-[0_8px_22px_rgba(18,140,126,0.38)] hover:shadow-[0_12px_28px_rgba(18,140,126,0.52)] hover:scale-110 hover:-translate-y-0.5 active:scale-95 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D49B4B] ${
+              activePanel === "whatsapp" ? "ring-2 ring-white scale-105" : ""
             }`}
           >
             <MessageCircle className="w-5 h-5 fill-current" />
           </button>
-          <div className="absolute right-full mr-3 top-1/2 -translate-y-1/2 opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 bg-[#14110F] border border-[#D49B4B]/35 text-[#FAF8F5] text-xs font-mono font-semibold px-3 py-1.5 rounded-lg shadow-xl whitespace-nowrap pointer-events-none">
+          <div className="absolute right-full mr-3 top-1/2 -translate-y-1/2 opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 bg-[#14110F] border border-[#D49B4B]/40 text-[#FAF8F5] text-xs font-mono font-semibold px-3 py-1.5 rounded-lg shadow-xl whitespace-nowrap pointer-events-none">
             WhatsApp Desk
           </div>
         </div>
 
-        {/* Call Button */}
+        {/* Call Circular Button */}
         <div className="relative group">
           <button
             onClick={() => setActivePanel(activePanel === "call" ? null : "call")}
             aria-label="Call PLYDOTCOM Depot"
             aria-expanded={activePanel === "call"}
-            className={`w-11 h-11 rounded-xl bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] text-white flex items-center justify-center transition-all duration-200 hover:-translate-x-0.5 active:scale-95 shadow-md ${
-              activePanel === "call" ? "ring-2 ring-white" : ""
+            className={`w-12 h-12 rounded-full bg-gradient-to-br from-[#3B82F6] to-[#1D4ED8] text-white border border-white/25 flex items-center justify-center shadow-[0_8px_22px_rgba(37,99,235,0.38)] hover:shadow-[0_12px_28px_rgba(37,99,235,0.52)] hover:scale-110 hover:-translate-y-0.5 active:scale-95 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D49B4B] ${
+              activePanel === "call" ? "ring-2 ring-white scale-105" : ""
             }`}
           >
             <Phone className="w-5 h-5" />
           </button>
-          <div className="absolute right-full mr-3 top-1/2 -translate-y-1/2 opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 bg-[#14110F] border border-[#D49B4B]/35 text-[#FAF8F5] text-xs font-mono font-semibold px-3 py-1.5 rounded-lg shadow-xl whitespace-nowrap pointer-events-none">
+          <div className="absolute right-full mr-3 top-1/2 -translate-y-1/2 opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 bg-[#14110F] border border-[#D49B4B]/40 text-[#FAF8F5] text-xs font-mono font-semibold px-3 py-1.5 rounded-lg shadow-xl whitespace-nowrap pointer-events-none">
             Call Depot
           </div>
         </div>
 
-        {/* Quick Enquiry Modal Trigger */}
+        {/* Quick Enquiry Circular Button */}
         <div className="relative group">
           <button
             onClick={handleEnquiryClick}
             aria-label="Send Quick Enquiry"
             aria-expanded={activePanel === "enquiry"}
-            className={`w-11 h-11 rounded-xl bg-gradient-to-br from-[#E6C38E] to-[#C8862D] text-[#14110F] flex items-center justify-center transition-all duration-200 hover:-translate-x-0.5 active:scale-95 shadow-md ${
-              activePanel === "enquiry" ? "ring-2 ring-white" : ""
+            className={`w-12 h-12 rounded-full bg-gradient-to-br from-[#E6C38E] to-[#C8862D] text-[#14110F] border border-[#FAF8F5]/40 flex items-center justify-center shadow-[0_8px_22px_rgba(212,155,75,0.38)] hover:shadow-[0_12px_28px_rgba(212,155,75,0.55)] hover:scale-110 hover:-translate-y-0.5 active:scale-95 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+              activePanel === "enquiry" ? "ring-2 ring-white scale-105" : ""
             }`}
           >
             <MessageSquareQuote className="w-5 h-5" />
           </button>
-          <div className="absolute right-full mr-3 top-1/2 -translate-y-1/2 opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 bg-[#14110F] border border-[#D49B4B]/35 text-[#FAF8F5] text-xs font-mono font-semibold px-3 py-1.5 rounded-lg shadow-xl whitespace-nowrap pointer-events-none">
+          <div className="absolute right-full mr-3 top-1/2 -translate-y-1/2 opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 bg-[#14110F] border border-[#D49B4B]/40 text-[#FAF8F5] text-xs font-mono font-semibold px-3 py-1.5 rounded-lg shadow-xl whitespace-nowrap pointer-events-none">
             Quick Quote
           </div>
         </div>
 
-        <div className="w-7 h-px bg-[#D49B4B]/25 my-0.5" aria-hidden="true" />
-
-        {/* PLYDOTCOM Assistant Bot Trigger */}
+        {/* PLYDOTCOM Chatbot Assistant Circular Button */}
         <div className="relative group">
           <button
             onClick={() => setActivePanel(activePanel === "chat" ? null : "chat")}
             aria-label="Open PLYDOTCOM Assistant"
             aria-expanded={activePanel === "chat"}
-            className={`w-11 h-11 rounded-xl bg-[#27211C] text-[#E6C38E] border border-[#D49B4B]/45 flex items-center justify-center hover:bg-[#362D26] hover:text-white transition-all duration-200 hover:-translate-x-0.5 active:scale-95 shadow-md ${
-              activePanel === "chat" ? "ring-2 ring-[#E6C38E]" : ""
+            className={`w-12 h-12 rounded-full bg-[#181411] text-[#E6C38E] border-2 border-[#D49B4B]/65 flex items-center justify-center shadow-[0_8px_22px_rgba(0,0,0,0.38)] hover:bg-[#27211C] hover:border-[#D49B4B] hover:text-white hover:shadow-[0_12px_28px_rgba(212,155,75,0.3)] hover:scale-110 hover:-translate-y-0.5 active:scale-95 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D49B4B] ${
+              activePanel === "chat" ? "ring-2 ring-[#E6C38E] scale-105" : ""
             }`}
           >
             <Bot className="w-5 h-5" />
           </button>
-          <div className="absolute right-full mr-3 top-1/2 -translate-y-1/2 opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 bg-[#14110F] border border-[#D49B4B]/35 text-[#FAF8F5] text-xs font-mono font-semibold px-3 py-1.5 rounded-lg shadow-xl whitespace-nowrap pointer-events-none">
+          <div className="absolute right-full mr-3 top-1/2 -translate-y-1/2 opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 bg-[#14110F] border border-[#D49B4B]/40 text-[#FAF8F5] text-xs font-mono font-semibold px-3 py-1.5 rounded-lg shadow-xl whitespace-nowrap pointer-events-none">
             PLYDOTCOM Assistant
           </div>
         </div>
       </aside>
 
       {/* ======================================================== */}
-      {/* Mobile / Tablet Bottom-Right Compact Dock (< 1024px) */}
+      {/* Mobile / Tablet Bottom-Right Circular Floating Actions (< 1024px) */}
+      {/* Positioned at bottom-21 right-4 to sit cleanly above bottom-5 BackToTop */}
       {/* ======================================================== */}
-      <div className="lg:hidden fixed bottom-5 right-4 z-30 flex flex-col items-end gap-2.5">
-        {/* Expanded Structured Menu Card */}
+      <div className="lg:hidden fixed bottom-[84px] right-4 z-40 flex flex-col items-end gap-3">
+        {/* Expanded Vertical Circular Action Stack */}
         {mobileFabOpen && (
-          <div className="w-60 rounded-2xl bg-[#181411]/98 border border-[#D49B4B]/40 p-2 shadow-2xl backdrop-blur-md space-y-1 animate-in fade-in slide-in-from-bottom-2 duration-150">
-            <button
-              onClick={() => {
-                setActivePanel("whatsapp");
-                setMobileFabOpen(false);
-              }}
-              className="w-full min-h-[44px] flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-[#27211C] text-left transition-colors"
-            >
-              <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#22C55E] to-[#128C7E] text-white flex items-center justify-center shrink-0">
-                <MessageCircle className="w-4 h-4 fill-current" />
-              </span>
-              <span className="flex flex-col">
-                <span className="text-xs font-bold text-white">WhatsApp Desk</span>
-                <span className="text-[10px] text-[#D6D3CD]">Fastest quote reply</span>
-              </span>
-            </button>
-
+          <div className="flex flex-col items-end gap-2.5 animate-in fade-in slide-in-from-bottom-2 duration-150">
             <button
               onClick={() => {
                 setActivePanel("call");
                 setMobileFabOpen(false);
               }}
-              className="w-full min-h-[44px] flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-[#27211C] text-left transition-colors"
+              aria-label="Call PLYDOTCOM Depot"
+              className="flex items-center gap-2.5 group"
             >
-              <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] text-white flex items-center justify-center shrink-0">
-                <Phone className="w-4 h-4" />
+              <span className="px-3 py-1 rounded-full bg-[#181411]/95 border border-[#D49B4B]/40 text-xs font-mono font-semibold text-white shadow-lg">
+                Call Depot
               </span>
-              <span className="flex flex-col">
-                <span className="text-xs font-bold text-white">Call Depot</span>
-                <span className="text-[10px] text-[#D6D3CD]">+91 8087962121</span>
+              <span className="w-11 h-11 rounded-full bg-gradient-to-br from-[#3B82F6] to-[#1D4ED8] text-white border border-white/25 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+                <Phone className="w-4 h-4" />
               </span>
             </button>
 
             <button
               onClick={handleEnquiryClick}
-              className="w-full min-h-[44px] flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-[#27211C] text-left transition-colors"
+              aria-label="Send Quick Quote Enquiry"
+              className="flex items-center gap-2.5 group"
             >
-              <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#E6C38E] to-[#C8862D] text-[#14110F] flex items-center justify-center shrink-0">
-                <MessageSquareQuote className="w-4 h-4" />
+              <span className="px-3 py-1 rounded-full bg-[#181411]/95 border border-[#D49B4B]/40 text-xs font-mono font-semibold text-white shadow-lg">
+                Quick Quote
               </span>
-              <span className="flex flex-col">
-                <span className="text-xs font-bold text-white">Quick Quote</span>
-                <span className="text-[10px] text-[#D6D3CD]">Wholesale rate card</span>
+              <span className="w-11 h-11 rounded-full bg-gradient-to-br from-[#E6C38E] to-[#C8862D] text-[#14110F] border border-[#FAF8F5]/40 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+                <MessageSquareQuote className="w-4 h-4" />
               </span>
             </button>
 
@@ -403,49 +387,39 @@ export default function SupportWidgets({
                 setActivePanel("chat");
                 setMobileFabOpen(false);
               }}
-              className="w-full min-h-[44px] flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-[#27211C] text-left transition-colors"
+              aria-label="Open PLYDOTCOM Assistant"
+              className="flex items-center gap-2.5 group"
             >
-              <span className="w-8 h-8 rounded-lg bg-[#27211C] border border-[#D49B4B]/45 text-[#E6C38E] flex items-center justify-center shrink-0">
-                <Bot className="w-4 h-4" />
+              <span className="px-3 py-1 rounded-full bg-[#181411]/95 border border-[#D49B4B]/40 text-xs font-mono font-semibold text-white shadow-lg">
+                Assistant
               </span>
-              <span className="flex flex-col">
-                <span className="text-xs font-bold text-white">PLYDOTCOM Assistant</span>
-                <span className="text-[10px] text-[#D6D3CD]">Material &amp; grade help</span>
+              <span className="w-11 h-11 rounded-full bg-[#181411] border-2 border-[#D49B4B]/65 text-[#E6C38E] flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+                <Bot className="w-4 h-4" />
               </span>
             </button>
           </div>
         )}
 
-        {/* Compact Bottom-Right Support Bar */}
-        <div className="flex items-center gap-2">
+        {/* Primary Circular Mobile Floating Buttons */}
+        <div className="flex flex-col items-center gap-3">
           <button
             onClick={() => {
               setMobileFabOpen(false);
               setActivePanel("whatsapp");
             }}
             aria-label="WhatsApp Support"
-            className="h-11 w-11 rounded-full bg-gradient-to-br from-[#22C55E] to-[#128C7E] text-white flex items-center justify-center shadow-xl border border-white/20 active:scale-95 transition-transform"
+            className="w-12 h-12 rounded-full bg-gradient-to-br from-[#25D366] to-[#128C7E] text-white flex items-center justify-center shadow-[0_8px_22px_rgba(18,140,126,0.38)] border border-white/25 hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D49B4B]"
           >
             <MessageCircle className="w-5 h-5 fill-current" />
           </button>
 
           <button
             onClick={() => setMobileFabOpen(!mobileFabOpen)}
-            aria-label={mobileFabOpen ? "Close Support Options" : "Open Customer Support Menu"}
+            aria-label={mobileFabOpen ? "Close Support Options" : "Open Support Options"}
             aria-expanded={mobileFabOpen}
-            className="h-11 px-4 rounded-full bg-[#181411]/95 text-[#E6C38E] border border-[#D49B4B]/55 flex items-center gap-2 shadow-2xl backdrop-blur-md active:scale-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D49B4B]"
+            className="w-12 h-12 rounded-full bg-[#181411]/95 text-[#E6C38E] border-2 border-[#D49B4B]/65 flex items-center justify-center shadow-[0_8px_22px_rgba(0,0,0,0.38)] backdrop-blur-md hover:bg-[#27211C] hover:text-white hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D49B4B]"
           >
-            {mobileFabOpen ? (
-              <>
-                <X className="w-4 h-4" />
-                <span className="text-xs font-mono font-bold">Close</span>
-              </>
-            ) : (
-              <>
-                <Bot className="w-4 h-4" />
-                <span className="text-xs font-mono font-bold">Help &amp; Call</span>
-              </>
-            )}
+            {mobileFabOpen ? <X className="w-5 h-5" /> : <Bot className="w-5 h-5" />}
           </button>
         </div>
       </div>

@@ -84,7 +84,7 @@ export const CENTURYPLY_PRODUCTS: CenturyPlyProduct[] = [
     technologies: ["Firewall Technology", "ViroKill Antimicrobial", "IS:710 Marine Grade", "Calibrated Core", "E0 Emission Compliant"],
     description: "Architect Ply embedded with Firewall and ViroKill technology is CenturyPly's most premium BWP marine-grade plywood sheet. It comes with India’s First Total Cover Warranty which includes a 10-year comprehensive warranty along with standard warranty, reimbursing full furniture cost in case of defect.",
     image: "/assets/aistudio/Architect_Ply_Plywood_Facelift_72_mm_030826_1_e85f023a4f_bb14d4e1.jpg",
-    aspectRatio: "1/2",
+    aspectRatio: "1/1",
   },
   {
     id: "club-prime",

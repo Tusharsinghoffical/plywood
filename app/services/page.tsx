@@ -102,21 +102,22 @@ export default function ServicesPage() {
             >
               {/* Left Column: Visual representation */}
               <div className={`lg:col-span-5 ${idx % 2 === 1 ? "lg:order-2" : ""}`}>
-                <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-[#181411] border border-[#D49B4B]/40 shadow-md">
+                <div
+                  className={`relative w-full mx-auto rounded-2xl overflow-hidden bg-[#100E0C] border border-[#D49B4B]/40 shadow-md ${
+                    srv.aspectRatio === "2/3"
+                      ? "max-w-xs sm:max-w-sm aspect-[2/3]"
+                      : "aspect-[4/3]"
+                  }`}
+                >
                   <Image
                     src={srv.heroImage}
                     alt={srv.title}
                     fill
-                    className={
-                      srv.heroImage.includes("DSC_") || srv.heroImage.includes("WA0030")
-                        ? "object-contain p-2 bg-[#12100E]"
-                        : "object-cover"
-                    }
+                    className="object-contain p-2"
                     referrerPolicy="no-referrer"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#14110F] via-transparent to-transparent opacity-60" />
                   <PlydotcomWatermark variant="stamp" position="bottom-right" className="m-2" />
-                  <div className="absolute top-4 left-4 p-2.5 rounded-xl bg-[#181411]/90 border border-[#D49B4B]/40">
+                  <div className="absolute top-3 left-3 p-2.5 rounded-xl bg-[#181411]/90 border border-[#D49B4B]/40">
                     {getServiceIcon(srv.id)}
                   </div>
                 </div>

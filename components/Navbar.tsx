@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, X, ChevronDown, Phone, MessageSquareQuote, Globe } from "lucide-react";
+import { Menu, X, ChevronDown, ChevronRight, Phone, MessageSquareQuote, Globe } from "lucide-react";
 import { BUSINESS } from "@/data/business";
 import { PRODUCT_CATEGORIES } from "@/data/products";
 import { Locale, localeLabels, getTranslations } from "@/data/i18n";
@@ -26,6 +26,26 @@ export default function Navbar({
   const [scrollProgress, setScrollProgress] = useState(0);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
 
+  const closeDropdownTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const productsMenuRef = useRef<HTMLDivElement | null>(null);
+
+  const openProductsDropdown = useCallback(() => {
+    if (closeDropdownTimerRef.current) {
+      clearTimeout(closeDropdownTimerRef.current);
+      closeDropdownTimerRef.current = null;
+    }
+    setProductsDropdownOpen(true);
+  }, []);
+
+  const scheduleCloseProductsDropdown = useCallback(() => {
+    if (closeDropdownTimerRef.current) {
+      clearTimeout(closeDropdownTimerRef.current);
+    }
+    closeDropdownTimerRef.current = setTimeout(() => {
+      setProductsDropdownOpen(false);
+    }, 180);
+  }, []);
+
   const t = getTranslations(currentLocale);
 
   // Tape-measure scroll progress bar (Motif 5)
@@ -42,7 +62,7 @@ export default function Navbar({
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close menus on route change or ESC
+  // Close menus on route change or ESC or click outside
   useEffect(() => {
     const timer = setTimeout(() => {
       setMobileMenuOpen(false);
@@ -60,8 +80,20 @@ export default function Navbar({
         setLangMenuOpen(false);
       }
     };
+    const handlePointerDownOutside = (e: MouseEvent) => {
+      if (productsMenuRef.current && !productsMenuRef.current.contains(e.target as Node)) {
+        setProductsDropdownOpen(false);
+      }
+    };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    document.addEventListener("mousedown", handlePointerDownOutside);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("mousedown", handlePointerDownOutside);
+      if (closeDropdownTimerRef.current) {
+        clearTimeout(closeDropdownTimerRef.current);
+      }
+    };
   }, []);
 
   const navLinks = [
@@ -126,48 +158,82 @@ export default function Navbar({
               return (
                 <div
                   key={link.href}
-                  className="relative group"
-                  onMouseEnter={() => setProductsDropdownOpen(true)}
-                  onMouseLeave={() => setProductsDropdownOpen(false)}
+                  ref={productsMenuRef}
+                  className="relative"
+                  onMouseEnter={openProductsDropdown}
+                  onMouseLeave={scheduleCloseProductsDropdown}
                 >
-                  <Link
-                    href={link.href}
-                    className={`flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                      isActive
+                  <div
+                    className={`flex items-center rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
+                      isActive || productsDropdownOpen
                         ? "text-[#D49B4B] bg-[#27211C]"
-                        : "text-[#FAF8F5] hover:text-[#D49B4B] hover:bg-[#27211C]/50"
+                        : "text-[#FAF8F5] hover:text-[#D49B4B] hover:bg-[#27211C]/60"
                     }`}
                   >
-                    <span>{link.label}</span>
-                    <ChevronDown className="w-3.5 h-3.5 text-[#D49B4B]" />
-                  </Link>
+                    <Link
+                      href={link.href}
+                      className="pl-3 pr-1 py-2 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D49B4B] rounded-l-lg"
+                    >
+                      {link.label}
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        productsDropdownOpen
+                          ? setProductsDropdownOpen(false)
+                          : openProductsDropdown()
+                      }
+                      aria-label="Toggle Product Categories"
+                      aria-expanded={productsDropdownOpen}
+                      className="pr-2.5 pl-1 py-2 rounded-r-lg text-[#D49B4B] hover:text-[#E6C38E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D49B4B]"
+                    >
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                          productsDropdownOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                  </div>
 
-                  {/* Dropdown Menu */}
+                  {/* Zero-gap hover bridge + Dropdown Menu */}
                   {productsDropdownOpen && (
-                    <div className="absolute top-full left-0 mt-1 w-72 bg-[#181411] border border-[#D49B4B]/30 rounded-xl shadow-2xl p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
-                      <div className="px-3 py-1.5 border-b border-[#D49B4B]/20 mb-1">
-                        <span className="text-[11px] font-mono font-bold tracking-widest text-[#D49B4B] uppercase">
-                          Product Categories
-                        </span>
-                      </div>
-                      <div className="max-h-80 overflow-y-auto space-y-0.5">
-                        {PRODUCT_CATEGORIES.map((cat) => (
+                    <div
+                      onMouseEnter={openProductsDropdown}
+                      onMouseLeave={scheduleCloseProductsDropdown}
+                      className="absolute top-full left-0 pt-2 w-80 z-50"
+                    >
+                      <div className="bg-[#181411] border border-[#D49B4B]/40 rounded-2xl shadow-2xl p-2.5 animate-in fade-in slide-in-from-top-1 duration-150">
+                        <div className="px-3 py-1.5 border-b border-[#D49B4B]/20 mb-1.5 flex items-center justify-between">
+                          <span className="text-[11px] font-mono font-bold tracking-widest text-[#D49B4B] uppercase">
+                            Product Categories
+                          </span>
+                          <span className="text-[10px] font-mono text-[#E6C38E]/70">
+                            {PRODUCT_CATEGORIES.length} Lines
+                          </span>
+                        </div>
+                        <div className="max-h-80 overflow-y-auto space-y-1 pr-0.5">
+                          {PRODUCT_CATEGORIES.map((cat) => (
+                            <Link
+                              key={cat.id}
+                              href={`/products?category=${cat.slug}`}
+                              onClick={() => setProductsDropdownOpen(false)}
+                              className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-medium text-[#FAF8F5] bg-[#14110F]/60 hover:bg-[#27211C] hover:text-[#D49B4B] border border-transparent hover:border-[#D49B4B]/30 transition-all group/cat"
+                            >
+                              <span className="truncate">{cat.name}</span>
+                              <ChevronRight className="w-3.5 h-3.5 text-[#D49B4B]/60 group-hover/cat:text-[#D49B4B] group-hover/cat:translate-x-0.5 transition-all shrink-0" />
+                            </Link>
+                          ))}
+                        </div>
+                        <div className="mt-2 pt-2 border-t border-[#D49B4B]/20">
                           <Link
-                            key={cat.id}
-                            href={`/products?category=${cat.slug}`}
-                            className="block px-3 py-1.5 rounded-lg text-xs font-medium text-[#FAF8F5] hover:bg-[#27211C] hover:text-[#D49B4B] transition-colors"
+                            href="/products"
+                            onClick={() => setProductsDropdownOpen(false)}
+                            className="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#D49B4B]/15 hover:bg-[#D49B4B] text-[#D49B4B] hover:text-[#181411] text-xs font-mono font-bold transition-colors"
                           >
-                            {cat.name}
+                            <span>View Full Catalog</span>
+                            <ChevronRight className="w-3.5 h-3.5" />
                           </Link>
-                        ))}
-                      </div>
-                      <div className="mt-2 pt-2 border-t border-[#D49B4B]/20">
-                        <Link
-                          href="/products"
-                          className="block text-center text-xs font-mono font-bold text-[#D49B4B] hover:underline py-1"
-                        >
-                          View Full Catalog →
-                        </Link>
+                        </div>
                       </div>
                     </div>
                   )}
@@ -179,7 +245,7 @@ export default function Navbar({
               <Link
                 key={link.href}
                 href={link.href}
-                className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
                   isActive
                     ? "text-[#D49B4B] bg-[#27211C] font-semibold"
                     : "text-[#FAF8F5] hover:text-[#D49B4B] hover:bg-[#27211C]/50"
