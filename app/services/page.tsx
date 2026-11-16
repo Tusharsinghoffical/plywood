@@ -101,11 +101,13 @@ export default function ServicesPage() {
               className="p-5 sm:p-8 lg:p-10 rounded-3xl bg-white border border-[#D49B4B]/40 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 items-center relative overflow-hidden"
             >
               {/* Left Column: Visual representation */}
-              <div className={`lg:col-span-5 ${idx % 2 === 1 ? "lg:order-2" : ""}`}>
+              <div className={`lg:col-span-5 space-y-4 ${idx % 2 === 1 ? "lg:order-2" : ""}`}>
                 <div
                   className={`relative w-full mx-auto rounded-2xl overflow-hidden bg-[#100E0C] border border-[#D49B4B]/40 shadow-md ${
                     srv.aspectRatio === "2/3"
                       ? "max-w-[260px] sm:max-w-xs aspect-[2/3]"
+                      : srv.aspectRatio === "16/9"
+                      ? "aspect-[16/9]"
                       : "aspect-[4/3]"
                   }`}
                 >
@@ -193,6 +195,48 @@ export default function ServicesPage() {
                   </a>
                 </div>
               </div>
+
+              {/* Full-Width Matched Wholesale Materials Used in This Service */}
+              {srv.featuredMaterials && srv.featuredMaterials.length > 0 && (
+                <div className="lg:col-span-12 lg:order-3 pt-6 border-t border-[#D49B4B]/30 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-mono font-bold text-[#27211C] uppercase tracking-wider">
+                      WHOLESALE PRODUCTS &amp; MATERIALS USED IN {srv.title.toUpperCase()}:
+                    </span>
+                    <Link
+                      href="/products"
+                      className="text-xs font-mono font-bold text-[#D49B4B] hover:underline"
+                    >
+                      View All Specifications →
+                    </Link>
+                  </div>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+                    {srv.featuredMaterials.map((mat, mIdx) => (
+                      <div
+                        key={mIdx}
+                        onClick={() => openEnquiry(`${srv.title} — ${mat.name}`)}
+                        className="rounded-2xl bg-[#FAF8F5] border border-[#D49B4B]/40 overflow-hidden flex flex-col justify-between group cursor-pointer hover:border-[#27211C] hover:shadow-md transition-all"
+                      >
+                        <div className="relative aspect-[4/3] w-full bg-[#100E0C] overflow-hidden">
+                          <Image
+                            src={mat.image}
+                            alt={mat.name}
+                            fill
+                            className="object-contain p-1.5 group-hover:scale-105 transition-transform duration-300"
+                            referrerPolicy="no-referrer"
+                          />
+                          <PlydotcomWatermark variant="stamp" position="bottom-right" className="m-1" />
+                        </div>
+                        <div className="p-2.5 text-center border-t border-[#D49B4B]/20">
+                          <h4 className="text-xs font-bold text-[#27211C] group-hover:text-[#181411] leading-snug">
+                            {mat.name}
+                          </h4>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           ))}
         </section>

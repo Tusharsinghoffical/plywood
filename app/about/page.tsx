@@ -12,6 +12,7 @@ import LayerDivider from "@/components/LayerDivider";
 import PlydotcomWatermark from "@/components/PlydotcomWatermark";
 import { BUSINESS } from "@/data/business";
 import { BRANDS } from "@/data/brands";
+import { SIGNATURE_NAMED_PRODUCTS } from "@/data/products";
 import { Locale } from "@/data/i18n";
 import { saveEnquiryDraft } from "@/lib/enquiryDraft";
 
@@ -226,6 +227,79 @@ export default function AboutPage() {
                 referrerPolicy="no-referrer"
               />
               <PlydotcomWatermark variant="watermark" size="md" position="bottom-right" className="m-3" />
+            </div>
+          </div>
+        </section>
+
+        {/* Complete 15-Product Wholesale Inventory Showcase on About Page */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+          <div className="space-y-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div className="space-y-2">
+                <span className="text-xs font-mono font-bold tracking-widest text-[#27211C] uppercase bg-[#E6C38E]/40 px-3 py-1 rounded-full">
+                  OUR COMPLETE WHOLESALE PRODUCT PORTFOLIO
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#27211C]">
+                  15 Core Product Lines Stocked at PLYDOTCOM
+                </h2>
+                <p className="text-sm text-gray-600 max-w-2xl">
+                  From BWR Commercial Plywood and Solid Wood Block Boards to Decorative Laminates, Hydraulic Hinges, Flush Doors, and Burma Teak Wood — inspect our complete material line-up.
+                </p>
+              </div>
+              <Link
+                href="/products"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#27211C] text-[#D49B4B] text-xs font-mono font-bold hover:bg-[#181411] transition-colors self-start md:self-auto"
+              >
+                <span>Explore Full Product Catalog</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+              {SIGNATURE_NAMED_PRODUCTS.map((prod, idx) => (
+                <div
+                  key={prod.id}
+                  className="rounded-2xl bg-white border border-[#D49B4B]/40 shadow-sm overflow-hidden flex flex-col justify-between group hover:shadow-xl hover:border-[#27211C] transition-all"
+                >
+                  <div>
+                    <div className="relative aspect-[4/3] w-full bg-[#100E0C] overflow-hidden border-b border-[#D49B4B]/20">
+                      <Image
+                        src={prod.images[0]}
+                        alt={prod.name}
+                        fill
+                        className="object-contain p-2 group-hover:scale-105 transition-transform duration-300"
+                        referrerPolicy="no-referrer"
+                      />
+                      <span className="absolute top-2 left-2 text-[9px] font-mono font-bold text-[#27211C] bg-[#D49B4B] px-1.5 py-0.5 rounded">
+                        #{String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <PlydotcomWatermark variant="stamp" position="bottom-right" className="m-1" />
+                    </div>
+                    <div className="p-3.5 space-y-1">
+                      <span className="text-[10px] font-mono text-[#D49B4B] font-semibold block truncate">
+                        {prod.categoryName}
+                      </span>
+                      <h3 className="text-xs sm:text-sm font-bold text-[#27211C] leading-snug">
+                        {prod.name}
+                      </h3>
+                    </div>
+                  </div>
+                  <div className="p-3.5 pt-0 flex items-center justify-between">
+                    <Link
+                      href={`/products?category=${prod.categoryId}`}
+                      className="text-[11px] font-mono font-bold text-[#27211C] hover:underline"
+                    >
+                      Details →
+                    </Link>
+                    <button
+                      onClick={() => openEnquiry(prod.name)}
+                      className="px-2.5 py-1 rounded-lg bg-[#27211C] text-[#D49B4B] hover:bg-[#181411] text-[10px] font-mono font-bold transition-colors"
+                    >
+                      Enquire
+                    </button>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </section>

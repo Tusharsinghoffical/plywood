@@ -19,7 +19,7 @@ import {
   MapPin,
 } from "lucide-react";
 import { BUSINESS } from "@/data/business";
-import { PRODUCT_CATEGORIES } from "@/data/products";
+import { PRODUCT_CATEGORIES, SIGNATURE_NAMED_PRODUCTS } from "@/data/products";
 import { BRANDS } from "@/data/brands";
 import { SERVICES } from "@/data/services";
 import { GALLERY_ITEMS, GalleryItem } from "@/data/gallery";
@@ -412,6 +412,80 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
+
+            {/* Complete 15 Signature Products Showcase in Home Product Section */}
+            <div className="mt-16 pt-12 border-t border-[#D49B4B]/25">
+              <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                <div className="space-y-1.5">
+                  <span className="text-xs font-mono font-bold tracking-widest text-[#D49B4B] uppercase">
+                    FEATURED WHOLESALE INVENTORY (15 PRODUCTS)
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-serif font-bold text-white">
+                    Signature Plywood, Laminates, Veneers, Hardware &amp; Timber Range
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#E6C38E] max-w-2xl">
+                    Direct wholesale stock available at our Sus Gaon, Pune depot. Every product below is matched with its authentic material specification and ready for trade dispatch.
+                  </p>
+                </div>
+                <Link
+                  href="/products"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#D49B4B] text-[#27211C] text-xs font-mono font-bold hover:bg-[#E6C38E] transition-colors shrink-0"
+                >
+                  <span>Open Full Catalog</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                {SIGNATURE_NAMED_PRODUCTS.map((prod, idx) => (
+                  <div
+                    key={prod.id}
+                    className="rounded-2xl bg-[#14110F] border border-[#D49B4B]/30 overflow-hidden flex flex-col justify-between group hover:border-[#D49B4B] transition-all hover:shadow-xl"
+                  >
+                    <div>
+                      <div className="relative aspect-[4/3] w-full bg-[#100E0C] overflow-hidden border-b border-[#D49B4B]/20">
+                        <Image
+                          src={prod.images[0]}
+                          alt={prod.name}
+                          fill
+                          className="object-contain p-2 transition-transform duration-300 group-hover:scale-105"
+                          referrerPolicy="no-referrer"
+                        />
+                        <span className="absolute top-2 left-2 text-[9px] font-mono font-bold text-[#27211C] bg-[#D49B4B] px-1.5 py-0.5 rounded shadow">
+                          #{String(idx + 1).padStart(2, "0")}
+                        </span>
+                        <PlydotcomWatermark variant="stamp" position="bottom-right" className="m-1" />
+                      </div>
+                      <div className="p-3.5 space-y-1.5">
+                        <span className="text-[10px] font-mono text-[#D49B4B] block truncate">
+                          {prod.categoryName}
+                        </span>
+                        <h4 className="text-xs sm:text-sm font-bold text-white group-hover:text-[#D49B4B] transition-colors leading-snug">
+                          {prod.name}
+                        </h4>
+                        <p className="text-[11px] text-[#E6C38E]/80 line-clamp-2 leading-relaxed">
+                          {prod.shortDescription}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="p-3.5 pt-0 flex items-center justify-between gap-2">
+                      <Link
+                        href={`/products?category=${prod.categoryId}`}
+                        className="text-[11px] font-mono font-bold text-[#D49B4B] hover:underline"
+                      >
+                        Specs →
+                      </Link>
+                      <button
+                        onClick={() => openQuickEnquiry(prod.name)}
+                        className="px-2.5 py-1 rounded-lg bg-[#27211C] hover:bg-[#D49B4B] text-[#E6C38E] hover:text-[#27211C] text-[11px] font-mono font-semibold transition-colors border border-[#D49B4B]/30"
+                      >
+                        Enquire
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
@@ -641,35 +715,42 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-              {GALLERY_ITEMS.slice(0, 8).map((item) => (
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+              {GALLERY_ITEMS.slice(0, 15).map((item) => (
                 <div
                   key={item.id}
                   onClick={() => setSelectedGalleryItem(item)}
-                  className="relative aspect-square rounded-xl overflow-hidden bg-[#14110F] border border-[#D49B4B]/30 cursor-pointer group hover:border-[#D49B4B] transition-all"
+                  className="rounded-xl overflow-hidden bg-[#181411] border border-[#D49B4B]/30 cursor-pointer group hover:border-[#D49B4B] transition-all flex flex-col justify-between"
                 >
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    className={`transition-transform duration-300 group-hover:scale-[1.03] ${
-                      item.image.endsWith(".svg") ? "object-cover" : "object-contain p-1.5"
-                    }`}
-                    referrerPolicy="no-referrer"
-                  />
-                  <div className="absolute inset-0 bg-[#181411]/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-3 text-center">
-                    <span className="text-xs font-bold text-white flex items-center gap-1">
-                      <Eye className="w-3.5 h-3.5" />
-                      <span>View</span>
+                  <div className="relative aspect-[4/3] w-full bg-[#100E0C] overflow-hidden">
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      className={`transition-transform duration-300 group-hover:scale-[1.03] ${
+                        item.image.endsWith(".svg") ? "object-cover" : "object-contain p-1.5"
+                      }`}
+                      referrerPolicy="no-referrer"
+                    />
+                    <div className="absolute inset-0 bg-[#181411]/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-3 text-center">
+                      <span className="text-xs font-bold text-white flex items-center gap-1">
+                        <Eye className="w-3.5 h-3.5" />
+                        <span>View</span>
+                      </span>
+                    </div>
+                    {/* Subtle Orientation pill */}
+                    <span className="absolute top-2 left-2 text-[9px] font-mono text-white/90 bg-black/70 px-1.5 py-0.5 rounded border border-white/20">
+                      {item.orientationLabel ? item.orientationLabel.split(" ")[0] : item.aspect}
                     </span>
-                  </div>
-                  {/* Subtle Orientation pill */}
-                  <span className="absolute top-2 left-2 text-[9px] font-mono text-white/90 bg-black/70 px-1.5 py-0.5 rounded border border-white/20">
-                    {item.orientationLabel ? item.orientationLabel.split(" ")[0] : item.aspect}
-                  </span>
 
-                  {/* Branded Watermark Stamp */}
-                  <PlydotcomWatermark variant="stamp" position="bottom-right" className="m-1" />
+                    {/* Branded Watermark Stamp */}
+                    <PlydotcomWatermark variant="stamp" position="bottom-right" className="m-1" />
+                  </div>
+                  <div className="p-2.5 border-t border-[#D49B4B]/20">
+                    <h4 className="text-xs font-bold text-white group-hover:text-[#D49B4B] truncate">
+                      {item.title}
+                    </h4>
+                  </div>
                 </div>
               ))}
             </div>

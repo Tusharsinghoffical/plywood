@@ -177,6 +177,48 @@ export default function BrandsPage() {
                   </a>
                 </div>
               </div>
+
+              {/* Featured Product Showcase for Each Brand */}
+              {brand.featuredProducts && brand.featuredProducts.length > 0 && (
+                <div className="md:col-span-12 pt-6 border-t border-[#D49B4B]/30 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-mono font-bold text-[#27211C] uppercase tracking-wider">
+                      FEATURED {brand.name.toUpperCase()} &amp; ASSOCIATED PRODUCT LINES:
+                    </span>
+                    <Link
+                      href="/products"
+                      className="text-xs font-mono font-bold text-[#D49B4B] hover:underline"
+                    >
+                      View in Catalog →
+                    </Link>
+                  </div>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    {brand.featuredProducts.map((fp, fpIdx) => (
+                      <div
+                        key={fpIdx}
+                        onClick={() => openEnquiry(`${brand.name} — ${fp.name}`)}
+                        className="rounded-2xl bg-[#FAF8F5] border border-[#D49B4B]/40 overflow-hidden flex flex-col justify-between group cursor-pointer hover:border-[#27211C] hover:shadow-md transition-all"
+                      >
+                        <div className="relative aspect-[4/3] w-full bg-[#100E0C] overflow-hidden">
+                          <Image
+                            src={fp.image}
+                            alt={fp.name}
+                            fill
+                            className="object-contain p-1.5 group-hover:scale-105 transition-transform duration-300"
+                            referrerPolicy="no-referrer"
+                          />
+                          <PlydotcomWatermark variant="stamp" position="bottom-right" className="m-1" />
+                        </div>
+                        <div className="p-2.5 text-center border-t border-[#D49B4B]/20">
+                          <h4 className="text-xs font-bold text-[#27211C] group-hover:text-[#181411] leading-snug">
+                            {fp.name}
+                          </h4>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           ))}
         </section>

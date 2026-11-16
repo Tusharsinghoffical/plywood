@@ -2,6 +2,12 @@
 // Adhering strictly to Section 2 & 9.6: PLYDOTCOM lists these as its authorised distributor brands.
 // No exaggerated claims or partnership distortions.
 
+export interface BrandProductPreview {
+  name: string;
+  image: string;
+  aspectRatio: string;
+}
+
 export interface BrandInfo {
   id: string;
   name: string;
@@ -11,6 +17,7 @@ export interface BrandInfo {
   description: string;
   specialties: string[];
   authorizedStatus: string;
+  featuredProducts: BrandProductPreview[];
 }
 
 export const BRANDS: BrandInfo[] = [
@@ -20,9 +27,15 @@ export const BRANDS: BrandInfo[] = [
     logo: "/assets/brands/centuryply.svg",
     badge: "Authorised Distributor",
     tagline: "Raho Befikar",
-    description: "One of India's foremost plywood manufacturers, renowned for ViroKill antimicrobial technology, Club Prime BWP grade, and calibrated plywood solutions.",
-    specialties: ["Club Prime 710 IS", "Sainik 710 Plywood", "ViroKill Anti-Viral Technology", "Calibrated Core Substrates"],
+    description: "One of India's foremost plywood manufacturers, renowned for ViroKill antimicrobial technology, Club Prime BWP grade, BWR Commercial Plywood, and calibrated plywood solutions.",
+    specialties: ["BWR Commercial Plywood", "Solid Wood Block Board", "Waterproof PVC Foam Board", "Architect Ply & Club Prime 710 IS"],
     authorizedStatus: "Authorised Wholesale Distributor Partner in Pune",
+    featuredProducts: [
+      { name: "BWR Commercial Plywood", image: "/assets/aistudio/image__1__e65adb26.png", aspectRatio: "4/5" },
+      { name: "Solid Wood Block Board", image: "/assets/aistudio/image__2__cad71cf7.png", aspectRatio: "4/3" },
+      { name: "Waterproof PVC Foam Board", image: "/assets/aistudio/image__6__7079b7fa.png", aspectRatio: "4/3" },
+      { name: "Hydraulic Cabinet Hinges", image: "/assets/aistudio/image__10__ce2abf9a.png", aspectRatio: "1/1" },
+    ],
   },
   {
     id: "archidply",
@@ -30,9 +43,15 @@ export const BRANDS: BrandInfo[] = [
     logo: "/assets/brands/archidply.svg",
     badge: "Authorised Distributor",
     tagline: "Creating Warm Spaces",
-    description: "Pioneering Indian engineered wood company specializing in high-grade eco-friendly plywood, decorative veneers, and calibrated structural boards.",
-    specialties: ["Calibrated Marine Ply", "Decorative Veneers", "Commercial Plywood", "Eco-friendly Low VOC"],
+    description: "Pioneering Indian engineered wood company specializing in high-grade eco-friendly plywood, Natural Wood Veneers, Solid Core Flush Doors, and calibrated structural boards.",
+    specialties: ["Natural Wood Veneers", "Solid Core Flush Doors", "Decorative Wooden Laminates", "Burma Teak Architectural Wood"],
     authorizedStatus: "Authorised Wholesale Distributor Partner in Pune",
+    featuredProducts: [
+      { name: "Natural Wood Veneers", image: "/assets/aistudio/image__5__2830e8b5.png", aspectRatio: "1/1" },
+      { name: "Solid Core Flush Doors", image: "/assets/aistudio/image__13__97ae346a.png", aspectRatio: "16/9" },
+      { name: "Burma Teak Architectural Wood", image: "/assets/aistudio/image__15__e85cb290.png", aspectRatio: "1/1" },
+      { name: "Architectural Handles & Locks", image: "/assets/aistudio/image__12__8eaf22b9.png", aspectRatio: "4/3" },
+    ],
   },
   {
     id: "greenply",
@@ -40,9 +59,15 @@ export const BRANDS: BrandInfo[] = [
     logo: "/assets/brands/greenply.svg",
     badge: "Authorised Distributor",
     tagline: "India's Trusted Plywood",
-    description: "A household name in quality plywood and block boards, renowned for zero-emission (E-0) formulations, Virashield, and heavy-duty marine applications.",
-    specialties: ["Zero Emission (E-0) Boards", "Green Club BWP Marine", "Optima G BWR", "Heavy Core Block Boards"],
+    description: "A household name in quality plywood, HDHMR Board, Pre-Laminated Particle Board, and block boards, renowned for zero-emission (E-0) formulations and heavy-duty marine applications.",
+    specialties: ["HDHMR Board", "Pre-Laminated Particle Board", "Seasoned Timber & Battens", "Zero Emission (E-0) Boards"],
     authorizedStatus: "Authorised Wholesale Distributor Partner in Pune",
+    featuredProducts: [
+      { name: "HDHMR Board", image: "/assets/aistudio/image__8__4c687b20.png", aspectRatio: "16/10" },
+      { name: "Pre-Laminated Particle Board", image: "/assets/aistudio/image__9__634879ad.png", aspectRatio: "4/5" },
+      { name: "Seasoned Timber & Battens", image: "/assets/aistudio/image__14__3741d454.png", aspectRatio: "4/3" },
+      { name: "Telescopic Drawer Channels", image: "/assets/aistudio/image__11__840aa096.png", aspectRatio: "4/3" },
+    ],
   },
   {
     id: "royale-touche",
@@ -50,9 +75,15 @@ export const BRANDS: BrandInfo[] = [
     logo: "/assets/brands/royale-touche.svg",
     badge: "Authorised Distributor",
     tagline: "Luxury Laminates & Surfaces",
-    description: "India's premier luxury laminate brand manufacturing true 1.25mm thick high-pressure laminates with tactile surface finishes and deep natural textures.",
-    specialties: ["1.25mm Architectural Thickness", "Anti-Fingerprint Finishes", "Deep Synchronised Woodgrains", "Over 600+ Designer Textures"],
+    description: "India's premier luxury laminate brand manufacturing true 1.25mm thick Royale Touche Laminates, Decorative Wooden Laminates, and Fluted Wall Louvers with deep natural textures.",
+    specialties: ["Royale Touche Laminates", "Decorative Wooden Laminates", "Fluted Wall Louvers", "Anti-Fingerprint Finishes"],
     authorizedStatus: "Authorised Wholesale Distributor Partner in Pune",
+    featuredProducts: [
+      { name: "Royale Touche Laminates", image: "/assets/aistudio/image__4__6a09f53a.png", aspectRatio: "1/1" },
+      { name: "Decorative Wooden Laminates", image: "/assets/aistudio/image__3__9867765b.png", aspectRatio: "16/9" },
+      { name: "Fluted Wall Louvers", image: "/assets/aistudio/image__7__220c0d33.png", aspectRatio: "1/1" },
+      { name: "BWR Commercial Plywood", image: "/assets/aistudio/image_17df9236.png", aspectRatio: "4/3" },
+    ],
   },
 ];
 
@@ -100,24 +131,24 @@ export const CENTURYPLY_PRODUCTS: CenturyPlyProduct[] = [
   },
   {
     id: "classic-marine",
-    name: "Classic Marine",
+    name: "Classic Marine & BWR Commercial Plywood",
     tier: "Premium Economy",
     waterproof: true,
     warranty: "25-Year Warranty",
-    technologies: ["BWP Marine Bonding", "GLP Protection", "Calibrated Thickness", "Moisture Resistance"],
-    description: "Classic Marine is an innovative offering from CenturyPly, designed for the premium economy segment and backed by a 25-year warranty. It comes with superior structural features that make it strong, long-lasting, and high-performing for residential carpentry.",
-    image: "/assets/aistudio/10-mm-wooden-laminate-plywood-sheet-500x500_89dd5106.jpg",
-    aspectRatio: "1/1",
+    technologies: ["BWP / BWR Bonding", "GLP Protection", "Calibrated Thickness", "Moisture Resistance"],
+    description: "Classic Marine & BWR Commercial Plywood is an innovative offering from CenturyPly, designed for the premium economy segment and backed by up to a 25-year warranty. It comes with superior structural features that make it strong, long-lasting, and high-performing for residential carpentry.",
+    image: "/assets/aistudio/image__1__e65adb26.png",
+    aspectRatio: "4/5",
   },
   {
     id: "bond-shield",
-    name: "Bond Shield Plywood",
+    name: "Bond Shield & Solid Wood Block Board",
     tier: "Premium Economy",
     waterproof: true,
     warranty: "21-Year CenturyPly Warranty",
-    technologies: ["Certified Fire-Retardant", "Aqua Armour", "GLP Protection", "ViroKill Technology"],
-    description: "Introducing CenturyPly Bond Shield, a next-generation, safety-first plywood engineered to protect against fire, water, and viruses. It is a BWP plywood with certified fire-retardant performance, designed for demanding commercial and premium interior applications.",
-    image: "/assets/aistudio/IMG-20261102-WA0033_fa127fe5.jpg",
+    technologies: ["Certified Fire-Retardant", "Solid Pine Batten Core", "GLP Protection", "ViroKill Technology"],
+    description: "CenturyPly Bond Shield and Solid Wood Block Board offer next-generation, safety-first performance engineered to protect against warping, fire, water, and wood-boring insects in demanding residential and commercial interior applications.",
+    image: "/assets/aistudio/image__2__cad71cf7.png",
     aspectRatio: "4/3",
   },
 ];
@@ -129,7 +160,7 @@ export const CENTURYPLY_FAQS: CenturyPlyFaq[] = [
   },
   {
     question: "What are the different types of CenturyPly plywood available at PLYDOTCOM?",
-    answer: "PLYDOTCOM supplies CenturyPly's full range in Pune: Architect Ply (Luxury BWP IS:710), Club Prime (Premium 25 BIS tests passed), Classic Marine (25-yr warranty), Bond Shield (Fire-retardant BWP), and Sainik 710/MR economical grades.",
+    answer: "PLYDOTCOM supplies CenturyPly's full range in Pune: Architect Ply (Luxury BWP IS:710), Club Prime (Premium 25 BIS tests passed), Classic Marine (25-yr warranty), Bond Shield (Fire-retardant BWP), BWR Commercial Plywood, and Solid Wood Block Board.",
   },
   {
     question: "Is CenturyPly plywood waterproof?",
@@ -156,4 +187,3 @@ export const CENTURYPLY_FAQS: CenturyPlyFaq[] = [
     answer: "CenturyPly Architect Ply and Club Prime come with India's First Total Cover Warranty. In the rare event of manufacturing defect, Total Cover reimburses the entire cost of the furniture (including plywood, laminates, and carpentry labor) for the initial 10-year period.",
   },
 ];
-

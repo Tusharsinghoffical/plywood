@@ -390,19 +390,15 @@ export default function ProductsPage() {
                             src={prod.images[0]}
                             alt={prod.name}
                             fill
-                            className={`transition-transform duration-300 group-hover:scale-[1.03] ${
-                              prod.images[0].endsWith(".svg")
-                                ? "object-cover"
-                                : "object-contain p-1.5 bg-[#100E0C]"
-                            }`}
+                            className="object-contain p-2 bg-[#100E0C] transition-transform duration-300 group-hover:scale-[1.03]"
                             referrerPolicy="no-referrer"
                           />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#14110F] via-transparent to-transparent opacity-50 pointer-events-none" />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#14110F] via-transparent to-transparent opacity-40 pointer-events-none" />
                           <span className="absolute top-2.5 left-2.5 text-[10px] font-mono font-bold text-[#27211C] bg-[#D49B4B] px-2 py-0.5 rounded shadow">
                             {prod.categoryName}
                           </span>
                           <span className="absolute top-2.5 right-2.5 text-[9px] font-mono text-white/90 bg-black/60 backdrop-blur-xs px-2 py-0.5 rounded border border-white/10">
-                            {prod.images[0].includes("e85f023a4f") ? "1:1 Sheet" : prod.images[0].includes("c93e4e06dd") || prod.images[0].includes("10-mm") ? "1:1 Macro" : "Proportional"}
+                            {prod.aspectRatio ? `${prod.aspectRatio.replace("/", ":")} Format` : "Proportional"}
                           </span>
 
                           {/* Branded Watermark Stamp */}

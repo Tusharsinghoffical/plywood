@@ -192,9 +192,15 @@ export default function PlywoodFurnitureShowcase({ onOpenEnquiry }: PlywoodFurni
             <div
               className={`relative rounded-2xl overflow-hidden bg-[#100E0C] border border-[#D49B4B]/30 mx-auto ${
                 activeItem.aspectRatio === "1/1"
-                  ? "w-full max-w-[420px] aspect-square"
+                  ? "w-full max-w-[380px] aspect-square"
                   : activeItem.aspectRatio === "16/9"
                   ? "w-full aspect-[16/9]"
+                  : activeItem.aspectRatio === "16/10"
+                  ? "w-full aspect-[16/10]"
+                  : activeItem.aspectRatio === "4/3"
+                  ? "w-full aspect-[4/3]"
+                  : activeItem.aspectRatio === "4/5"
+                  ? "w-full max-w-[340px] aspect-[4/5]"
                   : "w-full max-w-[300px] aspect-[2/3]"
               }`}
             >
@@ -202,7 +208,7 @@ export default function PlywoodFurnitureShowcase({ onOpenEnquiry }: PlywoodFurni
                 src={activeItem.image}
                 alt={`${activeItem.name} Material Specification`}
                 fill
-                className="object-contain p-1.5"
+                className="object-contain p-2"
                 referrerPolicy="no-referrer"
               />
               {/* Branded Watermark Component */}
@@ -225,13 +231,24 @@ export default function PlywoodFurnitureShowcase({ onOpenEnquiry }: PlywoodFurni
           <div
             key={item.id}
             onClick={() => setActiveItem(item)}
-            className={`p-5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between space-y-4 ${
+            className={`p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between space-y-4 ${
               activeItem.id === item.id
                 ? "bg-[#27211C] text-white border-[#D49B4B] shadow-lg ring-2 ring-[#D49B4B]/50"
                 : "bg-white text-gray-800 border-[#D49B4B]/40 hover:border-[#27211C] hover:shadow-md"
             }`}
           >
-            <div className="space-y-2">
+            <div className="space-y-3">
+              <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-[#100E0C] border border-[#D49B4B]/30">
+                <Image
+                  src={item.image}
+                  alt={item.name}
+                  fill
+                  className="object-contain p-1.5"
+                  referrerPolicy="no-referrer"
+                />
+                <PlydotcomWatermark variant="stamp" position="bottom-right" className="m-1" />
+              </div>
+
               <div className="flex items-center justify-between">
                 <span
                   className={`text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded ${
@@ -253,6 +270,13 @@ export default function PlywoodFurnitureShowcase({ onOpenEnquiry }: PlywoodFurni
               <h4 className="text-base font-bold font-serif leading-snug">
                 {item.name}
               </h4>
+              <p
+                className={`text-[11px] font-mono font-semibold ${
+                  activeItem.id === item.id ? "text-[#D49B4B]" : "text-[#27211C]"
+                }`}
+              >
+                {item.recommendedPlywood}
+              </p>
               <p
                 className={`text-xs line-clamp-2 leading-relaxed ${
                   activeItem.id === item.id ? "text-gray-200" : "text-gray-600"
