@@ -16,11 +16,11 @@ export default function Footer() {
       <LayerDivider />
 
       {/* Main Footer Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-28 md:pb-32">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-24 md:pb-28">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-8">
           {/* Col 1: Business Identity & Founder */}
           <div className="lg:col-span-2 space-y-4">
-            <div className="relative w-56 h-16">
+            <div className="relative w-44 sm:w-56 h-14 sm:h-16">
               <Image
                 src="/assets/aistudio/file_00000000f38c82118b091ee25a335375_a48a552e.png"
                 alt="PLYDOTCOM Wholesale Plywood Logo"
@@ -127,9 +127,9 @@ export default function Footer() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 min-w-0">
                 <Mail className="w-4 h-4 text-[#D49B4B] shrink-0" />
-                <a href={`mailto:${BUSINESS.email}`} className="hover:text-[#D49B4B] text-gray-300 font-mono">
+                <a href={`mailto:${BUSINESS.email}`} className="hover:text-[#D49B4B] text-gray-300 font-mono break-all sm:break-normal">
                   {BUSINESS.email}
                 </a>
               </div>

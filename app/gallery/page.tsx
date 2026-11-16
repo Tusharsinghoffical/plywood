@@ -83,7 +83,7 @@ export default function GalleryPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#181411] flex flex-col font-sans selection:bg-[#D49B4B] selection:text-[#27211C]">
+    <div className="min-h-[100dvh] bg-[#FAF8F5] text-[#181411] flex flex-col font-sans selection:bg-[#D49B4B] selection:text-[#27211C]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(galleryJsonLd) }}
@@ -94,7 +94,7 @@ export default function GalleryPage() {
         onOpenQuickEnquiry={openEnquiry}
       />
 
-      <main className="flex-1">
+      <main className="flex-1 overflow-x-clip">
         {/* Header */}
         <section className="bg-[#181411] text-[#FAF8F5] py-14 lg:py-20 border-b border-[#D49B4B]/25">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">

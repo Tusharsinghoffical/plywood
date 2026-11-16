@@ -167,7 +167,7 @@ export default function ContactFaq() {
               }
             }}
             placeholder="Search answers (e.g., pricing, site delivery, Wakad, BWP marine, warranty, cut-list)..."
-            className="w-full pl-12 pr-10 py-3.5 rounded-2xl bg-white border-2 border-[#D49B4B]/50 text-sm text-[#181411] placeholder:text-gray-400 focus:outline-none focus:border-[#27211C] focus:ring-2 focus:ring-[#27211C]/15 shadow-sm transition-all"
+            className="w-full pl-12 pr-10 py-3.5 rounded-2xl bg-white border-2 border-[#D49B4B]/50 text-base sm:text-sm text-[#181411] placeholder:text-gray-400 focus:outline-none focus:border-[#27211C] focus:ring-2 focus:ring-[#27211C]/15 shadow-sm transition-all"
             aria-label="Search frequently asked questions"
           />
           {searchQuery && (

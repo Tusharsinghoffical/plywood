@@ -32,14 +32,14 @@ export default function CategoryDetailClient({
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#181411] flex flex-col font-sans selection:bg-[#D49B4B] selection:text-[#27211C]">
+    <div className="min-h-[100dvh] bg-[#FAF8F5] text-[#181411] flex flex-col font-sans selection:bg-[#D49B4B] selection:text-[#27211C]">
       <Navbar
         currentLocale={currentLocale}
         onLocaleChange={setCurrentLocale}
         onOpenQuickEnquiry={() => openEnquiry(category.name)}
       />
 
-      <main className="flex-1">
+      <main className="flex-1 overflow-x-clip">
         {/* Category Hero */}
         <section className="bg-[#181411] text-[#FAF8F5] py-12 lg:py-16 border-b border-[#D49B4B]/25">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
@@ -72,7 +72,7 @@ export default function CategoryDetailClient({
                 </div>
               </div>
 
-              <div className="md:col-span-4 flex justify-end">
+              <div className="md:col-span-4 flex justify-start md:justify-end">
                 <button
                   onClick={() => openEnquiry(category.name)}
                   className="px-6 py-3 rounded-xl bg-[#D49B4B] text-[#27211C] font-bold text-sm hover:bg-[#E6C38E] transition-colors shadow-lg"
@@ -88,7 +88,7 @@ export default function CategoryDetailClient({
 
         {/* Category Products Grid */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-          <div className="flex items-center justify-between mb-8">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
             <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#27211C]">
               Available Specifications ({categoryProducts.length})
             </h2>

@@ -58,9 +58,12 @@ export default function EnquiryDrawer({
     <div
       role="dialog"
       aria-labelledby="enquiry-drawer-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
       className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-xs animate-in fade-in duration-200"
     >
-      <div className="w-full max-w-md h-full bg-[#181411] border-l border-[#D49B4B]/40 shadow-2xl flex flex-col">
+      <div className="w-full max-w-[min(28rem,100vw)] h-[100dvh] bg-[#181411] border-l border-[#D49B4B]/40 shadow-2xl flex flex-col pb-[env(safe-area-inset-bottom)]">
         {/* Header */}
         <div className="p-4 bg-[#14110F] border-b border-[#D49B4B]/25 flex items-center justify-between">
           <div className="flex items-center gap-2">

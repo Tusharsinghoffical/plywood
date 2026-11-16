@@ -50,7 +50,7 @@ export default function ServicesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#181411] flex flex-col font-sans selection:bg-[#D49B4B] selection:text-[#27211C]">
+    <div className="min-h-[100dvh] bg-[#FAF8F5] text-[#181411] flex flex-col font-sans selection:bg-[#D49B4B] selection:text-[#27211C]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesJsonLd) }}
@@ -61,7 +61,7 @@ export default function ServicesPage() {
         onOpenQuickEnquiry={() => openEnquiry("Services")}
       />
 
-      <main className="flex-1">
+      <main className="flex-1 overflow-x-clip">
         {/* Header with Blueprint Grid motif */}
         <section className="bg-[#181411] text-[#FAF8F5] py-14 lg:py-20 border-b border-[#D49B4B]/25 relative overflow-hidden">
           {/* Blueprint Grid background (Motif 4) */}
@@ -98,14 +98,14 @@ export default function ServicesPage() {
             <div
               key={srv.id}
               id={srv.id}
-              className="p-8 sm:p-10 rounded-3xl bg-white border border-[#D49B4B]/40 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative overflow-hidden"
+              className="p-5 sm:p-8 lg:p-10 rounded-3xl bg-white border border-[#D49B4B]/40 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 items-center relative overflow-hidden"
             >
               {/* Left Column: Visual representation */}
               <div className={`lg:col-span-5 ${idx % 2 === 1 ? "lg:order-2" : ""}`}>
                 <div
                   className={`relative w-full mx-auto rounded-2xl overflow-hidden bg-[#100E0C] border border-[#D49B4B]/40 shadow-md ${
                     srv.aspectRatio === "2/3"
-                      ? "max-w-xs sm:max-w-sm aspect-[2/3]"
+                      ? "max-w-[260px] sm:max-w-xs aspect-[2/3]"
                       : "aspect-[4/3]"
                   }`}
                 >

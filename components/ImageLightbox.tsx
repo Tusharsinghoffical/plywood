@@ -40,15 +40,18 @@ export default function ImageLightbox({
       role="dialog"
       aria-modal="true"
       aria-label={item.title}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-4 animate-in fade-in duration-200"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-3 sm:p-4 animate-in fade-in duration-200"
     >
       {/* Close Button */}
       <button
         onClick={onClose}
         aria-label="Close Lightbox"
-        className="absolute top-4 right-4 z-50 p-2.5 rounded-full bg-[#181411]/80 text-[#D49B4B] hover:text-white hover:bg-[#27211C] transition-colors"
+        className="absolute top-3 right-3 sm:top-4 sm:right-4 z-50 p-2 sm:p-2.5 rounded-full bg-[#181411]/80 text-[#D49B4B] hover:text-white hover:bg-[#27211C] transition-colors"
       >
-        <X className="w-6 h-6" />
+        <X className="w-5 h-5 sm:w-6 sm:h-6" />
       </button>
 
       {/* Prev Button */}
@@ -56,9 +59,9 @@ export default function ImageLightbox({
         <button
           onClick={onPrev}
           aria-label="Previous Image"
-          className="absolute left-4 top-1/2 -translate-y-1/2 z-50 p-3 rounded-full bg-[#181411]/80 text-[#D49B4B] hover:text-white hover:bg-[#27211C] transition-colors"
+          className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-50 p-2 sm:p-3 rounded-full bg-[#181411]/80 text-[#D49B4B] hover:text-white hover:bg-[#27211C] transition-colors"
         >
-          <ChevronLeft className="w-6 h-6" />
+          <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
         </button>
       )}
 
@@ -67,15 +70,15 @@ export default function ImageLightbox({
         <button
           onClick={onNext}
           aria-label="Next Image"
-          className="absolute right-4 top-1/2 -translate-y-1/2 z-50 p-3 rounded-full bg-[#181411]/80 text-[#D49B4B] hover:text-white hover:bg-[#27211C] transition-colors"
+          className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-50 p-2 sm:p-3 rounded-full bg-[#181411]/80 text-[#D49B4B] hover:text-white hover:bg-[#27211C] transition-colors"
         >
-          <ChevronRight className="w-6 h-6" />
+          <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
         </button>
       )}
 
       {/* Image Container */}
-      <div className="relative max-w-5xl max-h-[85vh] w-full flex flex-col items-center">
-        <div className="relative w-full h-[65vh] sm:h-[72vh] rounded-xl overflow-hidden bg-[#100E0C]/80 border border-[#D49B4B]/20">
+      <div className="relative max-w-5xl max-h-[88dvh] w-full flex flex-col items-center">
+        <div className="relative w-full h-[55dvh] sm:h-[68dvh] lg:h-[72dvh] rounded-xl overflow-hidden bg-[#100E0C]/80 border border-[#D49B4B]/20">
           <Image
             src={item.image}
             alt={item.title}

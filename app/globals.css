@@ -14,10 +14,17 @@
     --ply-call: #1565C0;
   }
 
+  html {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
   body {
     background-color: var(--ply-offwhite);
     color: var(--ply-charcoal);
     font-size: 16px;
+    max-width: 100%;
+    overflow-x: clip;
     padding-bottom: env(safe-area-inset-bottom);
     padding-left: env(safe-area-inset-left);
     padding-right: env(safe-area-inset-right);

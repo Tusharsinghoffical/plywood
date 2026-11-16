@@ -49,7 +49,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#181411] flex flex-col font-sans selection:bg-[#D49B4B] selection:text-[#27211C]">
+    <div className="min-h-[100dvh] bg-[#FAF8F5] text-[#181411] flex flex-col font-sans selection:bg-[#D49B4B] selection:text-[#27211C]">
       {/* Global Navigation */}
       <Navbar
         currentLocale={currentLocale}
@@ -57,7 +57,7 @@ export default function HomePage() {
         onOpenQuickEnquiry={() => openQuickEnquiry()}
       />
 
-      <main className="flex-1">
+      <main className="flex-1 overflow-x-clip">
         {/* ======================================================== */}
         {/* 1. HERO SECTION (Dark Teal per Mockup) */}
         {/* ======================================================== */}
@@ -298,7 +298,7 @@ export default function HomePage() {
                   referrerPolicy="no-referrer"
                 />
               </div>
-              <div className="absolute -bottom-4 -right-4 p-4 rounded-xl bg-[#27211C] text-[#D49B4B] border border-[#D49B4B]/40 shadow-lg hidden sm:block">
+              <div className="absolute -bottom-3 right-2 sm:-bottom-3 sm:right-3 p-3 sm:p-4 rounded-xl bg-[#27211C] text-[#D49B4B] border border-[#D49B4B]/40 shadow-lg hidden sm:block">
                 <span className="block text-xs font-mono uppercase tracking-wider">DEPOT LOCATION</span>
                 <span className="text-sm font-bold text-white">Sus Gaon, Pune</span>
               </div>
@@ -528,14 +528,14 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
               {SERVICES.map((srv, idx) => (
                 <div
                   key={srv.id}
-                  className="rounded-2xl bg-[#14110F] border border-[#D49B4B]/30 p-6 flex flex-col justify-between space-y-5 hover:border-[#D49B4B] transition-all hover:shadow-xl group"
+                  className="rounded-2xl bg-[#14110F] border border-[#D49B4B]/30 p-5 sm:p-6 flex flex-col justify-between space-y-5 hover:border-[#D49B4B] transition-all hover:shadow-xl group"
                 >
                   <div className="space-y-4">
-                    <div className="relative h-80 sm:h-96 w-full rounded-xl overflow-hidden bg-[#100E0C] border border-[#D49B4B]/20">
+                    <div className="relative aspect-[4/5] max-w-xs md:max-w-none mx-auto w-full rounded-xl overflow-hidden bg-[#100E0C] border border-[#D49B4B]/20">
                       <Image
                         src={srv.heroImage}
                         alt={srv.title}
@@ -749,7 +749,7 @@ export default function HomePage() {
                   </p>
                 </div>
 
-                <div className="pt-2 flex gap-3">
+                <div className="pt-2 flex flex-wrap gap-3">
                   <a
                     href={BUSINESS.address.directionsUrl}
                     target="_blank"
@@ -769,7 +769,7 @@ export default function HomePage() {
               </div>
 
               {/* Map embed */}
-              <div className="lg:col-span-7 h-72 sm:h-80 rounded-2xl overflow-hidden border border-[#D49B4B]/50 shadow-md">
+              <div className="lg:col-span-7 h-64 sm:h-80 lg:h-96 rounded-2xl overflow-hidden border border-[#D49B4B]/50 shadow-md">
                 <iframe
                   title="PLYDOTCOM Sus Gaon Pune Depot Map"
                   src={BUSINESS.address.googleMapsEmbedUrl}

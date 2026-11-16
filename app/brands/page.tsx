@@ -60,7 +60,7 @@ export default function BrandsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#181411] flex flex-col font-sans selection:bg-[#D49B4B] selection:text-[#27211C]">
+    <div className="min-h-[100dvh] bg-[#FAF8F5] text-[#181411] flex flex-col font-sans selection:bg-[#D49B4B] selection:text-[#27211C]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(brandsJsonLd) }}
@@ -71,7 +71,7 @@ export default function BrandsPage() {
         onOpenQuickEnquiry={() => openEnquiry("Authorised Brands")}
       />
 
-      <main className="flex-1">
+      <main className="flex-1 overflow-x-clip">
         {/* Header */}
         <section className="bg-[#181411] text-[#FAF8F5] py-14 lg:py-20 border-b border-[#D49B4B]/25">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
@@ -103,11 +103,11 @@ export default function BrandsPage() {
             <div
               key={brand.id}
               id={brand.id}
-              className="p-8 sm:p-10 rounded-3xl bg-white border border-[#D49B4B]/40 shadow-xl grid grid-cols-1 md:grid-cols-12 gap-8 items-center"
+              className="p-5 sm:p-8 lg:p-10 rounded-3xl bg-white border border-[#D49B4B]/40 shadow-xl grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center"
             >
               {/* Brand Logo in original box with object-contain */}
-              <div className="md:col-span-4 flex flex-col items-center justify-center p-6 rounded-2xl bg-[#FAF8F5] border border-[#D49B4B]/30 h-44">
-                <div className="relative w-48 h-20">
+              <div className="md:col-span-4 flex flex-col items-center justify-center p-5 sm:p-6 rounded-2xl bg-[#FAF8F5] border border-[#D49B4B]/30 min-h-[11rem]">
+                <div className="relative w-40 sm:w-48 h-20">
                   <Image
                     src={brand.logo}
                     alt={`${brand.name} Official Logo`}
@@ -124,7 +124,7 @@ export default function BrandsPage() {
               {/* Brand Details */}
               <div className="md:col-span-8 space-y-4">
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <h2 className="text-2xl font-serif font-bold text-[#27211C]">
                       {brand.name}
                     </h2>

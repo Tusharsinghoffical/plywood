@@ -6,7 +6,7 @@ import {
   Phone,
   MessageCircle,
   MessageSquareQuote,
-  Bot,
+  BotMessageSquare,
   X,
   Copy,
   Check,
@@ -333,11 +333,15 @@ export default function SupportWidgets({
             onClick={() => setActivePanel(activePanel === "chat" ? null : "chat")}
             aria-label="Open PLYDOTCOM Assistant"
             aria-expanded={activePanel === "chat"}
-            className={`w-12 h-12 rounded-full bg-[#181411] text-[#E6C38E] border-2 border-[#D49B4B]/65 flex items-center justify-center shadow-[0_8px_22px_rgba(0,0,0,0.38)] hover:bg-[#27211C] hover:border-[#D49B4B] hover:text-white hover:shadow-[0_12px_28px_rgba(212,155,75,0.3)] hover:scale-110 hover:-translate-y-0.5 active:scale-95 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D49B4B] ${
+            className={`relative w-12 h-12 rounded-full bg-gradient-to-br from-[#27211C] to-[#14110F] text-[#E6C38E] border-2 border-[#D49B4B]/75 flex items-center justify-center shadow-[0_8px_22px_rgba(0,0,0,0.4)] hover:border-[#E6C38E] hover:text-white hover:shadow-[0_12px_28px_rgba(212,155,75,0.35)] hover:scale-110 hover:-translate-y-0.5 active:scale-95 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D49B4B] ${
               activePanel === "chat" ? "ring-2 ring-[#E6C38E] scale-105" : ""
             }`}
           >
-            <Bot className="w-5 h-5" />
+            <BotMessageSquare className="w-5 h-5" />
+            <span
+              className="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[#181411]"
+              aria-hidden="true"
+            />
           </button>
           <div className="absolute right-full mr-3 top-1/2 -translate-y-1/2 opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 bg-[#14110F] border border-[#D49B4B]/40 text-[#FAF8F5] text-xs font-mono font-semibold px-3 py-1.5 rounded-lg shadow-xl whitespace-nowrap pointer-events-none">
             PLYDOTCOM Assistant
@@ -391,10 +395,10 @@ export default function SupportWidgets({
               className="flex items-center gap-2.5 group"
             >
               <span className="px-3 py-1 rounded-full bg-[#181411]/95 border border-[#D49B4B]/40 text-xs font-mono font-semibold text-white shadow-lg">
-                Assistant
+                PLYDOTCOM Assistant
               </span>
-              <span className="w-11 h-11 rounded-full bg-[#181411] border-2 border-[#D49B4B]/65 text-[#E6C38E] flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
-                <Bot className="w-4 h-4" />
+              <span className="w-11 h-11 rounded-full bg-gradient-to-br from-[#27211C] to-[#14110F] border-2 border-[#D49B4B]/75 text-[#E6C38E] flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform relative">
+                <BotMessageSquare className="w-4 h-4" />
               </span>
             </button>
           </div>
@@ -415,11 +419,17 @@ export default function SupportWidgets({
 
           <button
             onClick={() => setMobileFabOpen(!mobileFabOpen)}
-            aria-label={mobileFabOpen ? "Close Support Options" : "Open Support Options"}
+            aria-label={mobileFabOpen ? "Close Support Options" : "Open PLYDOTCOM Assistant & Support"}
             aria-expanded={mobileFabOpen}
-            className="w-12 h-12 rounded-full bg-[#181411]/95 text-[#E6C38E] border-2 border-[#D49B4B]/65 flex items-center justify-center shadow-[0_8px_22px_rgba(0,0,0,0.38)] backdrop-blur-md hover:bg-[#27211C] hover:text-white hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D49B4B]"
+            className="relative w-12 h-12 rounded-full bg-gradient-to-br from-[#27211C] to-[#14110F] text-[#E6C38E] border-2 border-[#D49B4B]/75 flex items-center justify-center shadow-[0_8px_22px_rgba(0,0,0,0.4)] backdrop-blur-md hover:border-[#E6C38E] hover:text-white hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D49B4B]"
           >
-            {mobileFabOpen ? <X className="w-5 h-5" /> : <Bot className="w-5 h-5" />}
+            {mobileFabOpen ? <X className="w-5 h-5" /> : <BotMessageSquare className="w-5 h-5" />}
+            {!mobileFabOpen && (
+              <span
+                className="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[#181411]"
+                aria-hidden="true"
+              />
+            )}
           </button>
         </div>
       </div>
@@ -431,7 +441,10 @@ export default function SupportWidgets({
         <div
           role="dialog"
           aria-labelledby="wa-modal-title"
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/65 p-4 animate-in fade-in duration-150"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setActivePanel(null);
+          }}
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/65 p-3 sm:p-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] animate-in fade-in duration-150"
         >
           <div className="bg-[#181411] border border-[#D49B4B]/40 rounded-2xl w-full max-w-sm p-5 shadow-2xl space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-[#D49B4B]/20">
@@ -503,7 +516,10 @@ export default function SupportWidgets({
         <div
           role="dialog"
           aria-labelledby="call-modal-title"
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/65 p-4 animate-in fade-in duration-150"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setActivePanel(null);
+          }}
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/65 p-3 sm:p-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] animate-in fade-in duration-150"
         >
           <div className="bg-[#181411] border border-[#D49B4B]/40 rounded-2xl w-full max-w-sm p-5 shadow-2xl space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-[#D49B4B]/20">
@@ -599,9 +615,12 @@ export default function SupportWidgets({
         <div
           role="dialog"
           aria-labelledby="enquiry-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 overflow-y-auto animate-in fade-in duration-150"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setActivePanel(null);
+          }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-3 sm:p-4 overflow-y-auto animate-in fade-in duration-150"
         >
-          <div className="bg-[#181411] border border-[#D49B4B]/50 rounded-2xl w-full max-w-lg p-6 shadow-2xl space-y-4 my-8">
+          <div className="bg-[#181411] border border-[#D49B4B]/50 rounded-2xl w-full max-w-lg max-h-[90dvh] overflow-y-auto p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-2xl space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-[#D49B4B]/20">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-lg bg-[#D49B4B] flex items-center justify-center text-[#14110F]">
@@ -655,7 +674,7 @@ export default function SupportWidgets({
                       setDraft(updated);
                     }}
                     placeholder="Enter your name"
-                    className="w-full px-3 py-2 rounded-xl bg-[#14110F] border border-[#D49B4B]/30 text-white text-sm focus:outline-none focus:ring-1 focus:ring-[#D49B4B]"
+                    className="w-full px-3 py-2 rounded-xl bg-[#14110F] border border-[#D49B4B]/30 text-white text-base sm:text-sm focus:outline-none focus:ring-1 focus:ring-[#D49B4B]"
                   />
                   {formErrors.fullName && (
                     <p className="text-[11px] text-red-400 mt-0.5">{formErrors.fullName}</p>
@@ -698,7 +717,7 @@ export default function SupportWidgets({
                         }
                       }}
                       placeholder="e.g. 9823012345"
-                      className={`w-full px-3 py-2 pr-9 rounded-xl bg-[#14110F] text-white text-sm focus:outline-none transition-all border ${
+                      className={`w-full px-3 py-2 pr-9 rounded-xl bg-[#14110F] text-white text-base sm:text-sm focus:outline-none transition-all border ${
                         phoneTouched && draft.phone.trim()
                           ? phoneFeedback.isValid
                             ? "border-green-500 ring-1 ring-green-500/30 bg-green-950/20"
@@ -743,7 +762,7 @@ export default function SupportWidgets({
                         const updated = saveEnquiryDraft({ buyerType: e.target.value });
                         setDraft(updated);
                       }}
-                      className="w-full px-3 py-2 rounded-xl bg-[#14110F] border border-[#D49B4B]/30 text-white text-xs focus:outline-none focus:ring-1 focus:ring-[#D49B4B]"
+                      className="w-full px-3 py-2 rounded-xl bg-[#14110F] border border-[#D49B4B]/30 text-white text-base sm:text-xs focus:outline-none focus:ring-1 focus:ring-[#D49B4B]"
                     >
                       <option value="Homeowner">Homeowner</option>
                       <option value="Architect & Designer">Architect &amp; Designer</option>
@@ -765,7 +784,7 @@ export default function SupportWidgets({
                         const updated = saveEnquiryDraft({ interestedIn: e.target.value });
                         setDraft(updated);
                       }}
-                      className="w-full px-3 py-2 rounded-xl bg-[#14110F] border border-[#D49B4B]/30 text-white text-xs focus:outline-none focus:ring-1 focus:ring-[#D49B4B]"
+                      className="w-full px-3 py-2 rounded-xl bg-[#14110F] border border-[#D49B4B]/30 text-white text-base sm:text-xs focus:outline-none focus:ring-1 focus:ring-[#D49B4B]"
                     >
                       <option value="Plywood & Block Boards">Plywood &amp; Block Boards</option>
                       <option value="Laminates & Veneers">Laminates &amp; Veneers</option>
@@ -796,7 +815,7 @@ export default function SupportWidgets({
                       setDraft(updated);
                     }}
                     placeholder="Specify sheet thickness (e.g. 18mm/19mm), brand preference or project requirements..."
-                    className="w-full px-3 py-2 rounded-xl bg-[#14110F] border border-[#D49B4B]/30 text-white text-xs focus:outline-none focus:ring-1 focus:ring-[#D49B4B] resize-none"
+                    className="w-full px-3 py-2 rounded-xl bg-[#14110F] border border-[#D49B4B]/30 text-white text-base sm:text-xs focus:outline-none focus:ring-1 focus:ring-[#D49B4B] resize-none"
                   />
                 </div>
 
@@ -829,193 +848,238 @@ export default function SupportWidgets({
       )}
 
       {/* ======================================================== */}
-      {/* 4. PLYDOTCOM ASSISTANT (Chatbot adhering to 8.3 & Thinking Mode) */}
+      {/* 4. PLYDOTCOM ASSISTANT (Simple, Responsive Multi-Device UI) */}
       {/* ======================================================== */}
       {activePanel === "chat" && (
-        <div
-          role="dialog"
-          aria-labelledby="chat-panel-title"
-          className="fixed bottom-0 right-0 sm:bottom-6 sm:right-24 z-50 w-full sm:w-[400px] h-[560px] max-h-[88vh] bg-[#181411] border border-[#D49B4B]/45 rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-in fade-in duration-150"
-        >
-          {/* Header */}
-          <div className="bg-[#14110F] border-b border-[#D49B4B]/25 p-3.5 flex items-center justify-between shrink-0">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-[#27211C] border border-[#D49B4B]/40 flex items-center justify-center text-[#E6C38E]">
-                <Bot className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 id="chat-panel-title" className="text-sm font-bold text-white flex items-center gap-1.5">
-                  <span>PLYDOTCOM Assistant</span>
-                  {useAiThinkingAdvisor && (
-                    <span className="text-[10px] font-mono bg-[#D49B4B] text-[#14110F] px-1.5 py-0.5 rounded font-bold">
-                      HIGH THINKING
-                    </span>
-                  )}
-                </h3>
-                <p className="text-[10px] text-[#E6C38E]/80">Automated assistant • Pune Trade Desk</p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-1.5">
-              {/* Toggle Thinking Mode */}
-              <button
-                onClick={() => setUseAiThinkingAdvisor(!useAiThinkingAdvisor)}
-                title={useAiThinkingAdvisor ? "Switch to Fast FAQ mode" : "Enable Deep Architectural Thinking Advisor"}
-                className={`p-1.5 rounded-lg text-xs font-mono flex items-center gap-1 transition-colors ${
-                  useAiThinkingAdvisor
-                    ? "bg-[#D49B4B] text-[#14110F] font-bold"
-                    : "text-[#E6C38E] hover:text-white bg-[#27211C]"
-                }`}
-              >
-                <Sparkles className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">{useAiThinkingAdvisor ? "AI Active" : "AI Advisor"}</span>
-              </button>
-
-              {/* Close */}
-              <button
-                onClick={() => setActivePanel(null)}
-                aria-label="Close Assistant"
-                className="p-1 rounded-lg text-gray-300 hover:text-white hover:bg-[#27211C]"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-          </div>
-
-          {/* Assistant Honesty Banner */}
-          <div className="bg-[#27211C]/80 px-3 py-1.5 text-[11px] font-mono text-[#E6C38E] border-b border-[#D49B4B]/15 flex items-center justify-between shrink-0">
-            <span>Automated assistant. For live help, use WhatsApp or call.</span>
-            <button
-              onClick={() => {
-                setChatMessages(new StaticChatEngine().getInitialMessages());
-              }}
-              title="Restart chat"
-              className="text-[#E6C38E] hover:text-white p-0.5"
-            >
-              <RotateCcw className="w-3 h-3" />
-            </button>
-          </div>
-
-          {/* Chat Message Scroll Area */}
+        <>
+          {/* Mobile backdrop for clean sheet dismissal */}
           <div
-            className="flex-1 p-4 overflow-y-auto space-y-3 text-xs"
-            aria-live="polite"
+            onClick={() => setActivePanel(null)}
+            className="fixed inset-0 z-40 bg-black/50 backdrop-blur-[2px] sm:hidden animate-in fade-in duration-150"
+            aria-hidden="true"
+          />
+
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="chat-panel-title"
+            className="fixed inset-x-0 bottom-0 sm:inset-auto sm:bottom-5 sm:right-20 lg:bottom-6 lg:right-24 z-50 w-full sm:w-[min(390px,calc(100vw-6.5rem))] lg:w-[min(410px,calc(100vw-8rem))] h-[min(82dvh,560px)] sm:h-[min(560px,calc(100dvh-5rem))] lg:h-[min(580px,calc(100dvh-6rem))] max-h-[calc(100dvh-1rem)] bg-[#181411] border-t sm:border border-[#D49B4B]/45 rounded-t-3xl sm:rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.55)] flex flex-col overflow-hidden pb-[env(safe-area-inset-bottom)] animate-in fade-in slide-in-from-bottom-4 sm:slide-in-from-bottom-2 duration-200"
           >
-            {chatMessages.map((msg) => (
-              <div
-                key={msg.id}
-                className={`flex flex-col ${msg.sender === "user" ? "items-end" : "items-start"}`}
-              >
-                <div
-                  className={`max-w-[85%] rounded-2xl p-3 leading-relaxed whitespace-pre-wrap ${
-                    msg.sender === "user"
-                      ? "bg-[#D49B4B] text-[#14110F] font-medium rounded-tr-none"
-                      : "bg-[#14110F] text-[#FAF8F5] border border-[#D49B4B]/25 rounded-tl-none"
+            {/* Mobile drag handle indicator */}
+            <div className="sm:hidden pt-2 pb-0.5 flex justify-center bg-[#14110F] shrink-0">
+              <span className="w-10 h-1 rounded-full bg-[#D49B4B]/40" />
+            </div>
+
+            {/* Clean Minimal Header */}
+            <div className="bg-[#14110F] border-b border-[#D49B4B]/20 px-4 py-3 flex items-center justify-between gap-2 shrink-0">
+              <div className="flex items-center gap-3 min-w-0">
+                {/* Branded PLYDOTCOM Assistant Icon */}
+                <div className="relative w-9 h-9 rounded-full bg-gradient-to-br from-[#E6C38E] to-[#C8862D] text-[#14110F] flex items-center justify-center shadow-md shrink-0">
+                  <BotMessageSquare className="w-5 h-5" />
+                  <span
+                    className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#14110F]"
+                    aria-hidden="true"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <h3
+                    id="chat-panel-title"
+                    className="text-sm font-bold text-white flex items-center gap-1.5 truncate"
+                  >
+                    <span className="truncate">PLYDOTCOM Assistant</span>
+                    {useAiThinkingAdvisor && (
+                      <span className="text-[9px] font-mono bg-[#D49B4B] text-[#14110F] px-1.5 py-0.5 rounded-full font-bold shrink-0">
+                        AI
+                      </span>
+                    )}
+                  </h3>
+                  <p className="text-[11px] text-[#E6C38E]/80 truncate">
+                    Instant Help • Sus Gaon, Pune
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-1 shrink-0">
+                {/* Compact AI Advisor Toggle */}
+                <button
+                  type="button"
+                  onClick={() => setUseAiThinkingAdvisor(!useAiThinkingAdvisor)}
+                  title={
+                    useAiThinkingAdvisor
+                      ? "Switch to Fast Guide"
+                      : "Enable AI Material Advisor"
+                  }
+                  className={`px-2.5 py-1.5 rounded-full text-[11px] font-mono flex items-center gap-1 transition-colors ${
+                    useAiThinkingAdvisor
+                      ? "bg-[#D49B4B] text-[#14110F] font-bold"
+                      : "text-[#E6C38E] hover:text-white bg-[#27211C] border border-[#D49B4B]/25"
                   }`}
                 >
-                  {msg.text}
+                  <Sparkles className="w-3 h-3 shrink-0" />
+                  <span>{useAiThinkingAdvisor ? "AI On" : "AI"}</span>
+                </button>
 
-                  {/* Action Link / WhatsApp handoff */}
-                  {msg.actionLink && (
-                    <div className="mt-2.5 pt-2 border-t border-[#D49B4B]/20">
-                      {msg.actionLink.actionType === "enquiryModal" ? (
+                {/* Restart Chat */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setChatMessages(new StaticChatEngine().getInitialMessages());
+                  }}
+                  title="Restart conversation"
+                  aria-label="Restart conversation"
+                  className="p-2 rounded-full text-[#E6C38E]/80 hover:text-white hover:bg-[#27211C] transition-colors"
+                >
+                  <RotateCcw className="w-4 h-4" />
+                </button>
+
+                {/* Close */}
+                <button
+                  type="button"
+                  onClick={() => setActivePanel(null)}
+                  aria-label="Close Assistant"
+                  className="p-2 rounded-full text-gray-300 hover:text-white hover:bg-[#27211C] transition-colors"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            {/* Clean Scrollable Chat Feed */}
+            <div
+              className="flex-1 min-h-0 p-3.5 sm:p-4 overflow-y-auto space-y-3 text-xs sm:text-[13px]"
+              aria-live="polite"
+            >
+              {chatMessages.map((msg) => (
+                <div
+                  key={msg.id}
+                  className={`flex flex-col ${
+                    msg.sender === "user" ? "items-end" : "items-start"
+                  }`}
+                >
+                  <div
+                    className={`max-w-[88%] sm:max-w-[85%] rounded-2xl px-3.5 py-2.5 leading-relaxed whitespace-pre-wrap break-words ${
+                      msg.sender === "user"
+                        ? "bg-[#D49B4B] text-[#14110F] font-medium rounded-br-sm shadow-sm"
+                        : "bg-[#221C17] text-[#FAF8F5] border border-[#D49B4B]/20 rounded-bl-sm"
+                    }`}
+                  >
+                    {msg.text}
+
+                    {/* Action Link / WhatsApp handoff */}
+                    {msg.actionLink && (
+                      <div className="mt-2.5 pt-2 border-t border-[#D49B4B]/20">
+                        {msg.actionLink.actionType === "enquiryModal" ? (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setActivePanel("enquiry");
+                            }}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#D49B4B] text-[#14110F] font-bold text-xs shadow-sm hover:bg-[#E6C38E] transition-colors"
+                          >
+                            <span>{msg.actionLink.label}</span>
+                          </button>
+                        ) : (
+                          <a
+                            href={msg.actionLink.href}
+                            target={msg.actionLink.isExternal ? "_blank" : undefined}
+                            rel={
+                              msg.actionLink.isExternal
+                                ? "noopener noreferrer"
+                                : undefined
+                            }
+                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold shadow-sm transition-colors ${
+                              msg.actionLink.isWhatsApp
+                                ? "bg-[#128C7E] text-white hover:bg-[#0E6D62]"
+                                : "bg-[#D49B4B] text-[#14110F] hover:bg-[#E6C38E]"
+                            }`}
+                          >
+                            <span>{msg.actionLink.label}</span>
+                            <ExternalLink className="w-3 h-3" />
+                          </a>
+                        )}
+                      </div>
+                    )}
+                  </div>
+
+                  <span className="text-[10px] font-mono text-[#E6C38E]/55 mt-1 px-1">
+                    {msg.timestamp}
+                  </span>
+
+                  {/* Clean Quick Reply Chips */}
+                  {msg.quickReplies && msg.quickReplies.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 mt-1.5">
+                      {msg.quickReplies.map((qr) => (
                         <button
-                          onClick={() => {
-                            setActivePanel("enquiry");
-                          }}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#D49B4B] text-[#14110F] font-bold text-xs shadow-sm hover:bg-[#E6C38E]"
+                          key={qr}
+                          type="button"
+                          onClick={() => handleSendChatMessage(qr)}
+                          className="px-3 py-1.5 rounded-full bg-[#14110F] border border-[#D49B4B]/35 text-[#E6C38E] hover:bg-[#D49B4B] hover:text-[#14110F] transition-colors text-[11px] font-medium"
                         >
-                          <span>{msg.actionLink.label}</span>
+                          {qr}
                         </button>
-                      ) : (
-                        <a
-                          href={msg.actionLink.href}
-                          target={msg.actionLink.isExternal ? "_blank" : undefined}
-                          rel={msg.actionLink.isExternal ? "noopener noreferrer" : undefined}
-                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm ${
-                            msg.actionLink.isWhatsApp
-                              ? "bg-[#128C7E] text-white hover:bg-[#0E6D62]"
-                              : "bg-[#D49B4B] text-[#14110F] hover:bg-[#E6C38E]"
-                          }`}
-                        >
-                          <span>{msg.actionLink.label}</span>
-                          <ExternalLink className="w-3 h-3" />
-                        </a>
-                      )}
+                      ))}
                     </div>
                   )}
                 </div>
+              ))}
 
-                <span className="text-[10px] font-mono text-[#E6C38E]/60 mt-1 px-1">
-                  {msg.timestamp}
-                </span>
+              {chatLoading && (
+                <div className="inline-flex items-center gap-2 text-xs text-[#E6C38E] bg-[#221C17] px-3.5 py-2 rounded-2xl rounded-bl-sm border border-[#D49B4B]/20">
+                  <span className="w-2 h-2 rounded-full bg-[#D49B4B] animate-pulse" />
+                  <span className="font-mono text-[11px]">Replying...</span>
+                </div>
+              )}
+              <div ref={chatBottomRef} />
+            </div>
 
-                {/* Quick Reply Chips */}
-                {msg.quickReplies && msg.quickReplies.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5 mt-2">
-                    {msg.quickReplies.map((qr) => (
-                      <button
-                        key={qr}
-                        onClick={() => handleSendChatMessage(qr)}
-                        className="px-2.5 py-1 rounded-full bg-[#27211C] border border-[#D49B4B]/30 text-[#E6C38E] hover:bg-[#D49B4B] hover:text-[#14110F] transition-colors text-[11px] font-medium"
-                      >
-                        {qr}
-                      </button>
-                    ))}
-                  </div>
+            {/* Direct WhatsApp Footer Strip */}
+            <div className="bg-[#14110F] border-t border-[#D49B4B]/15 px-4 py-1.5 flex items-center justify-between text-[11px] shrink-0">
+              <span className="text-[#E6C38E]/75">Need direct wholesale rates?</span>
+              <a
+                href={buildWhatsAppChatHandoff(
+                  "Customer Assistant Chat",
+                  chatMessages[chatMessages.length - 1]?.text
                 )}
-              </div>
-            ))}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-bold text-[#25D366] hover:underline"
+              >
+                <span>WhatsApp Desk</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            </div>
 
-            {chatLoading && (
-              <div className="flex items-center gap-2 text-xs text-[#E6C38E] bg-[#14110F] p-2.5 rounded-xl w-32 border border-[#D49B4B]/20">
-                <span className="w-2 h-2 rounded-full bg-[#D49B4B]" />
-                <span className="font-mono text-[11px]">Consulting...</span>
-              </div>
-            )}
-            <div ref={chatBottomRef} />
-          </div>
-
-          {/* Persistent WhatsApp Handoff Bar */}
-          <div className="bg-[#14110F] border-t border-[#D49B4B]/20 px-3 py-1.5 flex items-center justify-between text-xs">
-            <span className="text-[11px] text-[#E6C38E]">Prefer direct assistance?</span>
-            <a
-              href={buildWhatsAppChatHandoff("Customer Assistant Chat", chatMessages[chatMessages.length - 1]?.text)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-xs font-bold text-[#22C55E] hover:underline"
+            {/* Simple Pill Composer Bar */}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleSendChatMessage();
+              }}
+              className="p-3 bg-[#14110F] border-t border-[#D49B4B]/20 flex items-center gap-2 shrink-0"
             >
-              <span>Continue on WhatsApp</span>
-              <ExternalLink className="w-3 h-3" />
-            </a>
+              <input
+                type="text"
+                maxLength={280}
+                value={chatInput}
+                onChange={(e) => setChatInput(e.target.value)}
+                placeholder={
+                  useAiThinkingAdvisor
+                    ? "Ask material or sheet estimates..."
+                    : "Ask about plywood, laminates, or services..."
+                }
+                className="flex-1 min-w-0 px-4 py-2.5 rounded-full bg-[#181411] border border-[#D49B4B]/35 text-white text-base sm:text-xs placeholder:text-gray-400 focus:outline-none focus:border-[#D49B4B] focus:ring-1 focus:ring-[#D49B4B]"
+              />
+              <button
+                type="submit"
+                disabled={!chatInput.trim() || chatLoading}
+                aria-label="Send Message"
+                className="w-10 h-10 rounded-full bg-[#D49B4B] text-[#14110F] hover:bg-[#E6C38E] disabled:opacity-40 flex items-center justify-center shrink-0 transition-all active:scale-95 shadow-md"
+              >
+                <Send className="w-4 h-4" />
+              </button>
+            </form>
           </div>
-
-          {/* Input Form */}
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              handleSendChatMessage();
-            }}
-            className="p-3 bg-[#181411] border-t border-[#D49B4B]/25 flex items-center gap-2"
-          >
-            <input
-              type="text"
-              maxLength={280}
-              value={chatInput}
-              onChange={(e) => setChatInput(e.target.value)}
-              placeholder={useAiThinkingAdvisor ? "Ask complex wood/sheet estimation questions..." : "Ask about products, carpentry or quote..."}
-              className="flex-1 px-3 py-2 rounded-xl bg-[#14110F] border border-[#D49B4B]/30 text-white text-xs focus:outline-none focus:ring-1 focus:ring-[#D49B4B]"
-            />
-            <button
-              type="submit"
-              disabled={!chatInput.trim() || chatLoading}
-              aria-label="Send Message"
-              className="p-2.5 rounded-xl bg-[#D49B4B] text-[#14110F] hover:bg-[#E6C38E] disabled:opacity-40 transition-colors shadow-md"
-            >
-              <Send className="w-4 h-4" />
-            </button>
-          </form>
-        </div>
+        </>
       )}
     </>
   );

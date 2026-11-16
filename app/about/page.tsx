@@ -44,7 +44,7 @@ export default function AboutPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#181411] flex flex-col font-sans selection:bg-[#D49B4B] selection:text-[#27211C]">
+    <div className="min-h-[100dvh] bg-[#FAF8F5] text-[#181411] flex flex-col font-sans selection:bg-[#D49B4B] selection:text-[#27211C]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }}
@@ -55,7 +55,7 @@ export default function AboutPage() {
         onOpenQuickEnquiry={() => openEnquiry()}
       />
 
-      <main className="flex-1">
+      <main className="flex-1 overflow-x-clip">
         {/* Hero Header */}
         <section className="bg-[#181411] text-[#FAF8F5] py-14 lg:py-20 border-b border-[#D49B4B]/25 relative">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
@@ -190,7 +190,7 @@ export default function AboutPage() {
 
         {/* Depot & Trade Counter Details */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="p-8 sm:p-12 rounded-3xl bg-white border border-[#D49B4B]/50 shadow-xl grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <div className="p-6 sm:p-10 lg:p-12 rounded-3xl bg-white border border-[#D49B4B]/50 shadow-xl grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             <div className="space-y-4">
               <span className="text-xs font-mono font-bold tracking-widest text-[#27211C] uppercase bg-[#E6C38E]/40 px-3 py-1 rounded-full">
                 LOCATION &amp; CONTACT

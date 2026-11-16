@@ -151,7 +151,7 @@ export default function ProductsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#181411] flex flex-col font-sans selection:bg-[#D49B4B] selection:text-[#27211C]">
+    <div className="min-h-[100dvh] bg-[#FAF8F5] text-[#181411] flex flex-col font-sans selection:bg-[#D49B4B] selection:text-[#27211C]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productsJsonLd) }}
@@ -162,7 +162,7 @@ export default function ProductsPage() {
         onOpenQuickEnquiry={() => openEnquiryModal()}
       />
 
-      <main className="flex-1">
+      <main className="flex-1 overflow-x-clip">
         {/* Page Hero Header */}
         <section className="bg-[#181411] text-[#FAF8F5] py-12 lg:py-16 border-b border-[#D49B4B]/25">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
@@ -304,7 +304,7 @@ export default function ProductsPage() {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search plywood, marine 710, laminates, hardware..."
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#D49B4B]/40 text-sm focus:outline-none focus:ring-1 focus:ring-[#27211C]"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#D49B4B]/40 text-base sm:text-sm focus:outline-none focus:ring-1 focus:ring-[#27211C]"
                   />
                   {searchQuery && (
                     <button
@@ -321,7 +321,7 @@ export default function ProductsPage() {
                   <select
                     value={selectedCategory}
                     onChange={(e) => setSelectedCategory(e.target.value)}
-                    className="w-full sm:w-auto px-3.5 py-2.5 rounded-xl bg-white border border-[#D49B4B]/40 text-xs font-mono focus:outline-none focus:ring-1 focus:ring-[#27211C]"
+                    className="w-full sm:w-auto px-3.5 py-2.5 rounded-xl bg-white border border-[#D49B4B]/40 text-base sm:text-xs font-mono focus:outline-none focus:ring-1 focus:ring-[#27211C]"
                   >
                     <option value="all">All Categories ({PRODUCTS.length})</option>
                     {PRODUCT_CATEGORIES.map((cat) => (
@@ -335,16 +335,16 @@ export default function ProductsPage() {
 
               {/* Floating Enquiry List Counter Button */}
               {enquiryItems.length > 0 && (
-                <div className="p-3 rounded-xl bg-[#27211C] text-[#D49B4B] border border-[#D49B4B]/40 flex items-center justify-between shadow-lg">
+                <div className="p-3 rounded-xl bg-[#27211C] text-[#D49B4B] border border-[#D49B4B]/40 flex flex-wrap items-center justify-between gap-2 shadow-lg">
                   <div className="flex items-center gap-2 text-xs font-mono">
-                    <PackagePlus className="w-4 h-4 text-[#D49B4B]" />
+                    <PackagePlus className="w-4 h-4 text-[#D49B4B] shrink-0" />
                     <span>
                       {enquiryItems.length} products selected for combined wholesale quote
                     </span>
                   </div>
                   <button
                     onClick={() => setEnquiryDrawerOpen(true)}
-                    className="px-3 py-1 rounded-lg bg-[#D49B4B] text-[#27211C] font-bold text-xs hover:bg-[#E6C38E] transition-colors"
+                    className="px-3 py-1.5 rounded-lg bg-[#D49B4B] text-[#27211C] font-bold text-xs hover:bg-[#E6C38E] transition-colors shrink-0"
                   >
                     Review List →
                   </button>
@@ -483,10 +483,13 @@ export default function ProductsPage() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="product-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 animate-in fade-in duration-150"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setSelectedProduct(null);
+          }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-3 sm:p-4 animate-in fade-in duration-150"
         >
-          <div className="bg-white rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl border border-[#D49B4B]/50 flex flex-col max-h-[90vh]">
-            <div className="relative aspect-[16/10] w-full bg-[#12100E]">
+          <div className="bg-white rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl border border-[#D49B4B]/50 flex flex-col max-h-[90dvh]">
+            <div className="relative aspect-[16/10] max-h-[36dvh] w-full bg-[#12100E] shrink-0">
               <Image
                 src={selectedProduct.images[modalImageIndex] || selectedProduct.images[0]}
                 alt={selectedProduct.name}
@@ -557,7 +560,7 @@ export default function ProductsPage() {
                 <span className="text-xs font-mono font-bold text-[#27211C] uppercase">
                   Technical Highlights
                 </span>
-                <div className="grid grid-cols-2 gap-2 text-xs text-gray-800">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-gray-800">
                   {selectedProduct.features.map((feat, idx) => (
                     <div key={idx} className="flex items-center gap-1.5 bg-[#FAF8F5] p-2 rounded-lg">
                       <Check className="w-3.5 h-3.5 text-[#27211C] shrink-0" />

@@ -227,7 +227,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#181411] flex flex-col font-sans selection:bg-[#D49B4B] selection:text-[#27211C]">
+    <div className="min-h-[100dvh] bg-[#FAF8F5] text-[#181411] flex flex-col font-sans selection:bg-[#D49B4B] selection:text-[#27211C]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd) }}
@@ -241,7 +241,7 @@ export default function ContactPage() {
         }}
       />
 
-      <main className="flex-1">
+      <main className="flex-1 overflow-x-clip">
         {/* Header */}
         <section className="bg-[#181411] text-[#FAF8F5] py-14 lg:py-20 border-b border-[#D49B4B]/25">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
@@ -420,7 +420,7 @@ export default function ContactPage() {
             <div className="lg:col-span-7">
               <div
                 id="contact-form"
-                className="p-8 sm:p-10 rounded-3xl bg-white border-2 border-[#D49B4B]/50 shadow-2xl space-y-6"
+                className="p-5 sm:p-8 lg:p-10 rounded-3xl bg-white border-2 border-[#D49B4B]/50 shadow-2xl space-y-6"
               >
                 <div className="space-y-1 pb-3 border-b border-[#D49B4B]/20">
                   <span className="text-xs font-mono font-bold tracking-widest text-[#27211C] uppercase">
@@ -477,7 +477,7 @@ export default function ContactPage() {
                           setDraft(upd);
                         }}
                         placeholder="e.g. Rajesh Shinde"
-                        className="w-full px-4 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#D49B4B]/40 text-sm focus:outline-none focus:ring-1 focus:ring-[#27211C]"
+                        className="w-full px-4 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#D49B4B]/40 text-base sm:text-sm focus:outline-none focus:ring-1 focus:ring-[#27211C]"
                       />
                       {errors.fullName && (
                         <p className="text-[11px] text-red-500 mt-1">{errors.fullName}</p>
@@ -522,7 +522,7 @@ export default function ContactPage() {
                               }
                             }}
                             placeholder="e.g. 9823012345"
-                            className={`w-full px-4 py-2.5 pr-10 rounded-xl bg-[#FAF8F5] text-sm transition-all focus:outline-none border ${
+                            className={`w-full px-4 py-2.5 pr-10 rounded-xl bg-[#FAF8F5] text-base sm:text-sm transition-all focus:outline-none border ${
                               phoneTouched && draft.phone.trim()
                                 ? phoneFeedback.isValid
                                   ? "border-green-500 focus:ring-2 focus:ring-green-500/20 bg-green-50/20"
@@ -589,7 +589,7 @@ export default function ContactPage() {
                               }
                             }}
                             placeholder="name@example.com"
-                            className={`w-full px-4 py-2.5 pr-10 rounded-xl bg-[#FAF8F5] text-sm transition-all focus:outline-none border ${
+                            className={`w-full px-4 py-2.5 pr-10 rounded-xl bg-[#FAF8F5] text-base sm:text-sm transition-all focus:outline-none border ${
                               emailTouched && draft.email.trim()
                                 ? emailFeedback.isValid
                                   ? "border-green-500 focus:ring-2 focus:ring-green-500/20 bg-green-50/20"
@@ -635,7 +635,7 @@ export default function ContactPage() {
                             const upd = saveEnquiryDraft({ buyerType: e.target.value });
                             setDraft(upd);
                           }}
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#D49B4B]/40 text-xs focus:outline-none focus:ring-1 focus:ring-[#27211C]"
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#D49B4B]/40 text-base sm:text-xs focus:outline-none focus:ring-1 focus:ring-[#27211C]"
                         >
                           <option value="Homeowner">Homeowner</option>
                           <option value="Architect & Designer">Architect &amp; Designer</option>
@@ -657,7 +657,7 @@ export default function ContactPage() {
                             const upd = saveEnquiryDraft({ interestedIn: e.target.value });
                             setDraft(upd);
                           }}
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#D49B4B]/40 text-xs focus:outline-none focus:ring-1 focus:ring-[#27211C]"
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#D49B4B]/40 text-base sm:text-xs focus:outline-none focus:ring-1 focus:ring-[#27211C]"
                         >
                           <option value="Plywood & Block Boards">Plywood &amp; Block Boards</option>
                           <option value="Laminates & Veneers">Laminates &amp; Veneers</option>
@@ -688,7 +688,7 @@ export default function ContactPage() {
                           setDraft(upd);
                         }}
                         placeholder="Mention sheet quantities, thickness (e.g., 18mm BWP), preferred brands (CenturyPly, Greenply, Royale Touche), or delivery site location in Pune..."
-                        className="w-full px-4 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#D49B4B]/40 text-sm focus:outline-none focus:ring-1 focus:ring-[#27211C] resize-none"
+                        className="w-full px-4 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#D49B4B]/40 text-base sm:text-sm focus:outline-none focus:ring-1 focus:ring-[#27211C] resize-none"
                       />
                     </div>
 
@@ -732,11 +732,11 @@ export default function ContactPage() {
         {/* Lazy Google Maps Embed Section */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
           <div className="rounded-3xl overflow-hidden border-2 border-[#D49B4B]/40 shadow-xl bg-white space-y-2 p-3">
-            <div className="px-4 py-2 flex items-center justify-between text-xs font-mono text-gray-700">
+            <div className="px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-gray-700">
               <span className="font-bold text-[#27211C]">📍 PLYDOTCOM Interactive Map</span>
               <span>Sus-Pashan Road, Sus Gaon, Pune – 411021</span>
             </div>
-            <div className="h-80 sm:h-96 w-full rounded-2xl overflow-hidden">
+            <div className="h-64 sm:h-80 lg:h-96 w-full rounded-2xl overflow-hidden">
               <iframe
                 title="PLYDOTCOM Sus Gaon Pune Google Map"
                 src={BUSINESS.address.googleMapsEmbedUrl}

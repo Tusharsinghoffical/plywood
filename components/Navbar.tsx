@@ -22,6 +22,7 @@ export default function Navbar({
 }: NavbarProps) {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileCategoriesOpen, setMobileCategoriesOpen] = useState(false);
   const [productsDropdownOpen, setProductsDropdownOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
@@ -66,6 +67,7 @@ export default function Navbar({
   useEffect(() => {
     const timer = setTimeout(() => {
       setMobileMenuOpen(false);
+      setMobileCategoriesOpen(false);
       setProductsDropdownOpen(false);
       setLangMenuOpen(false);
     }, 0);
@@ -109,13 +111,13 @@ export default function Navbar({
   return (
     <header className="sticky top-0 z-40 w-full bg-[#181411]/95 backdrop-blur-md border-b border-[#D49B4B]/20 transition-all">
       {/* Top Trade Announcement Bar */}
-      <div className="bg-[#14110F] border-b border-[#D49B4B]/15 px-4 py-1.5 text-xs text-[#E6C38E] hidden md:flex items-center justify-between">
-        <div className="flex items-center gap-4">
-          <span className="font-mono text-[#D49B4B] font-semibold">📍 Sus-Pashan Road, Sus Gaon, Pune</span>
-          <span className="text-[#D49B4B]/40">|</span>
-          <span className="text-gray-300">Authorised Distributor: CenturyPly • ArchidPly • Greenply • Royale Touche</span>
+      <div className="bg-[#14110F] border-b border-[#D49B4B]/15 px-4 py-1.5 text-xs text-[#E6C38E] hidden md:flex items-center justify-between gap-4">
+        <div className="flex items-center gap-3 min-w-0">
+          <span className="font-mono text-[#D49B4B] font-semibold truncate">📍 Sus-Pashan Road, Sus Gaon, Pune</span>
+          <span className="text-[#D49B4B]/40 hidden lg:inline">|</span>
+          <span className="text-gray-300 hidden lg:inline truncate">Authorised Distributor: CenturyPly • ArchidPly • Greenply • Royale Touche</span>
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3 shrink-0">
           <a
             href={BUSINESS.phones.primary.link}
             className="flex items-center gap-1.5 text-white hover:text-[#D49B4B] transition-colors font-mono font-medium"
@@ -134,10 +136,10 @@ export default function Navbar({
       </div>
 
       {/* Main Navbar */}
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between" aria-label="Main Navigation">
+      <nav className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-2" aria-label="Main Navigation">
         {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-3 py-2 group focus:outline-none focus:ring-2 focus:ring-[#D49B4B] rounded-lg">
-          <div className="relative w-44 sm:w-56 h-12 sm:h-14">
+        <Link href="/" className="flex items-center gap-3 py-1.5 group focus:outline-none focus:ring-2 focus:ring-[#D49B4B] rounded-lg shrink-0">
+          <div className="relative w-36 sm:w-52 lg:w-56 h-11 sm:h-14">
             <Image
               src="/assets/aistudio/file_00000000f38c82118b091ee25a335375_a48a552e.png"
               alt="PLYDOTCOM Wholesale Plywood & Interior Solutions 3D Gold Logo"
@@ -331,12 +333,12 @@ export default function Navbar({
         />
       </div>
 
-      {/* Mobile Drawer (Accessible focusable dialog) */}
+      {/* Mobile Drawer (Accessible scrollable dialog across mobile & tablet viewports) */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#181411] border-b border-[#D49B4B]/30 px-4 pt-4 pb-6 space-y-3 animate-in fade-in duration-200">
-          <div className="flex items-center justify-between pb-2 border-b border-[#D49B4B]/20">
-            <span className="text-xs font-mono text-[#D49B4B]">Select Language:</span>
-            <div className="flex items-center gap-2">
+        <div className="lg:hidden max-h-[calc(100dvh-4.5rem)] overflow-y-auto bg-[#181411] border-b border-[#D49B4B]/30 px-4 pt-4 pb-6 space-y-3 animate-in fade-in duration-200">
+          <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#D49B4B]/20">
+            <span className="text-xs font-mono text-[#D49B4B]">Language:</span>
+            <div className="flex items-center gap-1.5">
               {(["en", "hi", "mr"] as Locale[]).map((loc) => (
                 <button
                   key={loc}
@@ -352,18 +354,68 @@ export default function Navbar({
           </div>
 
           <div className="space-y-1">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`block px-3 py-2.5 rounded-lg text-base font-medium ${
-                  pathname === link.href ? "bg-[#27211C] text-[#D49B4B] font-semibold" : "text-[#FAF8F5] hover:bg-[#27211C]/40"
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
+            {navLinks.map((link) => {
+              if (link.hasDropdown) {
+                return (
+                  <div key={link.href} className="rounded-lg overflow-hidden">
+                    <div className="flex items-center justify-between gap-1">
+                      <Link
+                        href={link.href}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={`flex-1 block px-3 py-2.5 rounded-lg text-base font-medium ${
+                          pathname.startsWith(link.href)
+                            ? "bg-[#27211C] text-[#D49B4B] font-semibold"
+                            : "text-[#FAF8F5] hover:bg-[#27211C]/40"
+                        }`}
+                      >
+                        {link.label}
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => setMobileCategoriesOpen(!mobileCategoriesOpen)}
+                        aria-label="Toggle Mobile Product Categories"
+                        aria-expanded={mobileCategoriesOpen}
+                        className="p-2.5 rounded-lg bg-[#14110F] border border-[#D49B4B]/25 text-[#D49B4B]"
+                      >
+                        <ChevronDown
+                          className={`w-4 h-4 transition-transform duration-200 ${
+                            mobileCategoriesOpen ? "rotate-180" : ""
+                          }`}
+                        />
+                      </button>
+                    </div>
+
+                    {mobileCategoriesOpen && (
+                      <div className="mt-1 ml-3 pl-3 border-l border-[#D49B4B]/30 space-y-1 py-1">
+                        {PRODUCT_CATEGORIES.map((cat) => (
+                          <Link
+                            key={cat.id}
+                            href={`/products?category=${cat.slug}`}
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="block px-3 py-2 rounded-lg text-xs font-medium text-[#E6C38E] hover:bg-[#27211C] hover:text-white"
+                          >
+                            {cat.name}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`block px-3 py-2.5 rounded-lg text-base font-medium ${
+                    pathname === link.href ? "bg-[#27211C] text-[#D49B4B] font-semibold" : "text-[#FAF8F5] hover:bg-[#27211C]/40"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </div>
 
           <div className="pt-2">
