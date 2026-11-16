@@ -138,11 +138,11 @@ export default function ContactFaq() {
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16" aria-labelledby="faq-heading">
       <div className="space-y-4 max-w-3xl mb-8">
-        <span className="text-xs font-mono font-bold tracking-widest text-[#D6B58C] uppercase bg-[#003F40] px-3.5 py-1 rounded-full border border-[#D6B58C]/30 inline-flex items-center gap-1.5">
-          <HelpCircle className="w-3.5 h-3.5 text-[#D6B58C]" />
+        <span className="text-xs font-mono font-bold tracking-widest text-[#D49B4B] uppercase bg-[#27211C] px-3.5 py-1 rounded-full border border-[#D49B4B]/30 inline-flex items-center gap-1.5">
+          <HelpCircle className="w-3.5 h-3.5 text-[#D49B4B]" />
           TRADE KNOWLEDGE BASE
         </span>
-        <h2 id="faq-heading" className="text-2xl sm:text-3xl lg:text-4xl font-serif font-black text-[#003F40]">
+        <h2 id="faq-heading" className="text-2xl sm:text-3xl lg:text-4xl font-serif font-black text-[#27211C]">
           Frequently Asked Questions
         </h2>
         <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
@@ -153,7 +153,7 @@ export default function ContactFaq() {
       {/* Interactive FAQ Search Bar */}
       <div className="max-w-2xl mb-8">
         <div className="relative flex items-center">
-          <div className="absolute left-4 text-[#003F40] pointer-events-none">
+          <div className="absolute left-4 text-[#27211C] pointer-events-none">
             <Search className="w-5 h-5" />
           </div>
           <input
@@ -167,14 +167,14 @@ export default function ContactFaq() {
               }
             }}
             placeholder="Search answers (e.g., pricing, site delivery, Wakad, BWP marine, warranty, cut-list)..."
-            className="w-full pl-12 pr-10 py-3.5 rounded-2xl bg-white border-2 border-[#D6B58C]/50 text-sm text-[#1E2525] placeholder:text-gray-400 focus:outline-none focus:border-[#003F40] focus:ring-2 focus:ring-[#003F40]/15 shadow-sm transition-all"
+            className="w-full pl-12 pr-10 py-3.5 rounded-2xl bg-white border-2 border-[#D49B4B]/50 text-sm text-[#181411] placeholder:text-gray-400 focus:outline-none focus:border-[#27211C] focus:ring-2 focus:ring-[#27211C]/15 shadow-sm transition-all"
             aria-label="Search frequently asked questions"
           />
           {searchQuery && (
             <button
               onClick={clearSearch}
               aria-label="Clear search query"
-              className="absolute right-3.5 p-1 rounded-full text-gray-400 hover:text-[#003F40] hover:bg-gray-100 transition-colors"
+              className="absolute right-3.5 p-1 rounded-full text-gray-400 hover:text-[#27211C] hover:bg-gray-100 transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
@@ -187,7 +187,7 @@ export default function ContactFaq() {
             </span>
             <button
               onClick={clearSearch}
-              className="text-[#003F40] hover:underline font-bold"
+              className="text-[#27211C] hover:underline font-bold"
             >
               Reset Search
             </button>
@@ -205,15 +205,15 @@ export default function ContactFaq() {
               onClick={() => setSelectedCategory(cat.id)}
               className={`px-4 py-2 rounded-xl text-xs font-mono font-semibold transition-all flex items-center gap-1.5 border ${
                 isSelected
-                  ? "bg-[#003F40] text-[#D6B58C] border-[#003F40] shadow-sm"
-                  : "bg-white text-gray-700 border-[#D6B58C]/40 hover:bg-[#E2C7A3]/20 hover:text-[#003F40]"
+                  ? "bg-[#27211C] text-[#D49B4B] border-[#27211C] shadow-sm"
+                  : "bg-white text-gray-700 border-[#D49B4B]/40 hover:bg-[#E6C38E]/20 hover:text-[#27211C]"
               }`}
             >
               {cat.icon && <cat.icon className="w-3.5 h-3.5 shrink-0" />}
               <span>{cat.label}</span>
               <span
                 className={`ml-1 px-1.5 py-0.2 rounded-full text-[10px] ${
-                  isSelected ? "bg-[#002F32] text-[#D6B58C]" : "bg-gray-100 text-gray-600"
+                  isSelected ? "bg-[#181411] text-[#D49B4B]" : "bg-gray-100 text-gray-600"
                 }`}
               >
                 {cat.count}
@@ -225,12 +225,12 @@ export default function ContactFaq() {
 
       {/* Empty State when Search has no matches */}
       {filteredFaqs.length === 0 && (
-        <div className="max-w-2xl p-8 rounded-3xl bg-white border border-[#D6B58C]/50 text-center space-y-4 shadow-sm mb-8">
-          <div className="w-12 h-12 rounded-2xl bg-[#003F40]/10 text-[#003F40] flex items-center justify-center mx-auto">
+        <div className="max-w-2xl p-8 rounded-3xl bg-white border border-[#D49B4B]/50 text-center space-y-4 shadow-sm mb-8">
+          <div className="w-12 h-12 rounded-2xl bg-[#27211C]/10 text-[#27211C] flex items-center justify-center mx-auto">
             <Search className="w-6 h-6" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-base font-bold text-[#003F40]">
+            <h3 className="text-base font-bold text-[#27211C]">
               No questions found for &ldquo;{searchQuery}&rdquo;
             </h3>
             <p className="text-xs text-gray-600 max-w-md mx-auto leading-relaxed">
@@ -243,7 +243,7 @@ export default function ContactFaq() {
                 setSearchQuery("");
                 setSelectedCategory("all");
               }}
-              className="px-4 py-2 rounded-xl bg-[#003F40] text-[#D6B58C] text-xs font-mono font-bold hover:bg-[#002F32] transition-colors"
+              className="px-4 py-2 rounded-xl bg-[#27211C] text-[#D49B4B] text-xs font-mono font-bold hover:bg-[#181411] transition-colors"
             >
               Clear Search &amp; Show All
             </button>
@@ -271,8 +271,8 @@ export default function ContactFaq() {
               key={faq.id}
               className={`rounded-2xl transition-all border ${
                 isOpen
-                  ? "bg-white border-[#003F40] shadow-md ring-1 ring-[#003F40]/10"
-                  : "bg-white/90 border-[#D6B58C]/40 hover:border-[#D6B58C] hover:bg-white"
+                  ? "bg-white border-[#27211C] shadow-md ring-1 ring-[#27211C]/10"
+                  : "bg-white/90 border-[#D49B4B]/40 hover:border-[#D49B4B] hover:bg-white"
               }`}
             >
               <button
@@ -280,21 +280,21 @@ export default function ContactFaq() {
                 onClick={() => toggleFaq(faq.id)}
                 aria-expanded={isOpen}
                 aria-controls={`faq-answer-${faq.id}`}
-                className="w-full text-left px-5 sm:px-6 py-4.5 flex items-start justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003F40] rounded-2xl"
+                className="w-full text-left px-5 sm:px-6 py-4.5 flex items-start justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#27211C] rounded-2xl"
               >
                 <div className="space-y-1 pr-2">
-                  <span className="inline-block text-[11px] font-mono font-bold text-[#003F40] bg-[#E2C7A3]/30 px-2 py-0.5 rounded border border-[#D6B58C]/30">
+                  <span className="inline-block text-[11px] font-mono font-bold text-[#27211C] bg-[#E6C38E]/30 px-2 py-0.5 rounded border border-[#D49B4B]/30">
                     {faq.categoryLabel}
                   </span>
-                  <h3 className="text-base sm:text-lg font-bold text-[#003F40] leading-snug">
+                  <h3 className="text-base sm:text-lg font-bold text-[#27211C] leading-snug">
                     {faq.question}
                   </h3>
                 </div>
                 <div
                   className={`mt-1 p-1.5 rounded-full border transition-transform shrink-0 ${
                     isOpen
-                      ? "bg-[#003F40] text-[#D6B58C] border-[#003F40] rotate-180"
-                      : "bg-[#F8F5EF] text-gray-500 border-[#D6B58C]/40"
+                      ? "bg-[#27211C] text-[#D49B4B] border-[#27211C] rotate-180"
+                      : "bg-[#FAF8F5] text-gray-500 border-[#D49B4B]/40"
                   }`}
                 >
                   <ChevronDown className="w-4 h-4" />
@@ -308,8 +308,8 @@ export default function ContactFaq() {
                 >
                   <p>{faq.answer}</p>
                   {faq.highlight && (
-                    <div className="flex items-center gap-2 p-3 rounded-xl bg-[#F8F5EF] border border-[#D6B58C]/35 text-xs font-mono text-[#003F40]">
-                      <span className="font-bold text-[#D6B58C] bg-[#003F40] px-1.5 py-0.5 rounded text-[10px]">
+                    <div className="flex items-center gap-2 p-3 rounded-xl bg-[#FAF8F5] border border-[#D49B4B]/35 text-xs font-mono text-[#27211C]">
+                      <span className="font-bold text-[#D49B4B] bg-[#27211C] px-1.5 py-0.5 rounded text-[10px]">
                         KEY TAKEAWAY
                       </span>
                       <span>{faq.highlight}</span>
@@ -323,12 +323,12 @@ export default function ContactFaq() {
       </div>
 
       {/* Direct Contact Banner */}
-      <div className="mt-10 p-6 sm:p-8 rounded-3xl bg-[#002F32] border-2 border-[#D6B58C]/35 text-[#F8F5EF] max-w-4xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl">
+      <div className="mt-10 p-6 sm:p-8 rounded-3xl bg-[#181411] border-2 border-[#D49B4B]/35 text-[#FAF8F5] max-w-4xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl">
         <div className="space-y-2 max-w-xl">
           <h3 className="text-lg sm:text-xl font-serif font-bold text-white">
             Have a specific project cut-list or custom specification?
           </h3>
-          <p className="text-xs sm:text-sm text-[#E2C7A3] leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#E6C38E] leading-relaxed">
             Our trade desk at Sus Gaon is ready to review your requirements and provide itemized wholesale quotations.
           </p>
         </div>
@@ -347,7 +347,7 @@ export default function ContactFaq() {
           </a>
           <a
             href={`tel:${BUSINESS.phones.primary.clean}`}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#003F40] text-[#D6B58C] hover:bg-[#001F22] hover:text-white border border-[#D6B58C]/40 text-xs font-mono font-bold transition-all"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#27211C] text-[#D49B4B] hover:bg-[#14110F] hover:text-white border border-[#D49B4B]/40 text-xs font-mono font-bold transition-all"
           >
             <Phone className="w-4 h-4" />
             <span>Call Trade Desk</span>

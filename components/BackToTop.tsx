@@ -8,7 +8,7 @@ export default function BackToTop() {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 400) {
+      if (window.scrollY > 360) {
         setVisible(true);
       } else {
         setVisible(false);
@@ -31,9 +31,13 @@ export default function BackToTop() {
     <button
       onClick={scrollToTop}
       aria-label="Back to top"
-      className="fixed bottom-24 right-4 md:bottom-28 md:right-6 z-30 p-2.5 rounded-full bg-[#002F32] border border-[#D6B58C]/40 text-[#D6B58C] hover:bg-[#003F40] hover:text-[#F8F5EF] shadow-lg transition-all active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#D6B58C]"
+      title="Scroll back to top"
+      className="fixed bottom-5 left-4 sm:bottom-6 sm:left-6 z-30 h-11 px-3.5 rounded-full bg-[#181411]/95 backdrop-blur-md border border-[#D49B4B]/45 text-[#E6C38E] hover:bg-[#27211C] hover:text-white hover:border-[#D49B4B] shadow-xl transition-all duration-200 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D49B4B] flex items-center gap-1.5 group"
     >
-      <ArrowUp className="w-4 h-4" />
+      <ArrowUp className="w-4 h-4 transition-transform duration-200 group-hover:-translate-y-0.5" />
+      <span className="hidden sm:inline text-xs font-mono font-semibold tracking-wide">
+        Top
+      </span>
     </button>
   );
 }

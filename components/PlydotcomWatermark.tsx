@@ -44,7 +44,7 @@ export default function PlydotcomWatermark({
   if (variant === "stamp") {
     return (
       <div
-        className={`${positionClasses} z-10 pointer-events-none flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#00181A]/85 backdrop-blur-md border border-[#D6B58C]/40 text-[#D6B58C] shadow-md ${className}`}
+        className={`${positionClasses} z-10 pointer-events-none flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#12100E]/85 backdrop-blur-md border border-[#D49B4B]/40 text-[#D49B4B] shadow-md ${className}`}
         title="PLYDOTCOM Verified Wholesale Material"
       >
         <div className="relative w-7 h-3.5 aspect-[2/1] shrink-0">
@@ -56,7 +56,7 @@ export default function PlydotcomWatermark({
             referrerPolicy="no-referrer"
           />
         </div>
-        <span className="text-[9px] font-mono font-bold tracking-wider uppercase text-[#E2C7A3]">
+        <span className="text-[9px] font-mono font-bold tracking-wider uppercase text-[#E6C38E]">
           PLYDOTCOM
         </span>
       </div>
@@ -73,7 +73,7 @@ export default function PlydotcomWatermark({
 
     return (
       <div
-        className={`${positionClasses} z-20 pointer-events-none flex items-center gap-2 rounded-lg bg-[#001F22]/90 backdrop-blur-md border border-[#D6B58C]/50 shadow-xl ${sizeMap.py} ${className}`}
+        className={`${positionClasses} z-20 pointer-events-none flex items-center gap-2 rounded-lg bg-[#14110F]/90 backdrop-blur-md border border-[#D49B4B]/50 shadow-xl ${sizeMap.py} ${className}`}
       >
         <div className={`relative ${sizeMap.logoW} aspect-[2/1] shrink-0`}>
           <Image
@@ -84,12 +84,12 @@ export default function PlydotcomWatermark({
             referrerPolicy="no-referrer"
           />
         </div>
-        <div className="flex flex-col border-l border-[#D6B58C]/30 pl-2">
+        <div className="flex flex-col border-l border-[#D49B4B]/30 pl-2">
           <span className={`font-serif font-black tracking-wider text-white ${sizeMap.text} leading-none`}>
             PLYDOTCOM
           </span>
           {showSubtitle && (
-            <span className={`font-mono text-[#D6B58C] uppercase tracking-widest font-semibold mt-0.5 leading-none ${sizeMap.sub}`}>
+            <span className={`font-mono text-[#D49B4B] uppercase tracking-widest font-semibold mt-0.5 leading-none ${sizeMap.sub}`}>
               {subtitleText}
             </span>
           )}
@@ -102,9 +102,9 @@ export default function PlydotcomWatermark({
   if (variant === "hero-badge") {
     return (
       <div
-        className={`inline-flex items-center gap-3.5 p-2 pr-4 rounded-2xl bg-[#00181A]/90 backdrop-blur-md border border-[#D6B58C]/40 shadow-xl text-left ${className}`}
+        className={`inline-flex items-center gap-3.5 p-2 pr-4 rounded-2xl bg-[#12100E]/90 backdrop-blur-md border border-[#D49B4B]/40 shadow-xl text-left ${className}`}
       >
-        <div className="relative w-16 sm:w-20 h-8 sm:h-10 aspect-[2/1] shrink-0 bg-[#002F32]/60 rounded-lg p-1 border border-[#D6B58C]/30">
+        <div className="relative w-16 sm:w-20 h-8 sm:h-10 aspect-[2/1] shrink-0 bg-[#181411]/60 rounded-lg p-1 border border-[#D49B4B]/30">
           <Image
             src={logoSrc}
             alt="PLYDOTCOM Official Brand"
@@ -119,12 +119,12 @@ export default function PlydotcomWatermark({
             <span className="font-serif font-black tracking-wider text-white text-xs sm:text-sm">
               PLYDOTCOM
             </span>
-            <span className="inline-flex items-center gap-0.5 text-[9px] font-mono font-bold text-[#003F40] bg-[#D6B58C] px-1.5 py-0.2 rounded-full">
-              <ShieldCheck className="w-2.5 h-2.5 text-[#003F40]" />
+            <span className="inline-flex items-center gap-0.5 text-[9px] font-mono font-bold text-[#27211C] bg-[#D49B4B] px-1.5 py-0.2 rounded-full">
+              <ShieldCheck className="w-2.5 h-2.5 text-[#27211C]" />
               VERIFIED
             </span>
           </div>
-          <span className="text-[10px] sm:text-[11px] font-mono text-[#E2C7A3] font-medium tracking-tight">
+          <span className="text-[10px] sm:text-[11px] font-mono text-[#E6C38E] font-medium tracking-tight">
             Authorised Wholesale Depot • Sus Gaon, Pune
           </span>
         </div>
@@ -136,7 +136,7 @@ export default function PlydotcomWatermark({
   if (variant === "banner") {
     return (
       <div
-        className={`flex flex-col sm:flex-row items-center justify-between gap-3 p-3.5 rounded-xl bg-gradient-to-r from-[#001F22] via-[#002F32] to-[#00181A] border border-[#D6B58C]/40 shadow-md ${className}`}
+        className={`flex flex-col sm:flex-row items-center justify-between gap-3 p-3.5 rounded-xl bg-gradient-to-r from-[#14110F] via-[#181411] to-[#12100E] border border-[#D49B4B]/40 shadow-md ${className}`}
       >
         <div className="flex items-center gap-3">
           <div className="relative w-14 sm:w-16 h-7 sm:h-8 aspect-[2/1] shrink-0">
@@ -153,15 +153,15 @@ export default function PlydotcomWatermark({
               <span className="text-xs sm:text-sm font-serif font-black text-white">
                 PLYDOTCOM WHOLESALE SPECIFICATION
               </span>
-              <Sparkles className="w-3.5 h-3.5 text-[#D6B58C]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#D49B4B]" />
             </div>
-            <p className="text-[11px] font-mono text-[#D6B58C]">
+            <p className="text-[11px] font-mono text-[#D49B4B]">
               Direct Factory Allocation • IS:710 Marine &amp; Calibrated Interior Panels
             </p>
           </div>
         </div>
         <div className="flex items-center gap-2 self-end sm:self-auto">
-          <span className="text-[10px] font-mono bg-[#003F40] text-[#E2C7A3] px-2.5 py-1 rounded border border-[#D6B58C]/30 whitespace-nowrap">
+          <span className="text-[10px] font-mono bg-[#27211C] text-[#E6C38E] px-2.5 py-1 rounded border border-[#D49B4B]/30 whitespace-nowrap">
             Sus-Pashan Road Depot
           </span>
         </div>

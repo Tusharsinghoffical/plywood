@@ -13,19 +13,19 @@ export default function LayerDivider({ className = "", flip = false }: LayerDivi
     <div className={`w-full overflow-hidden flex flex-col ${className}`} role="presentation" aria-hidden="true">
       {flip ? (
         <>
-          <div className="w-full h-[3px] bg-[#003F40]" />
-          <div className="w-full h-[2px] bg-[#D6B58C]" />
-          <div className="w-full h-[3px] bg-[#E2C7A3]" />
-          <div className="w-full h-[2px] bg-[#C9A57A]" />
-          <div className="w-full h-[3px] bg-[#A67C52]" />
+          <div className="w-full h-[3px] bg-[#27211C]" />
+          <div className="w-full h-[2px] bg-[#D49B4B]" />
+          <div className="w-full h-[3px] bg-[#E6C38E]" />
+          <div className="w-full h-[2px] bg-[#B88644]" />
+          <div className="w-full h-[3px] bg-[#8C5E30]" />
         </>
       ) : (
         <>
-          <div className="w-full h-[3px] bg-[#A67C52]" />
-          <div className="w-full h-[2px] bg-[#C9A57A]" />
-          <div className="w-full h-[3px] bg-[#E2C7A3]" />
-          <div className="w-full h-[2px] bg-[#D6B58C]" />
-          <div className="w-full h-[3px] bg-[#003F40]" />
+          <div className="w-full h-[3px] bg-[#8C5E30]" />
+          <div className="w-full h-[2px] bg-[#B88644]" />
+          <div className="w-full h-[3px] bg-[#E6C38E]" />
+          <div className="w-full h-[2px] bg-[#D49B4B]" />
+          <div className="w-full h-[3px] bg-[#27211C]" />
         </>
       )}
     </div>

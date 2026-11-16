@@ -11,6 +11,7 @@ import ImageLightbox from "@/components/ImageLightbox";
 import LayerDivider from "@/components/LayerDivider";
 import PlydotcomWatermark from "@/components/PlydotcomWatermark";
 import { GALLERY_ITEMS, GalleryItem } from "@/data/gallery";
+import { BUSINESS } from "@/data/business";
 import { Locale } from "@/data/i18n";
 import { saveEnquiryDraft } from "@/lib/enquiryDraft";
 
@@ -62,8 +63,31 @@ export default function GalleryPage() {
     setActivePanel("enquiry");
   };
 
+  const galleryJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: BUSINESS.canonicalUrl,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Depot Showroom Gallery",
+        item: `${BUSINESS.canonicalUrl}/gallery`,
+      },
+    ],
+  };
+
   return (
-    <div className="min-h-screen bg-[#F8F5EF] text-[#1E2525] flex flex-col font-sans selection:bg-[#D6B58C] selection:text-[#003F40]">
+    <div className="min-h-screen bg-[#FAF8F5] text-[#181411] flex flex-col font-sans selection:bg-[#D49B4B] selection:text-[#27211C]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(galleryJsonLd) }}
+      />
       <Navbar
         currentLocale={currentLocale}
         onLocaleChange={setCurrentLocale}
@@ -72,10 +96,10 @@ export default function GalleryPage() {
 
       <main className="flex-1">
         {/* Header */}
-        <section className="bg-[#002F32] text-[#F8F5EF] py-14 lg:py-20 border-b border-[#D6B58C]/25">
+        <section className="bg-[#181411] text-[#FAF8F5] py-14 lg:py-20 border-b border-[#D49B4B]/25">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <span className="text-xs font-mono font-bold tracking-widest text-[#D6B58C] uppercase bg-[#003F40] px-3 py-1 rounded-full border border-[#D6B58C]/30 self-start">
+              <span className="text-xs font-mono font-bold tracking-widest text-[#D49B4B] uppercase bg-[#27211C] px-3 py-1 rounded-full border border-[#D49B4B]/30 self-start">
                 VISUAL REPOSITORY
               </span>
               <PlydotcomWatermark variant="hero-badge" />
@@ -83,7 +107,7 @@ export default function GalleryPage() {
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black text-white leading-tight">
               Showroom, Products &amp; Creatives Gallery
             </h1>
-            <p className="text-sm sm:text-base text-[#E2C7A3] max-w-2xl leading-relaxed">
+            <p className="text-sm sm:text-base text-[#E6C38E] max-w-2xl leading-relaxed">
               Explore our Sus Gaon trade counter, official promotional posters, plywood core specimens, brand partnerships, and architectural joinery materials.
             </p>
           </div>
@@ -94,15 +118,15 @@ export default function GalleryPage() {
         {/* Gallery Filter Chips */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6">
           <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-            <Filter className="w-4 h-4 text-[#003F40] shrink-0 mr-1" />
+            <Filter className="w-4 h-4 text-[#27211C] shrink-0 mr-1" />
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveFilter(cat)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-medium transition-all whitespace-nowrap border ${
                   activeFilter === cat
-                    ? "bg-[#003F40] text-[#D6B58C] border-[#003F40] font-bold shadow-sm"
-                    : "bg-white text-gray-700 border-[#D6B58C]/40 hover:border-[#003F40]"
+                    ? "bg-[#27211C] text-[#D49B4B] border-[#27211C] font-bold shadow-sm"
+                    : "bg-white text-gray-700 border-[#D49B4B]/40 hover:border-[#27211C]"
                 }`}
               >
                 {cat}
@@ -139,10 +163,10 @@ export default function GalleryPage() {
                 <div
                   key={item.id}
                   onClick={() => setSelectedItem(item)}
-                  className="break-inside-avoid group rounded-2xl bg-white border border-[#D6B58C]/40 shadow-sm overflow-hidden flex flex-col cursor-pointer hover:shadow-2xl hover:border-[#003F40] transition-all transform hover:-translate-y-1"
+                  className="break-inside-avoid group rounded-2xl bg-white border border-[#D49B4B]/40 shadow-sm overflow-hidden flex flex-col cursor-pointer hover:shadow-2xl hover:border-[#27211C] transition-all transform hover:-translate-y-1"
                 >
                   {/* Media Container sized strictly to native orientation */}
-                  <div className={`relative ${aspectClass} w-full bg-[#001F22] overflow-hidden`}>
+                  <div className={`relative ${aspectClass} w-full bg-[#14110F] overflow-hidden`}>
                     <Image
                       src={item.image}
                       alt={item.title}
@@ -154,15 +178,15 @@ export default function GalleryPage() {
                       }`}
                       referrerPolicy="no-referrer"
                     />
-                    <div className="absolute inset-0 bg-[#002F32]/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                      <span className="p-3 rounded-full bg-[#D6B58C] text-[#003F40] shadow-lg transform scale-90 group-hover:scale-100 transition-transform">
+                    <div className="absolute inset-0 bg-[#181411]/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                      <span className="p-3 rounded-full bg-[#D49B4B] text-[#27211C] shadow-lg transform scale-90 group-hover:scale-100 transition-transform">
                         <Eye className="w-5 h-5" />
                       </span>
                     </div>
 
                     {/* Category & Orientation Badges */}
                     <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
-                      <span className="text-[10px] font-mono font-bold text-[#003F40] bg-[#D6B58C] px-2 py-0.5 rounded shadow-sm">
+                      <span className="text-[10px] font-mono font-bold text-[#27211C] bg-[#D49B4B] px-2 py-0.5 rounded shadow-sm">
                         {item.category}
                       </span>
                       <span className="text-[9px] font-mono font-medium text-white/90 bg-black/60 backdrop-blur-xs px-2 py-0.5 rounded border border-white/20">
@@ -175,18 +199,18 @@ export default function GalleryPage() {
                   </div>
 
                   {/* Content */}
-                  <div className="p-4 flex-1 flex flex-col justify-between space-y-2 border-t border-[#D6B58C]/20">
+                  <div className="p-4 flex-1 flex flex-col justify-between space-y-2 border-t border-[#D49B4B]/20">
                     <div>
-                      <h3 className="text-sm font-bold text-[#003F40] group-hover:text-[#002F32] group-hover:underline">
+                      <h3 className="text-sm font-bold text-[#27211C] group-hover:text-[#181411] group-hover:underline">
                         {item.title}
                       </h3>
                       <p className="text-xs text-gray-600 mt-1 line-clamp-3 leading-relaxed">
                         {item.caption}
                       </p>
                     </div>
-                    <div className="pt-2 flex items-center justify-between text-[11px] font-mono text-[#D6B58C] font-semibold">
+                    <div className="pt-2 flex items-center justify-between text-[11px] font-mono text-[#D49B4B] font-semibold">
                       <span>Click to enlarge</span>
-                      <span className="text-[#003F40]">PLYDOTCOM Trade Archive</span>
+                      <span className="text-[#27211C]">PLYDOTCOM Trade Archive</span>
                     </div>
                   </div>
                 </div>

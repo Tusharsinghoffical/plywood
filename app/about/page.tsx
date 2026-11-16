@@ -24,8 +24,31 @@ export default function AboutPage() {
     setActivePanel("enquiry");
   };
 
+  const aboutJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: BUSINESS.canonicalUrl,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "About PLYDOTCOM & Founder",
+        item: `${BUSINESS.canonicalUrl}/about`,
+      },
+    ],
+  };
+
   return (
-    <div className="min-h-screen bg-[#F8F5EF] text-[#1E2525] flex flex-col font-sans selection:bg-[#D6B58C] selection:text-[#003F40]">
+    <div className="min-h-screen bg-[#FAF8F5] text-[#181411] flex flex-col font-sans selection:bg-[#D49B4B] selection:text-[#27211C]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }}
+      />
       <Navbar
         currentLocale={currentLocale}
         onLocaleChange={setCurrentLocale}
@@ -34,10 +57,10 @@ export default function AboutPage() {
 
       <main className="flex-1">
         {/* Hero Header */}
-        <section className="bg-[#002F32] text-[#F8F5EF] py-14 lg:py-20 border-b border-[#D6B58C]/25 relative">
+        <section className="bg-[#181411] text-[#FAF8F5] py-14 lg:py-20 border-b border-[#D49B4B]/25 relative">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <span className="text-xs font-mono font-bold tracking-widest text-[#D6B58C] uppercase bg-[#003F40] px-3 py-1 rounded-full border border-[#D6B58C]/30 self-start">
+              <span className="text-xs font-mono font-bold tracking-widest text-[#D49B4B] uppercase bg-[#27211C] px-3 py-1 rounded-full border border-[#D49B4B]/30 self-start">
                 WHOLESALE BUSINESS PROFILE
               </span>
               <PlydotcomWatermark variant="hero-badge" />
@@ -45,7 +68,7 @@ export default function AboutPage() {
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black text-white leading-tight">
               About PLYDOTCOM
             </h1>
-            <p className="text-lg sm:text-xl font-serif text-[#D6B58C]">
+            <p className="text-lg sm:text-xl font-serif text-[#D49B4B]">
               Your Partner in Quality Plywood &amp; Interior Solutions
             </p>
           </div>
@@ -58,7 +81,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Founder Photography */}
             <div className="lg:col-span-5 relative">
-              <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border-2 border-[#D6B58C]/40 shadow-2xl bg-[#001F22]">
+              <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border-2 border-[#D49B4B]/40 shadow-2xl bg-[#14110F]">
                 <Image
                   src="/assets/aistudio/DSC_5382_52a98927.JPG"
                   alt="Rakesh Patil, Founder of PLYDOTCOM"
@@ -67,14 +90,14 @@ export default function AboutPage() {
                   priority
                   referrerPolicy="no-referrer"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#001F22] via-transparent to-transparent opacity-80" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#14110F] via-transparent to-transparent opacity-80" />
                 <PlydotcomWatermark variant="watermark" size="sm" position="top-right" className="m-3" />
-                <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-[#002F32]/90 border border-[#D6B58C]/30">
+                <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-[#181411]/90 border border-[#D49B4B]/30">
                   <div className="flex items-center gap-2">
-                    <UserCheck className="w-5 h-5 text-[#D6B58C]" />
+                    <UserCheck className="w-5 h-5 text-[#D49B4B]" />
                     <div>
                       <h3 className="text-base font-bold text-white">{BUSINESS.founder.name}</h3>
-                      <p className="text-xs font-mono text-[#D6B58C]">{BUSINESS.founder.designation} • PLYDOTCOM</p>
+                      <p className="text-xs font-mono text-[#D49B4B]">{BUSINESS.founder.designation} • PLYDOTCOM</p>
                     </div>
                   </div>
                 </div>
@@ -83,10 +106,10 @@ export default function AboutPage() {
 
             {/* Narrative & Scope */}
             <div className="lg:col-span-7 space-y-6">
-              <span className="text-xs font-mono font-bold tracking-widest text-[#003F40] uppercase bg-[#E2C7A3]/40 px-3 py-1 rounded-full">
+              <span className="text-xs font-mono font-bold tracking-widest text-[#27211C] uppercase bg-[#E6C38E]/40 px-3 py-1 rounded-full">
                 FOUNDER &amp; LEADERSHIP
               </span>
-              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#003F40] leading-snug">
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#27211C] leading-snug">
                 Built on Trade Integrity, Brand Authenticity &amp; Responsive Local Supply
               </h2>
               <div className="space-y-4 text-sm sm:text-base text-gray-700 leading-relaxed">
@@ -101,21 +124,21 @@ export default function AboutPage() {
                 </p>
               </div>
 
-              <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono text-[#003F40]">
-                <div className="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-[#D6B58C]/40">
-                  <CheckCircle2 className="w-4 h-4 text-[#003F40]" />
+              <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono text-[#27211C]">
+                <div className="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-[#D49B4B]/40">
+                  <CheckCircle2 className="w-4 h-4 text-[#27211C]" />
                   <span>Wholesale Depot in Sus Gaon</span>
                 </div>
-                <div className="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-[#D6B58C]/40">
-                  <CheckCircle2 className="w-4 h-4 text-[#003F40]" />
+                <div className="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-[#D49B4B]/40">
+                  <CheckCircle2 className="w-4 h-4 text-[#27211C]" />
                   <span>4 Leading Authorised Brands</span>
                 </div>
-                <div className="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-[#D6B58C]/40">
-                  <CheckCircle2 className="w-4 h-4 text-[#003F40]" />
+                <div className="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-[#D49B4B]/40">
+                  <CheckCircle2 className="w-4 h-4 text-[#27211C]" />
                   <span>Carpentry &amp; Millwork Teams</span>
                 </div>
-                <div className="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-[#D6B58C]/40">
-                  <CheckCircle2 className="w-4 h-4 text-[#003F40]" />
+                <div className="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-[#D49B4B]/40">
+                  <CheckCircle2 className="w-4 h-4 text-[#27211C]" />
                   <span>Direct Site Deliveries in Pune</span>
                 </div>
               </div>
@@ -124,16 +147,16 @@ export default function AboutPage() {
         </section>
 
         {/* Authorised Brand Relationships */}
-        <section className="bg-[#002F32] text-[#F8F5EF] py-16 border-y border-[#D6B58C]/25">
+        <section className="bg-[#181411] text-[#FAF8F5] py-16 border-y border-[#D49B4B]/25">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
             <div className="text-center max-w-2xl mx-auto space-y-2">
-              <span className="text-xs font-mono font-bold tracking-widest text-[#D6B58C] uppercase">
+              <span className="text-xs font-mono font-bold tracking-widest text-[#D49B4B] uppercase">
                 DISTRIBUTION CHANNELS
               </span>
               <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white">
                 Our Authorised Distributor Brands
               </h2>
-              <p className="text-xs sm:text-sm text-[#E2C7A3]">
+              <p className="text-xs sm:text-sm text-[#E6C38E]">
                 PLYDOTCOM is an authorised distributor for leading manufacturers, ensuring full product warranty and genuine core veneers.
               </p>
             </div>
@@ -142,7 +165,7 @@ export default function AboutPage() {
               {BRANDS.map((brand) => (
                 <div
                   key={brand.id}
-                  className="p-5 rounded-2xl bg-[#001F22] border border-[#D6B58C]/30 flex flex-col items-center text-center space-y-3"
+                  className="p-5 rounded-2xl bg-[#14110F] border border-[#D49B4B]/30 flex flex-col items-center text-center space-y-3"
                 >
                   <div className="relative w-40 h-14">
                     <Image
@@ -153,7 +176,7 @@ export default function AboutPage() {
                       referrerPolicy="no-referrer"
                     />
                   </div>
-                  <span className="text-[11px] font-mono text-[#D6B58C] font-semibold bg-[#003F40] px-2.5 py-0.5 rounded-full">
+                  <span className="text-[11px] font-mono text-[#D49B4B] font-semibold bg-[#27211C] px-2.5 py-0.5 rounded-full">
                     {brand.badge}
                   </span>
                   <p className="text-xs text-gray-300 leading-relaxed">
@@ -167,12 +190,12 @@ export default function AboutPage() {
 
         {/* Depot & Trade Counter Details */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="p-8 sm:p-12 rounded-3xl bg-white border border-[#D6B58C]/50 shadow-xl grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <div className="p-8 sm:p-12 rounded-3xl bg-white border border-[#D49B4B]/50 shadow-xl grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             <div className="space-y-4">
-              <span className="text-xs font-mono font-bold tracking-widest text-[#003F40] uppercase bg-[#E2C7A3]/40 px-3 py-1 rounded-full">
+              <span className="text-xs font-mono font-bold tracking-widest text-[#27211C] uppercase bg-[#E6C38E]/40 px-3 py-1 rounded-full">
                 LOCATION &amp; CONTACT
               </span>
-              <h2 className="text-2xl font-serif font-bold text-[#003F40]">
+              <h2 className="text-2xl font-serif font-bold text-[#27211C]">
                 Visit Our Trade Counter at Sus Gaon, Pune
               </h2>
               <p className="text-sm text-gray-700 leading-relaxed">
@@ -180,21 +203,21 @@ export default function AboutPage() {
               </p>
               <div className="space-y-2 text-xs font-mono text-gray-800">
                 <p className="flex items-start gap-2">
-                  <MapPin className="w-4 h-4 text-[#003F40] shrink-0 mt-0.5" />
+                  <MapPin className="w-4 h-4 text-[#27211C] shrink-0 mt-0.5" />
                   <span>{BUSINESS.address.full}</span>
                 </p>
                 <p className="flex items-center gap-2">
-                  <Phone className="w-4 h-4 text-[#003F40] shrink-0" />
+                  <Phone className="w-4 h-4 text-[#27211C] shrink-0" />
                   <span>Phones: {BUSINESS.phones.primary.display} / {BUSINESS.phones.alternative.display}</span>
                 </p>
                 <p className="flex items-center gap-2">
-                  <Mail className="w-4 h-4 text-[#003F40] shrink-0" />
+                  <Mail className="w-4 h-4 text-[#27211C] shrink-0" />
                   <span>Email: {BUSINESS.email}</span>
                 </p>
               </div>
             </div>
 
-            <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-[#D6B58C]/40 bg-[#002F32]">
+            <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-[#D49B4B]/40 bg-[#181411]">
               <Image
                 src="/assets/aistudio/IMG-20261102-WA0034_68b39730.jpg"
                 alt="PLYDOTCOM Physical Depot Storefront at Sus Gaon, Pune"
@@ -208,24 +231,24 @@ export default function AboutPage() {
         </section>
 
         {/* Official Brand Campaign & Trade Credentials */}
-        <section className="bg-[#001F22] text-[#F8F5EF] py-16 border-t border-[#D6B58C]/30">
+        <section className="bg-[#14110F] text-[#FAF8F5] py-16 border-t border-[#D49B4B]/30">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
             <div className="text-center max-w-2xl mx-auto space-y-2">
-              <span className="text-xs font-mono font-bold tracking-widest text-[#D6B58C] uppercase">
+              <span className="text-xs font-mono font-bold tracking-widest text-[#D49B4B] uppercase">
                 BRAND CAMPAIGN &amp; TRADE CARDS
               </span>
               <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white">
                 Authentic Brand Collateral &amp; Regional Identity
               </h2>
-              <p className="text-xs sm:text-sm text-[#E2C7A3]">
+              <p className="text-xs sm:text-sm text-[#E6C38E]">
                 Verified official marketing posters, regional Marathi campaigns, and trade desk credentials directly from our management.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {/* Card 1: Marathi campaign */}
-              <div className="rounded-2xl bg-[#002F32] border border-[#D6B58C]/30 overflow-hidden shadow-lg flex flex-col">
-                <div className="relative aspect-[2/3] w-full bg-[#001F22]">
+              <div className="rounded-2xl bg-[#181411] border border-[#D49B4B]/30 overflow-hidden shadow-lg flex flex-col">
+                <div className="relative aspect-[2/3] w-full bg-[#14110F]">
                   <Image
                     src="/assets/aistudio/IMG-20261102-WA0032_080ab9b1.jpg"
                     alt="दर्जेदार प्लायवूड म्हणजे प्लाय डॉट कॉम — Official Marathi Campaign"
@@ -237,13 +260,13 @@ export default function AboutPage() {
                 </div>
                 <div className="p-4 space-y-1">
                   <h3 className="text-sm font-bold text-white">दर्जेदार प्लायवूड म्हणजे प्लाय डॉट कॉम</h3>
-                  <p className="text-xs text-[#E2C7A3]">Regional Marathi brand campaign emphasizing certified wholesale plywood and carpentry solutions.</p>
+                  <p className="text-xs text-[#E6C38E]">Regional Marathi brand campaign emphasizing certified wholesale plywood and carpentry solutions.</p>
                 </div>
               </div>
 
               {/* Card 2: Build Better Spaces Poster */}
-              <div className="rounded-2xl bg-[#002F32] border border-[#D6B58C]/30 overflow-hidden shadow-lg flex flex-col">
-                <div className="relative aspect-[2/3] w-full bg-[#001F22]">
+              <div className="rounded-2xl bg-[#181411] border border-[#D49B4B]/30 overflow-hidden shadow-lg flex flex-col">
+                <div className="relative aspect-[2/3] w-full bg-[#14110F]">
                   <Image
                     src="/assets/aistudio/IMG-20261102-WA0030_a5d5e7ac.jpg"
                     alt="Build Better Spaces with Trusted Plywood Solutions — Official Poster"
@@ -255,13 +278,13 @@ export default function AboutPage() {
                 </div>
                 <div className="p-4 space-y-1">
                   <h3 className="text-sm font-bold text-white">Build Better Spaces</h3>
-                  <p className="text-xs text-[#E2C7A3]">Brand ambassador poster with Founder Rakesh Patil highlighting complete wood &amp; hardware supplies.</p>
+                  <p className="text-xs text-[#E6C38E]">Brand ambassador poster with Founder Rakesh Patil highlighting complete wood &amp; hardware supplies.</p>
                 </div>
               </div>
 
               {/* Card 3: Official Luxury Visiting Card */}
-              <div className="rounded-2xl bg-[#002F32] border border-[#D6B58C]/30 overflow-hidden shadow-lg flex flex-col">
-                <div className="relative aspect-[4/5] w-full bg-[#001F22]">
+              <div className="rounded-2xl bg-[#181411] border border-[#D49B4B]/30 overflow-hidden shadow-lg flex flex-col">
+                <div className="relative aspect-[4/5] w-full bg-[#14110F]">
                   <Image
                     src="/assets/aistudio/Screenshot_20261112-182111_ee894086.jpg"
                     alt="Official Trade Desk Visiting Card & Distributor Credentials"
@@ -273,7 +296,7 @@ export default function AboutPage() {
                 </div>
                 <div className="p-4 space-y-1">
                   <h3 className="text-sm font-bold text-white">Trade Desk Credentials</h3>
-                  <p className="text-xs text-[#E2C7A3]">Official visiting card verifying founder details, email, website, and authorized brand associations.</p>
+                  <p className="text-xs text-[#E6C38E]">Official visiting card verifying founder details, email, website, and authorized brand associations.</p>
                 </div>
               </div>
             </div>

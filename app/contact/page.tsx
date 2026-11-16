@@ -150,8 +150,88 @@ export default function ContactPage() {
     }
   };
 
+  const contactJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: BUSINESS.canonicalUrl,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Contact & Sus Gaon Depot",
+            item: `${BUSINESS.canonicalUrl}/contact`,
+          },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "How does PLYDOTCOM calculate wholesale plywood pricing?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "As an enquiry-based wholesale distributor in Sus Gaon, Pune, we supply genuine trade rates determined by board thickness, core composition (Commercial MR, BWR, BWP 710 Marine), brand specifications, and project sheet volume.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Can homeowners purchase at wholesale rates, or is it strictly trade-only?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Homeowners outfitting their apartments, bungalows, or individual rooms can purchase directly from PLYDOTCOM at genuine wholesale rates. We help you review your carpenter's cut-list and schedule bulk deliveries.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Do you offer bulk delivery directly to project sites across Pune?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Yes. We operate direct site dispatches from our Sus Gaon depot across Sus, Pashan, Baner, Wakad, Hinjewadi, Aundh, Kothrud, Bavdhan, and greater Pune.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "What are the standard delivery lead times for bulk sheet orders?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "In-stock core materials (such as CenturyPly Sainik 710, Greenply Marine, standard BWR boards, and Royale Touche 1.25mm laminates) are typically prepared for same-day or next-day site delivery from our Sus Gaon warehouse.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "What warranty terms apply to authorized brand purchases?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "PLYDOTCOM is an authorized distributor of CenturyPly, ArchidPly, Greenply, and Royale Touche. Every sheet is 100% manufacturer-backed and supplied with official factory batch codes, ISI standard markings, and official GST invoices.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Can I visit the Sus Gaon depot to inspect physical laminate and veneer swatches?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Yes, you are warmly invited to visit our trade depot counter at No. 48/11/2, Shop No. 1/2 Tapkir Wasti, Near Shetty Garage, Sus-Pashan Road, Sus Gaon, Pune. We maintain comprehensive physical catalogs and hardware displays.",
+            },
+          },
+        ],
+      },
+    ],
+  };
+
   return (
-    <div className="min-h-screen bg-[#F8F5EF] text-[#1E2525] flex flex-col font-sans selection:bg-[#D6B58C] selection:text-[#003F40]">
+    <div className="min-h-screen bg-[#FAF8F5] text-[#181411] flex flex-col font-sans selection:bg-[#D49B4B] selection:text-[#27211C]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd) }}
+      />
       <Navbar
         currentLocale={currentLocale}
         onLocaleChange={setCurrentLocale}
@@ -163,10 +243,10 @@ export default function ContactPage() {
 
       <main className="flex-1">
         {/* Header */}
-        <section className="bg-[#002F32] text-[#F8F5EF] py-14 lg:py-20 border-b border-[#D6B58C]/25">
+        <section className="bg-[#181411] text-[#FAF8F5] py-14 lg:py-20 border-b border-[#D49B4B]/25">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <span className="text-xs font-mono font-bold tracking-widest text-[#D6B58C] uppercase bg-[#003F40] px-3 py-1 rounded-full border border-[#D6B58C]/30 self-start">
+              <span className="text-xs font-mono font-bold tracking-widest text-[#D49B4B] uppercase bg-[#27211C] px-3 py-1 rounded-full border border-[#D49B4B]/30 self-start">
                 TRADE INQUIRIES &amp; DEPOT VISIT
               </span>
               <PlydotcomWatermark variant="hero-badge" />
@@ -174,7 +254,7 @@ export default function ContactPage() {
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black text-white leading-tight">
               Contact PLYDOTCOM
             </h1>
-            <p className="text-sm sm:text-base text-[#E2C7A3] max-w-2xl leading-relaxed">
+            <p className="text-sm sm:text-base text-[#E6C38E] max-w-2xl leading-relaxed">
               Connect directly with our wholesale trade desk in Sus Gaon, Pune. Enquire via WhatsApp, phone call, or submit the quotation form below.
             </p>
           </div>
@@ -188,10 +268,10 @@ export default function ContactPage() {
             {/* Left 5 Cols: Verified Business Contact Information */}
             <div className="lg:col-span-5 space-y-8">
               <div className="space-y-3">
-                <span className="text-xs font-mono font-bold tracking-widest text-[#003F40] uppercase bg-[#E2C7A3]/40 px-3 py-1 rounded-full">
+                <span className="text-xs font-mono font-bold tracking-widest text-[#27211C] uppercase bg-[#E6C38E]/40 px-3 py-1 rounded-full">
                   DEPOT &amp; SHOWROOM
                 </span>
-                <h2 className="text-2xl font-serif font-bold text-[#003F40]">
+                <h2 className="text-2xl font-serif font-bold text-[#27211C]">
                   Sus Gaon Trade Counter
                 </h2>
                 <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
@@ -199,7 +279,7 @@ export default function ContactPage() {
                 </p>
 
                 {/* Depot Real Storefront Photo */}
-                <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden border border-[#D6B58C]/40 shadow-md bg-[#002F32]">
+                <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden border border-[#D49B4B]/40 shadow-md bg-[#181411]">
                   <Image
                     src="/assets/aistudio/IMG-20261102-WA0034_68b39730.jpg"
                     alt="PLYDOTCOM Wholesale Counter & Storefront on Sus-Pashan Road, Sus Gaon, Pune"
@@ -209,7 +289,7 @@ export default function ContactPage() {
                     referrerPolicy="no-referrer"
                   />
                   <PlydotcomWatermark variant="watermark" size="md" position="bottom-right" className="m-2" />
-                  <div className="absolute bottom-2 left-2 right-2 px-3 py-1.5 rounded-lg bg-[#002F32]/85 border border-[#D6B58C]/30 text-[11px] font-mono text-[#D6B58C] flex items-center justify-between">
+                  <div className="absolute bottom-2 left-2 right-2 px-3 py-1.5 rounded-lg bg-[#181411]/85 border border-[#D49B4B]/30 text-[11px] font-mono text-[#D49B4B] flex items-center justify-between">
                     <span>Depot Entrance • Sus Gaon</span>
                     <span className="text-white font-bold">Pune - 411021</span>
                   </div>
@@ -219,10 +299,10 @@ export default function ContactPage() {
               {/* Verified Information Cards */}
               <div className="space-y-4 text-xs sm:text-sm text-gray-800">
                 {/* Address Card */}
-                <div className="p-4 rounded-2xl bg-white border border-[#D6B58C]/40 shadow-sm flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-[#003F40] shrink-0 mt-0.5" />
+                <div className="p-4 rounded-2xl bg-white border border-[#D49B4B]/40 shadow-sm flex items-start gap-3">
+                  <MapPin className="w-5 h-5 text-[#27211C] shrink-0 mt-0.5" />
                   <div className="space-y-1">
-                    <strong className="block font-bold text-[#003F40]">Depot Address:</strong>
+                    <strong className="block font-bold text-[#27211C]">Depot Address:</strong>
                     <address className="not-italic leading-relaxed text-gray-700">
                       {BUSINESS.address.full}
                     </address>
@@ -230,7 +310,7 @@ export default function ContactPage() {
                       href={BUSINESS.address.directionsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-mono font-bold text-[#003F40] hover:underline pt-1"
+                      className="inline-flex items-center gap-1 text-xs font-mono font-bold text-[#27211C] hover:underline pt-1"
                     >
                       <span>Get Driving Directions</span>
                       <ExternalLink className="w-3 h-3" />
@@ -239,10 +319,10 @@ export default function ContactPage() {
                 </div>
 
                 {/* Phones Card */}
-                <div className="p-4 rounded-2xl bg-white border border-[#D6B58C]/40 shadow-sm flex items-start gap-3">
-                  <Phone className="w-5 h-5 text-[#003F40] shrink-0 mt-0.5" />
+                <div className="p-4 rounded-2xl bg-white border border-[#D49B4B]/40 shadow-sm flex items-start gap-3">
+                  <Phone className="w-5 h-5 text-[#27211C] shrink-0 mt-0.5" />
                   <div className="space-y-1 font-mono">
-                    <strong className="block font-sans font-bold text-[#003F40]">Direct Phone Lines:</strong>
+                    <strong className="block font-sans font-bold text-[#27211C]">Direct Phone Lines:</strong>
                     <p>
                       <a href={BUSINESS.phones.primary.link} className="hover:underline font-bold text-gray-900">
                         {BUSINESS.phones.primary.display}
@@ -259,10 +339,10 @@ export default function ContactPage() {
                 </div>
 
                 {/* Email & Web Card */}
-                <div className="p-4 rounded-2xl bg-white border border-[#D6B58C]/40 shadow-sm flex items-start gap-3">
-                  <Mail className="w-5 h-5 text-[#003F40] shrink-0 mt-0.5" />
+                <div className="p-4 rounded-2xl bg-white border border-[#D49B4B]/40 shadow-sm flex items-start gap-3">
+                  <Mail className="w-5 h-5 text-[#27211C] shrink-0 mt-0.5" />
                   <div className="space-y-1">
-                    <strong className="block font-bold text-[#003F40]">Electronic Mail:</strong>
+                    <strong className="block font-bold text-[#27211C]">Electronic Mail:</strong>
                     <p className="font-mono text-xs">
                       <a href={`mailto:${BUSINESS.email}`} className="hover:underline">
                         {BUSINESS.email}
@@ -277,7 +357,7 @@ export default function ContactPage() {
 
               {/* Direct WhatsApp Quick Connect Boxes */}
               <div className="space-y-2 pt-2">
-                <span className="text-xs font-mono font-bold text-[#003F40] uppercase">
+                <span className="text-xs font-mono font-bold text-[#27211C] uppercase">
                   Direct WhatsApp Channels:
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -310,16 +390,16 @@ export default function ContactPage() {
               </div>
 
               {/* Official Trade Visiting Card */}
-              <div className="p-4 rounded-2xl bg-[#002F32] border border-[#D6B58C]/40 text-white space-y-3">
+              <div className="p-4 rounded-2xl bg-[#181411] border border-[#D49B4B]/40 text-white space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-mono font-bold text-[#D6B58C] uppercase tracking-wider">
+                  <span className="text-[11px] font-mono font-bold text-[#D49B4B] uppercase tracking-wider">
                     OFFICIAL TRADE VISITING CARD
                   </span>
-                  <span className="text-[10px] font-mono bg-[#003F40] px-2 py-0.5 rounded text-gray-300">
+                  <span className="text-[10px] font-mono bg-[#27211C] px-2 py-0.5 rounded text-gray-300">
                     DIRECT CONTACT
                   </span>
                 </div>
-                <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#001F22] border border-[#D6B58C]/30">
+                <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#14110F] border border-[#D49B4B]/30">
                   <Image
                     src="/assets/aistudio/IMG-20261102-WA0028_86c50157.jpg"
                     alt="PLYDOTCOM Founder Rakesh Patil Official Trade Visiting Card"
@@ -328,7 +408,7 @@ export default function ContactPage() {
                     referrerPolicy="no-referrer"
                   />
                 </div>
-                <p className="text-[11px] text-[#E2C7A3] leading-relaxed">
+                <p className="text-[11px] text-[#E6C38E] leading-relaxed">
                   Founder Rakesh Patil • Tapkir Wasti, Sus Gaon, Pune. Save or screenshot for direct trade dispatch.
                 </p>
               </div>
@@ -338,13 +418,13 @@ export default function ContactPage() {
             <div className="lg:col-span-7">
               <div
                 id="contact-form"
-                className="p-8 sm:p-10 rounded-3xl bg-white border-2 border-[#D6B58C]/50 shadow-2xl space-y-6"
+                className="p-8 sm:p-10 rounded-3xl bg-white border-2 border-[#D49B4B]/50 shadow-2xl space-y-6"
               >
-                <div className="space-y-1 pb-3 border-b border-[#D6B58C]/20">
-                  <span className="text-xs font-mono font-bold tracking-widest text-[#003F40] uppercase">
+                <div className="space-y-1 pb-3 border-b border-[#D49B4B]/20">
+                  <span className="text-xs font-mono font-bold tracking-widest text-[#27211C] uppercase">
                     ONLINE SPECIFICATION FORM
                   </span>
-                  <h3 className="text-2xl font-serif font-bold text-[#003F40]">
+                  <h3 className="text-2xl font-serif font-bold text-[#27211C]">
                     Request a Wholesale Quote
                   </h3>
                   <p className="text-xs text-gray-600 leading-relaxed">
@@ -382,7 +462,7 @@ export default function ContactPage() {
 
                     {/* Name */}
                     <div>
-                      <label htmlFor="contact-name" className="block text-xs font-mono font-bold text-[#003F40] mb-1">
+                      <label htmlFor="contact-name" className="block text-xs font-mono font-bold text-[#27211C] mb-1">
                         Full Name <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -395,7 +475,7 @@ export default function ContactPage() {
                           setDraft(upd);
                         }}
                         placeholder="e.g. Rajesh Shinde"
-                        className="w-full px-4 py-2.5 rounded-xl bg-[#F8F5EF] border border-[#D6B58C]/40 text-sm focus:outline-none focus:ring-1 focus:ring-[#003F40]"
+                        className="w-full px-4 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#D49B4B]/40 text-sm focus:outline-none focus:ring-1 focus:ring-[#27211C]"
                       />
                       {errors.fullName && (
                         <p className="text-[11px] text-red-500 mt-1">{errors.fullName}</p>
@@ -407,7 +487,7 @@ export default function ContactPage() {
                       {/* Mobile Number Field */}
                       <div>
                         <div className="flex items-center justify-between mb-1">
-                          <label htmlFor="contact-phone" className="block text-xs font-mono font-bold text-[#003F40]">
+                          <label htmlFor="contact-phone" className="block text-xs font-mono font-bold text-[#27211C]">
                             Mobile Number <span className="text-red-500">*</span>
                           </label>
                           {phoneTouched && (
@@ -440,12 +520,12 @@ export default function ContactPage() {
                               }
                             }}
                             placeholder="e.g. 9823012345"
-                            className={`w-full px-4 py-2.5 pr-10 rounded-xl bg-[#F8F5EF] text-sm transition-all focus:outline-none border ${
+                            className={`w-full px-4 py-2.5 pr-10 rounded-xl bg-[#FAF8F5] text-sm transition-all focus:outline-none border ${
                               phoneTouched && draft.phone.trim()
                                 ? phoneFeedback.isValid
                                   ? "border-green-500 focus:ring-2 focus:ring-green-500/20 bg-green-50/20"
                                   : "border-red-400 focus:ring-2 focus:ring-red-400/20 bg-red-50/20"
-                                : "border-[#D6B58C]/40 focus:ring-1 focus:ring-[#003F40]"
+                                : "border-[#D49B4B]/40 focus:ring-1 focus:ring-[#27211C]"
                             }`}
                           />
                           <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
@@ -475,7 +555,7 @@ export default function ContactPage() {
                       {/* Email Address Field */}
                       <div>
                         <div className="flex items-center justify-between mb-1">
-                          <label htmlFor="contact-email" className="block text-xs font-mono font-bold text-[#003F40]">
+                          <label htmlFor="contact-email" className="block text-xs font-mono font-bold text-[#27211C]">
                             Email Address <span className="text-gray-400 font-normal">(Optional)</span>
                           </label>
                           {draft.email.trim() && (
@@ -507,12 +587,12 @@ export default function ContactPage() {
                               }
                             }}
                             placeholder="name@example.com"
-                            className={`w-full px-4 py-2.5 pr-10 rounded-xl bg-[#F8F5EF] text-sm transition-all focus:outline-none border ${
+                            className={`w-full px-4 py-2.5 pr-10 rounded-xl bg-[#FAF8F5] text-sm transition-all focus:outline-none border ${
                               emailTouched && draft.email.trim()
                                 ? emailFeedback.isValid
                                   ? "border-green-500 focus:ring-2 focus:ring-green-500/20 bg-green-50/20"
                                   : "border-red-400 focus:ring-2 focus:ring-red-400/20 bg-red-50/20"
-                                : "border-[#D6B58C]/40 focus:ring-1 focus:ring-[#003F40]"
+                                : "border-[#D49B4B]/40 focus:ring-1 focus:ring-[#27211C]"
                             }`}
                           />
                           <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
@@ -543,7 +623,7 @@ export default function ContactPage() {
                     {/* Buyer Profile & Category */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label htmlFor="contact-buyer-type" className="block text-xs font-mono font-bold text-[#003F40] mb-1">
+                        <label htmlFor="contact-buyer-type" className="block text-xs font-mono font-bold text-[#27211C] mb-1">
                           I am a...
                         </label>
                         <select
@@ -553,7 +633,7 @@ export default function ContactPage() {
                             const upd = saveEnquiryDraft({ buyerType: e.target.value });
                             setDraft(upd);
                           }}
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F5EF] border border-[#D6B58C]/40 text-xs focus:outline-none focus:ring-1 focus:ring-[#003F40]"
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#D49B4B]/40 text-xs focus:outline-none focus:ring-1 focus:ring-[#27211C]"
                         >
                           <option value="Homeowner">Homeowner</option>
                           <option value="Architect & Designer">Architect &amp; Designer</option>
@@ -565,7 +645,7 @@ export default function ContactPage() {
                       </div>
 
                       <div>
-                        <label htmlFor="contact-interest" className="block text-xs font-mono font-bold text-[#003F40] mb-1">
+                        <label htmlFor="contact-interest" className="block text-xs font-mono font-bold text-[#27211C] mb-1">
                           Interested In
                         </label>
                         <select
@@ -575,7 +655,7 @@ export default function ContactPage() {
                             const upd = saveEnquiryDraft({ interestedIn: e.target.value });
                             setDraft(upd);
                           }}
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F5EF] border border-[#D6B58C]/40 text-xs focus:outline-none focus:ring-1 focus:ring-[#003F40]"
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#D49B4B]/40 text-xs focus:outline-none focus:ring-1 focus:ring-[#27211C]"
                         >
                           <option value="Plywood & Block Boards">Plywood &amp; Block Boards</option>
                           <option value="Laminates & Veneers">Laminates &amp; Veneers</option>
@@ -594,7 +674,7 @@ export default function ContactPage() {
 
                     {/* Requirement Message */}
                     <div>
-                      <label htmlFor="contact-msg" className="block text-xs font-mono font-bold text-[#003F40] mb-1">
+                      <label htmlFor="contact-msg" className="block text-xs font-mono font-bold text-[#27211C] mb-1">
                         Requirement Details / Cut-List / Quantities
                       </label>
                       <textarea
@@ -606,7 +686,7 @@ export default function ContactPage() {
                           setDraft(upd);
                         }}
                         placeholder="Mention sheet quantities, thickness (e.g., 18mm BWP), preferred brands (CenturyPly, Greenply, Royale Touche), or delivery site location in Pune..."
-                        className="w-full px-4 py-2.5 rounded-xl bg-[#F8F5EF] border border-[#D6B58C]/40 text-sm focus:outline-none focus:ring-1 focus:ring-[#003F40] resize-none"
+                        className="w-full px-4 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#D49B4B]/40 text-sm focus:outline-none focus:ring-1 focus:ring-[#27211C] resize-none"
                       />
                     </div>
 
@@ -628,7 +708,7 @@ export default function ContactPage() {
                             window.location.href = res.mailtoUrl;
                           }
                         }}
-                        className="px-6 py-3 rounded-xl bg-[#003F40] text-[#D6B58C] hover:bg-[#002F32] hover:text-[#F8F5EF] font-mono text-xs font-bold transition-colors"
+                        className="px-6 py-3 rounded-xl bg-[#27211C] text-[#D49B4B] hover:bg-[#181411] hover:text-[#FAF8F5] font-mono text-xs font-bold transition-colors"
                       >
                         Send by Email
                       </button>
@@ -649,9 +729,9 @@ export default function ContactPage() {
 
         {/* Lazy Google Maps Embed Section */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-          <div className="rounded-3xl overflow-hidden border-2 border-[#D6B58C]/40 shadow-xl bg-white space-y-2 p-3">
+          <div className="rounded-3xl overflow-hidden border-2 border-[#D49B4B]/40 shadow-xl bg-white space-y-2 p-3">
             <div className="px-4 py-2 flex items-center justify-between text-xs font-mono text-gray-700">
-              <span className="font-bold text-[#003F40]">📍 PLYDOTCOM Interactive Map</span>
+              <span className="font-bold text-[#27211C]">📍 PLYDOTCOM Interactive Map</span>
               <span>Sus-Pashan Road, Sus Gaon, Pune – 411021</span>
             </div>
             <div className="h-80 sm:h-96 w-full rounded-2xl overflow-hidden">

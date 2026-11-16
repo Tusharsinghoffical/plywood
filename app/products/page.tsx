@@ -19,23 +19,9 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SupportWidgets, { ActivePanel } from "@/components/SupportWidgets";
 import BackToTop from "@/components/BackToTop";
-import dynamic from "next/dynamic";
 import EnquiryDrawer from "@/components/EnquiryDrawer";
 import LayerDivider from "@/components/LayerDivider";
 import PlydotcomWatermark from "@/components/PlydotcomWatermark";
-
-const PlywoodVisualizer3D = dynamic(
-  () => import("@/components/3d/PlywoodVisualizer3D"),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="w-full h-full min-h-[460px] rounded-2xl bg-[#001F22] flex flex-col items-center justify-center p-8 text-center text-[#D6B58C]/70">
-        <div className="w-8 h-8 border-2 border-[#D6B58C] border-t-transparent rounded-full animate-spin mb-3" />
-        <p className="text-xs font-mono">Initializing 3D Joinery Studio...</p>
-      </div>
-    ),
-  }
-);
 import { PRODUCTS, PRODUCT_CATEGORIES, ProductItem } from "@/data/products";
 import { BUSINESS } from "@/data/business";
 import { Locale } from "@/data/i18n";
@@ -62,7 +48,6 @@ export default function ProductsPage() {
     return [];
   });
   const [enquiryDrawerOpen, setEnquiryDrawerOpen] = useState(false);
-  const [show3dLab, setShow3dLab] = useState(false);
 
   // Sync category from URL query param if present
   useEffect(() => {
@@ -129,8 +114,48 @@ export default function ProductsPage() {
     });
   }, [selectedCategory, searchQuery]);
 
+  const productsJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: BUSINESS.canonicalUrl,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Products & Material Catalog",
+            item: `${BUSINESS.canonicalUrl}/products`,
+          },
+        ],
+      },
+      {
+        "@type": "ItemList",
+        name: "PLYDOTCOM Wholesale Plywood & Building Materials Catalog",
+        description:
+          "Authorised wholesale plywood, laminates, veneers, doors and architectural hardware in Sus Gaon, Pune.",
+        itemListElement: PRODUCTS.slice(0, 12).map((prod, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: prod.name,
+          description: prod.shortDescription,
+          url: `${BUSINESS.canonicalUrl}/products?category=${prod.categoryId}`,
+        })),
+      },
+    ],
+  };
+
   return (
-    <div className="min-h-screen bg-[#F8F5EF] text-[#1E2525] flex flex-col font-sans selection:bg-[#D6B58C] selection:text-[#003F40]">
+    <div className="min-h-screen bg-[#FAF8F5] text-[#181411] flex flex-col font-sans selection:bg-[#D49B4B] selection:text-[#27211C]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productsJsonLd) }}
+      />
       <Navbar
         currentLocale={currentLocale}
         onLocaleChange={setCurrentLocale}
@@ -139,7 +164,7 @@ export default function ProductsPage() {
 
       <main className="flex-1">
         {/* Page Hero Header */}
-        <section className="bg-[#002F32] text-[#F8F5EF] py-12 lg:py-16 border-b border-[#D6B58C]/25">
+        <section className="bg-[#181411] text-[#FAF8F5] py-12 lg:py-16 border-b border-[#D49B4B]/25">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
@@ -149,52 +174,19 @@ export default function ProductsPage() {
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black text-white mt-3">
                   Products &amp; Material Catalog
                 </h1>
-                <p className="text-sm sm:text-base text-[#E2C7A3] max-w-2xl mt-1">
+                <p className="text-sm sm:text-base text-[#E6C38E] max-w-2xl mt-1">
                   Enquiry-based wholesale catalog. Add multiple items to your Enquiry List to receive a consolidated wholesale rate card.
                 </p>
               </div>
-
-              {/* Toggle 3D Studio Lab Button */}
-              <button
-                onClick={() => setShow3dLab(!show3dLab)}
-                className={`px-4 py-2.5 rounded-xl border text-xs font-mono font-bold flex items-center gap-2 transition-all shadow-md ${
-                  show3dLab
-                    ? "bg-[#D6B58C] text-[#003F40] border-[#D6B58C]"
-                    : "bg-[#003F40] text-[#D6B58C] border-[#D6B58C]/40 hover:bg-[#001F22]"
-                }`}
-              >
-                <Layers className="w-4 h-4" />
-                <span>{show3dLab ? "Close 3D Lab" : "Open 3D Joinery Studio"}</span>
-              </button>
             </div>
           </div>
         </section>
 
         <LayerDivider />
 
-        {/* Optional 3D Visualizer Drawer in Products */}
-        {show3dLab && (
-          <section className="bg-[#001F22] py-8 border-b border-[#D6B58C]/30 animate-in fade-in duration-200">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-mono text-[#D6B58C] font-semibold">
-                  3D Plywood Core &amp; Hardware Assembly Viewer
-                </span>
-                <button
-                  onClick={() => setShow3dLab(false)}
-                  className="text-xs font-mono text-gray-400 hover:text-white"
-                >
-                  ✕ Close Viewer
-                </button>
-              </div>
-              <PlywoodVisualizer3D />
-            </div>
-          </section>
-        )}
-
         {/* Authentic Wholesale Pricing Guarantee Banner */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-          <div className="rounded-3xl overflow-hidden border-2 border-[#D6B58C]/40 bg-gradient-to-r from-[#8B1E1E] via-[#002F32] to-[#001F22] shadow-xl text-white">
+          <div className="rounded-3xl overflow-hidden border-2 border-[#D49B4B]/40 bg-gradient-to-r from-[#8B1E1E] via-[#181411] to-[#14110F] shadow-xl text-white">
             <div className="grid grid-cols-1 md:grid-cols-12 items-center">
               <div className="md:col-span-5 relative aspect-[16/10] md:aspect-auto md:h-64 w-full bg-[#1A0505]">
                 <Image
@@ -212,7 +204,7 @@ export default function ProductsPage() {
                 <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white">
                   Plywood Starting at ₹52 Per Sft. (incl. GST)
                 </h2>
-                <p className="text-xs sm:text-sm text-[#F8F5EF]/90 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#FAF8F5]/90 leading-relaxed">
                   2X Refund if you find it cheaper elsewhere on verified like-for-like brand quotes. Direct volume rates on Plynerr, Greenply, and CenturyPly from our Sus Gaon, Pune depot.
                 </p>
                 <div className="pt-2 flex flex-wrap items-center gap-3">
@@ -237,16 +229,16 @@ export default function ProductsPage() {
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Desktop Left Sidebar: Category Filter */}
-            <aside className="hidden lg:block lg:col-span-3 bg-white border border-[#D6B58C]/40 rounded-2xl p-4 shadow-sm sticky top-24 space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-[#D6B58C]/20">
-                <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#003F40] uppercase tracking-wider">
-                  <Filter className="w-4 h-4 text-[#003F40]" />
+            <aside className="hidden lg:block lg:col-span-3 bg-white border border-[#D49B4B]/40 rounded-2xl p-4 shadow-sm sticky top-24 space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-[#D49B4B]/20">
+                <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#27211C] uppercase tracking-wider">
+                  <Filter className="w-4 h-4 text-[#27211C]" />
                   <span>Categories</span>
                 </div>
                 {selectedCategory !== "all" && (
                   <button
                     onClick={() => setSelectedCategory("all")}
-                    className="text-[11px] font-mono text-[#D6B58C] hover:underline"
+                    className="text-[11px] font-mono text-[#D49B4B] hover:underline"
                   >
                     Reset
                   </button>
@@ -258,8 +250,8 @@ export default function ProductsPage() {
                   onClick={() => setSelectedCategory("all")}
                   className={`w-full text-left px-3 py-2 rounded-xl text-xs font-medium transition-colors flex items-center justify-between ${
                     selectedCategory === "all"
-                      ? "bg-[#003F40] text-[#D6B58C] font-bold"
-                      : "text-gray-700 hover:bg-[#F8F5EF]"
+                      ? "bg-[#27211C] text-[#D49B4B] font-bold"
+                      : "text-gray-700 hover:bg-[#FAF8F5]"
                   }`}
                 >
                   <span>All Categories</span>
@@ -274,8 +266,8 @@ export default function ProductsPage() {
                       onClick={() => setSelectedCategory(cat.id)}
                       className={`w-full text-left px-3 py-2 rounded-xl text-xs font-medium transition-colors flex items-center justify-between ${
                         selectedCategory === cat.id
-                          ? "bg-[#003F40] text-[#D6B58C] font-bold"
-                          : "text-gray-700 hover:bg-[#F8F5EF]"
+                          ? "bg-[#27211C] text-[#D49B4B] font-bold"
+                          : "text-gray-700 hover:bg-[#FAF8F5]"
                       }`}
                     >
                       <span className="truncate">{cat.name}</span>
@@ -286,14 +278,14 @@ export default function ProductsPage() {
               </div>
 
               {/* Enquiry list quick widget in sidebar */}
-              <div className="pt-4 border-t border-[#D6B58C]/20 space-y-2">
+              <div className="pt-4 border-t border-[#D49B4B]/20 space-y-2">
                 <div className="flex items-center justify-between text-xs font-mono text-gray-700">
                   <span>Enquiry List:</span>
-                  <strong className="text-[#003F40]">{enquiryItems.length} items</strong>
+                  <strong className="text-[#27211C]">{enquiryItems.length} items</strong>
                 </div>
                 <button
                   onClick={() => setEnquiryDrawerOpen(true)}
-                  className="w-full py-2 px-3 rounded-xl bg-[#003F40] hover:bg-[#002F32] text-[#D6B58C] text-xs font-mono font-bold flex items-center justify-center gap-1.5 transition-colors"
+                  className="w-full py-2 px-3 rounded-xl bg-[#27211C] hover:bg-[#181411] text-[#D49B4B] text-xs font-mono font-bold flex items-center justify-center gap-1.5 transition-colors"
                 >
                   <PackagePlus className="w-3.5 h-3.5" />
                   <span>View Enquiry Drawer</span>
@@ -312,7 +304,7 @@ export default function ProductsPage() {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search plywood, marine 710, laminates, hardware..."
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#D6B58C]/40 text-sm focus:outline-none focus:ring-1 focus:ring-[#003F40]"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#D49B4B]/40 text-sm focus:outline-none focus:ring-1 focus:ring-[#27211C]"
                   />
                   {searchQuery && (
                     <button
@@ -329,7 +321,7 @@ export default function ProductsPage() {
                   <select
                     value={selectedCategory}
                     onChange={(e) => setSelectedCategory(e.target.value)}
-                    className="w-full sm:w-auto px-3.5 py-2.5 rounded-xl bg-white border border-[#D6B58C]/40 text-xs font-mono focus:outline-none focus:ring-1 focus:ring-[#003F40]"
+                    className="w-full sm:w-auto px-3.5 py-2.5 rounded-xl bg-white border border-[#D49B4B]/40 text-xs font-mono focus:outline-none focus:ring-1 focus:ring-[#27211C]"
                   >
                     <option value="all">All Categories ({PRODUCTS.length})</option>
                     {PRODUCT_CATEGORIES.map((cat) => (
@@ -343,16 +335,16 @@ export default function ProductsPage() {
 
               {/* Floating Enquiry List Counter Button */}
               {enquiryItems.length > 0 && (
-                <div className="p-3 rounded-xl bg-[#003F40] text-[#D6B58C] border border-[#D6B58C]/40 flex items-center justify-between shadow-lg">
+                <div className="p-3 rounded-xl bg-[#27211C] text-[#D49B4B] border border-[#D49B4B]/40 flex items-center justify-between shadow-lg">
                   <div className="flex items-center gap-2 text-xs font-mono">
-                    <PackagePlus className="w-4 h-4 text-[#D6B58C]" />
+                    <PackagePlus className="w-4 h-4 text-[#D49B4B]" />
                     <span>
                       {enquiryItems.length} products selected for combined wholesale quote
                     </span>
                   </div>
                   <button
                     onClick={() => setEnquiryDrawerOpen(true)}
-                    className="px-3 py-1 rounded-lg bg-[#D6B58C] text-[#003F40] font-bold text-xs hover:bg-[#E2C7A3] transition-colors"
+                    className="px-3 py-1 rounded-lg bg-[#D49B4B] text-[#27211C] font-bold text-xs hover:bg-[#E6C38E] transition-colors"
                   >
                     Review List →
                   </button>
@@ -361,7 +353,7 @@ export default function ProductsPage() {
 
               {/* Products Cards Grid */}
               {filteredProducts.length === 0 ? (
-                <div className="p-12 text-center rounded-2xl bg-white border border-[#D6B58C]/30 space-y-3">
+                <div className="p-12 text-center rounded-2xl bg-white border border-[#D49B4B]/30 space-y-3">
                   <Search className="w-10 h-10 mx-auto text-gray-300" />
                   <h3 className="text-base font-bold text-gray-800">No matching products found</h3>
                   <p className="text-xs text-gray-500 max-w-sm mx-auto">
@@ -372,7 +364,7 @@ export default function ProductsPage() {
                       setSearchQuery("");
                       setSelectedCategory("all");
                     }}
-                    className="px-4 py-2 rounded-xl bg-[#003F40] text-[#D6B58C] text-xs font-mono font-bold"
+                    className="px-4 py-2 rounded-xl bg-[#27211C] text-[#D49B4B] text-xs font-mono font-bold"
                   >
                     Reset All Filters
                   </button>
@@ -384,7 +376,7 @@ export default function ProductsPage() {
                     return (
                       <div
                         key={prod.id}
-                        className="rounded-2xl bg-white border border-[#D6B58C]/40 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-xl transition-all group"
+                        className="rounded-2xl bg-white border border-[#D49B4B]/40 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-xl transition-all group"
                       >
                         {/* Image Preview */}
                         <div
@@ -392,7 +384,7 @@ export default function ProductsPage() {
                             setSelectedProduct(prod);
                             setModalImageIndex(0);
                           }}
-                          className="relative aspect-[4/3] w-full bg-[#00181A] overflow-hidden cursor-pointer"
+                          className="relative aspect-[4/3] w-full bg-[#12100E] overflow-hidden cursor-pointer"
                         >
                           <Image
                             src={prod.images[0]}
@@ -400,13 +392,13 @@ export default function ProductsPage() {
                             fill
                             className={`transition-transform duration-300 group-hover:scale-105 ${
                               prod.images[0].includes("Architect_Ply") || prod.images[0].includes("10-mm") || prod.images[0].includes("WA0030") || prod.images[0].includes("WA0032") || prod.images[0].includes("DSC_")
-                                ? "object-contain p-2 bg-[#001416]"
+                                ? "object-contain p-2 bg-[#100E0C]"
                                 : "object-cover"
                             }`}
                             referrerPolicy="no-referrer"
                           />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#001F22] via-transparent to-transparent opacity-60" />
-                          <span className="absolute top-2.5 left-2.5 text-[10px] font-mono font-bold text-[#003F40] bg-[#D6B58C] px-2 py-0.5 rounded shadow">
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#14110F] via-transparent to-transparent opacity-60" />
+                          <span className="absolute top-2.5 left-2.5 text-[10px] font-mono font-bold text-[#27211C] bg-[#D49B4B] px-2 py-0.5 rounded shadow">
                             {prod.categoryName}
                           </span>
                           <span className="absolute top-2.5 right-2.5 text-[9px] font-mono text-white/90 bg-black/60 backdrop-blur-xs px-2 py-0.5 rounded border border-white/10">
@@ -422,7 +414,7 @@ export default function ProductsPage() {
                           <div className="space-y-1.5">
                             <h3
                               onClick={() => setSelectedProduct(prod)}
-                              className="text-sm font-bold text-[#003F40] hover:underline cursor-pointer leading-snug"
+                              className="text-sm font-bold text-[#27211C] hover:underline cursor-pointer leading-snug"
                             >
                               {prod.name}
                             </h3>
@@ -432,13 +424,13 @@ export default function ProductsPage() {
                           </div>
 
                           {/* Action Buttons */}
-                          <div className="pt-2 border-t border-[#D6B58C]/20 flex flex-col gap-2">
+                          <div className="pt-2 border-t border-[#D49B4B]/20 flex flex-col gap-2">
                             <button
                               onClick={() => handleAddItem(prod.name)}
                               className={`w-full py-1.5 px-3 rounded-lg text-xs font-mono font-medium flex items-center justify-center gap-1.5 transition-colors border ${
                                 isAdded
                                   ? "bg-green-50 text-green-700 border-green-300"
-                                  : "bg-[#F8F5EF] text-[#003F40] border-[#D6B58C]/40 hover:bg-[#E2C7A3]/30"
+                                  : "bg-[#FAF8F5] text-[#27211C] border-[#D49B4B]/40 hover:bg-[#E6C38E]/30"
                               }`}
                             >
                               {isAdded ? (
@@ -457,7 +449,7 @@ export default function ProductsPage() {
                             <div className="flex gap-2">
                               <button
                                 onClick={() => openEnquiryModal(prod.name)}
-                                className="flex-1 py-1.5 px-2 rounded-lg bg-[#003F40] text-[#D6B58C] hover:bg-[#002F32] hover:text-[#F8F5EF] text-xs font-mono font-bold transition-colors"
+                                className="flex-1 py-1.5 px-2 rounded-lg bg-[#27211C] text-[#D49B4B] hover:bg-[#181411] hover:text-[#FAF8F5] text-xs font-mono font-bold transition-colors"
                               >
                                 Enquire Now
                               </button>
@@ -493,8 +485,8 @@ export default function ProductsPage() {
           aria-labelledby="product-modal-title"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 animate-in fade-in duration-150"
         >
-          <div className="bg-white rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl border border-[#D6B58C]/50 flex flex-col max-h-[90vh]">
-            <div className="relative aspect-[16/10] w-full bg-[#00181A]">
+          <div className="bg-white rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl border border-[#D49B4B]/50 flex flex-col max-h-[90vh]">
+            <div className="relative aspect-[16/10] w-full bg-[#12100E]">
               <Image
                 src={selectedProduct.images[modalImageIndex] || selectedProduct.images[0]}
                 alt={selectedProduct.name}
@@ -510,7 +502,7 @@ export default function ProductsPage() {
                 <X className="w-5 h-5" />
               </button>
               <div className="absolute bottom-3 left-3 flex items-center gap-2 z-10">
-                <span className="text-xs font-mono font-bold bg-[#D6B58C] text-[#003F40] px-2.5 py-1 rounded">
+                <span className="text-xs font-mono font-bold bg-[#D49B4B] text-[#27211C] px-2.5 py-1 rounded">
                   {selectedProduct.categoryName}
                 </span>
                 <span className="text-[10px] font-mono bg-black/60 text-white px-2 py-0.5 rounded">
@@ -531,8 +523,8 @@ export default function ProductsPage() {
                     onClick={() => setModalImageIndex(i)}
                     className={`relative w-12 h-12 rounded-lg overflow-hidden border shrink-0 transition-all ${
                       modalImageIndex === i
-                        ? "border-[#003F40] ring-2 ring-[#003F40] bg-black scale-105"
-                        : "border-[#D6B58C]/50 bg-black/80 opacity-70 hover:opacity-100"
+                        ? "border-[#27211C] ring-2 ring-[#27211C] bg-black scale-105"
+                        : "border-[#D49B4B]/50 bg-black/80 opacity-70 hover:opacity-100"
                     }`}
                   >
                     <Image
@@ -549,10 +541,10 @@ export default function ProductsPage() {
 
             <div className="p-6 overflow-y-auto space-y-4">
               <div>
-                <h2 id="product-modal-title" className="text-xl font-bold text-[#003F40]">
+                <h2 id="product-modal-title" className="text-xl font-bold text-[#27211C]">
                   {selectedProduct.name}
                 </h2>
-                <p className="text-xs font-mono text-[#D6B58C] uppercase tracking-wider mt-0.5">
+                <p className="text-xs font-mono text-[#D49B4B] uppercase tracking-wider mt-0.5">
                   Wholesale Enquiry Only • No Retail Surcharges
                 </p>
               </div>
@@ -562,13 +554,13 @@ export default function ProductsPage() {
               </p>
 
               <div className="space-y-2">
-                <span className="text-xs font-mono font-bold text-[#003F40] uppercase">
+                <span className="text-xs font-mono font-bold text-[#27211C] uppercase">
                   Technical Highlights
                 </span>
                 <div className="grid grid-cols-2 gap-2 text-xs text-gray-800">
                   {selectedProduct.features.map((feat, idx) => (
-                    <div key={idx} className="flex items-center gap-1.5 bg-[#F8F5EF] p-2 rounded-lg">
-                      <Check className="w-3.5 h-3.5 text-[#003F40] shrink-0" />
+                    <div key={idx} className="flex items-center gap-1.5 bg-[#FAF8F5] p-2 rounded-lg">
+                      <Check className="w-3.5 h-3.5 text-[#27211C] shrink-0" />
                       <span>{feat}</span>
                     </div>
                   ))}
@@ -581,7 +573,7 @@ export default function ProductsPage() {
                     handleAddItem(selectedProduct.name);
                     setSelectedProduct(null);
                   }}
-                  className="flex-1 py-2.5 rounded-xl bg-[#003F40] text-[#D6B58C] hover:bg-[#002F32] font-mono text-xs font-bold flex items-center justify-center gap-2"
+                  className="flex-1 py-2.5 rounded-xl bg-[#27211C] text-[#D49B4B] hover:bg-[#181411] font-mono text-xs font-bold flex items-center justify-center gap-2"
                 >
                   <PackagePlus className="w-4 h-4" />
                   <span>Add to Enquiry List</span>

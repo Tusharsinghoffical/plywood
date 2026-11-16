@@ -6,7 +6,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#002F32",
+  themeColor: "#181411",
 };
 
 export const metadata: Metadata = {
@@ -16,17 +16,25 @@ export const metadata: Metadata = {
     template: "%s | PLYDOTCOM Pune",
   },
   description:
-    "Wholesale Plywood, Hardware, Laminates, Veneers & Interior Solutions in Sus Gaon, Pune. Authorised distributor of CenturyPly, ArchidPly, Greenply & Royale Touche.",
+    "Authorised Wholesale Plywood, Hardware, Laminates, Veneers, Doors & Timber supplier in Sus Gaon, Pune. Official distributor of CenturyPly, ArchidPly, Greenply & Royale Touche. Call +91 8087962121.",
   keywords: [
     "plywood wholesale Pune",
     "plywood supplier Pune",
-    "plywood shop Pune",
-    "laminates supplier Pune",
-    "hardware supplier Pune",
-    "timber supplier Pune",
-    "interior solutions Pune",
-    "plywood Sus Gaon Pune",
+    "plywood shop Sus Gaon Pune",
     "plywood Sus Pashan Road",
+    "CenturyPly distributor Pune",
+    "ArchidPly supplier Pune",
+    "Greenply wholesale Pune",
+    "Royale Touche laminates Pune",
+    "BWP marine plywood Pune",
+    "firewall plywood Pune",
+    "calibrated plywood Pune",
+    "laminates supplier Baner Wakad",
+    "hardware supplier Hinjewadi Pune",
+    "timber supplier Pune",
+    "interior solutions Sus Gaon",
+    "carpentry contractor Pune",
+    "wholesale building materials Pune",
   ],
   authors: [{ name: "Rakesh Patil, PLYDOTCOM" }],
   creator: "PLYDOTCOM",
@@ -35,7 +43,7 @@ export const metadata: Metadata = {
     canonical: BUSINESS.canonicalUrl,
   },
   openGraph: {
-    title: "PLYDOTCOM — Wholesale Plywood & Interior Solutions",
+    title: "PLYDOTCOM — Wholesale Plywood & Interior Solutions, Pune",
     description:
       "Wholesale Plywood, Hardware, Laminates, Veneers & Interior Solutions in Sus Gaon, Pune. Authorised distributor of CenturyPly, ArchidPly, Greenply & Royale Touche.",
     url: BUSINESS.canonicalUrl,
@@ -44,23 +52,49 @@ export const metadata: Metadata = {
     locale: "en_IN",
     images: [
       {
-        url: "/assets/gallery/promotional-poster.svg",
+        url: "/assets/aistudio/file_00000000f38c82118b091ee25a335375_a48a552e.png",
         width: 1200,
         height: 630,
-        alt: "PLYDOTCOM Wholesale Plywood & Interior Solutions Pune",
+        alt: "PLYDOTCOM Wholesale Plywood & Interior Solutions Pune Logo",
+      },
+      {
+        url: "/assets/aistudio/IMG-20261102-WA0031_ffcea62b.jpg",
+        width: 1080,
+        height: 1080,
+        alt: "PLYDOTCOM Authorised Distributor CenturyPly ArchidPly Greenply Royale Touche",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "PLYDOTCOM — Wholesale Plywood & Interior Solutions",
+    title: "PLYDOTCOM — Wholesale Plywood & Interior Solutions, Pune",
     description:
       "Wholesale Plywood, Hardware, Laminates, Veneers & Interior Solutions in Sus Gaon, Pune. Authorised distributor of CenturyPly, ArchidPly, Greenply & Royale Touche.",
-    images: ["/assets/gallery/promotional-poster.svg"],
+    images: ["/assets/aistudio/file_00000000f38c82118b091ee25a335375_a48a552e.png"],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  other: {
+    "geo.region": "IN-MH",
+    "geo.placename": "Sus Gaon, Pune, Maharashtra, India",
+    "geo.position": "18.5529;73.7547",
+    ICBM: "18.5529, 73.7547",
+    "business:contact_data:street_address": "No. 48/11/2, Shop No. 1/2 Tapkir Wasti, Near Shetty Garage, Sus-Pashan Road, Sus Gaon",
+    "business:contact_data:locality": "Pune",
+    "business:contact_data:region": "Maharashtra",
+    "business:contact_data:postal_code": "411021",
+    "business:contact_data:country_name": "India",
+    "business:contact_data:email": BUSINESS.email,
+    "business:contact_data:phone_number": "+918087962121",
   },
 };
 
@@ -69,39 +103,137 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // LocalBusiness Structured Data JSON-LD (Section 10)
+  // Enhanced GEO & AEO Structured Data Graph (Schema.org)
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "HomeAndConstructionBusiness",
-    name: BUSINESS.name,
-    legalName: "PLYDOTCOM Wholesale Plywood & Interior Solutions",
-    description:
-      "Wholesale Plywood, Laminates, Hardware, Doors, Timber and Complete Interior Solutions in Sus Gaon, Pune.",
-    url: BUSINESS.canonicalUrl,
-    telephone: "+918087962121",
-    email: BUSINESS.email,
-    founder: {
-      "@type": "Person",
-      name: BUSINESS.founder.name,
-      jobTitle: BUSINESS.founder.designation,
-    },
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "No. 48/11/2, Shop No. 1/2 Tapkir Wasti, Near Shetty Garage, Sus-Pashan Road, Sus Gaon",
-      addressLocality: "Pune",
-      postalCode: "411021",
-      addressRegion: "Maharashtra",
-      addressCountry: "IN",
-    },
-    brand: BUSINESS.brands.map((b) => ({
-      "@type": "Brand",
-      name: b.name,
-    })),
+    "@graph": [
+      {
+        "@type": ["HomeAndConstructionBusiness", "WholesaleStore"],
+        "@id": `${BUSINESS.canonicalUrl}/#business`,
+        name: BUSINESS.name,
+        legalName: "PLYDOTCOM Wholesale Plywood & Interior Solutions",
+        alternateName: [
+          "PLYDOTCOM Pune",
+          "Ply Dot Com",
+          "प्लाय डॉट कॉम",
+          "दर्जेदार प्लायवूड म्हणजे प्लाय डॉट कॉम",
+        ],
+        description:
+          "Wholesale Plywood, Laminates, Hardware, Doors, Timber, BTC Wood and Complete Interior Solutions in Sus Gaon, Pune. Authorised distributor for CenturyPly, ArchidPly, Greenply, and Royale Touche.",
+        url: BUSINESS.canonicalUrl,
+        logo: `${BUSINESS.canonicalUrl}/assets/aistudio/file_00000000f38c82118b091ee25a335375_a48a552e.png`,
+        image: [
+          `${BUSINESS.canonicalUrl}/assets/aistudio/file_00000000f38c82118b091ee25a335375_a48a552e.png`,
+          `${BUSINESS.canonicalUrl}/assets/aistudio/IMG-20261102-WA0031_ffcea62b.jpg`,
+          `${BUSINESS.canonicalUrl}/assets/aistudio/IMG-20261102-WA0032_080ab9b1.jpg`,
+          `${BUSINESS.canonicalUrl}/assets/aistudio/IMG-20261102-WA0030_a5d5e7ac.jpg`,
+        ],
+        telephone: "+918087962121",
+        email: BUSINESS.email,
+        priceRange: "₹₹ - Wholesale Trade Rates",
+        currenciesAccepted: "INR",
+        paymentAccepted: "Cash, UPI, NEFT, RTGS, Net Banking, Cheque",
+        founder: {
+          "@type": "Person",
+          name: BUSINESS.founder.name,
+          jobTitle: BUSINESS.founder.designation,
+        },
+        address: {
+          "@type": "PostalAddress",
+          streetAddress:
+            "No. 48/11/2, Shop No. 1/2 Tapkir Wasti, Near Shetty Garage, Sus-Pashan Road, Sus Gaon",
+          addressLocality: "Pune",
+          postalCode: "411021",
+          addressRegion: "Maharashtra",
+          addressCountry: "IN",
+        },
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: 18.5529,
+          longitude: 73.7547,
+        },
+        hasMap: "https://maps.google.com/?q=18.5529,73.7547",
+        openingHoursSpecification: [
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+            ],
+            opens: "09:00",
+            closes: "20:30",
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: "Sunday",
+            opens: "10:00",
+            closes: "18:00",
+          },
+        ],
+        areaServed: [
+          { "@type": "AdministrativeArea", name: "Sus Gaon, Pune" },
+          { "@type": "AdministrativeArea", name: "Pashan, Pune" },
+          { "@type": "AdministrativeArea", name: "Baner, Pune" },
+          { "@type": "AdministrativeArea", name: "Wakad, Pimpri-Chinchwad" },
+          { "@type": "AdministrativeArea", name: "Hinjewadi, Pune" },
+          { "@type": "AdministrativeArea", name: "Aundh, Pune" },
+          { "@type": "AdministrativeArea", name: "Kothrud, Pune" },
+          { "@type": "AdministrativeArea", name: "Bavdhan, Pune" },
+          { "@type": "AdministrativeArea", name: "Pune District, Maharashtra" },
+        ],
+        brand: BUSINESS.brands.map((b) => ({
+          "@type": "Brand",
+          name: b.name,
+        })),
+        contactPoint: [
+          {
+            "@type": "ContactPoint",
+            telephone: "+91-8087962121",
+            contactType: "sales",
+            areaServed: "IN",
+            availableLanguage: ["English", "Hindi", "Marathi"],
+          },
+          {
+            "@type": "ContactPoint",
+            telephone: "+91-8805621111",
+            contactType: "customer service",
+            areaServed: "IN",
+            availableLanguage: ["English", "Hindi", "Marathi"],
+          },
+        ],
+        knowsAbout: [
+          "BWP Marine Plywood IS:710",
+          "MR Commercial Plywood IS:303",
+          "Firewall Fire Retardant Technology",
+          "ViroKill Anti-Viral Technology",
+          "Calibrated Plywood & Block Boards",
+          "Decorative Laminates & Veneers",
+          "Architectural Hardware & Hinges",
+          "Timber & BTC Wood",
+          "Turnkey Interior Carpentry Solutions",
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${BUSINESS.canonicalUrl}/#website`,
+        url: BUSINESS.canonicalUrl,
+        name: "PLYDOTCOM",
+        description:
+          "Wholesale Plywood & Interior Solutions in Sus Gaon, Pune.",
+        publisher: {
+          "@id": `${BUSINESS.canonicalUrl}/#business`,
+        },
+      },
+    ],
   };
 
   return (
     <html lang="en" className="scroll-smooth">
-      <body className="antialiased bg-[#F8F5EF] text-[#1E2525]" suppressHydrationWarning>
+      <body className="antialiased bg-[#FAF8F5] text-[#181411]" suppressHydrationWarning>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

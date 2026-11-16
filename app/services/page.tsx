@@ -25,13 +25,36 @@ export default function ServicesPage() {
   };
 
   const getServiceIcon = (id: string) => {
-    if (id === "carpentry") return <Hammer className="w-6 h-6 text-[#D6B58C]" />;
-    if (id === "architectural-design") return <Compass className="w-6 h-6 text-[#D6B58C]" />;
-    return <Building className="w-6 h-6 text-[#D6B58C]" />;
+    if (id === "carpentry") return <Hammer className="w-6 h-6 text-[#D49B4B]" />;
+    if (id === "architectural-design") return <Compass className="w-6 h-6 text-[#D49B4B]" />;
+    return <Building className="w-6 h-6 text-[#D49B4B]" />;
+  };
+
+  const servicesJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: BUSINESS.canonicalUrl,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Carpentry & Interior Services",
+        item: `${BUSINESS.canonicalUrl}/services`,
+      },
+    ],
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F5EF] text-[#1E2525] flex flex-col font-sans selection:bg-[#D6B58C] selection:text-[#003F40]">
+    <div className="min-h-screen bg-[#FAF8F5] text-[#181411] flex flex-col font-sans selection:bg-[#D49B4B] selection:text-[#27211C]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesJsonLd) }}
+      />
       <Navbar
         currentLocale={currentLocale}
         onLocaleChange={setCurrentLocale}
@@ -40,7 +63,7 @@ export default function ServicesPage() {
 
       <main className="flex-1">
         {/* Header with Blueprint Grid motif */}
-        <section className="bg-[#002F32] text-[#F8F5EF] py-14 lg:py-20 border-b border-[#D6B58C]/25 relative overflow-hidden">
+        <section className="bg-[#181411] text-[#FAF8F5] py-14 lg:py-20 border-b border-[#D49B4B]/25 relative overflow-hidden">
           {/* Blueprint Grid background (Motif 4) */}
           <div
             className="absolute inset-0 opacity-10 pointer-events-none"
@@ -53,7 +76,7 @@ export default function ServicesPage() {
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 relative z-10">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <span className="text-xs font-mono font-bold tracking-widest text-[#D6B58C] uppercase bg-[#003F40] px-3 py-1 rounded-full border border-[#D6B58C]/30 self-start">
+              <span className="text-xs font-mono font-bold tracking-widest text-[#D49B4B] uppercase bg-[#27211C] px-3 py-1 rounded-full border border-[#D49B4B]/30 self-start">
                 CRAFTSMANSHIP &amp; SPATIAL PLANNING
               </span>
               <PlydotcomWatermark variant="hero-badge" />
@@ -61,7 +84,7 @@ export default function ServicesPage() {
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black text-white leading-tight">
               Woodworking &amp; Interior Services
             </h1>
-            <p className="text-sm sm:text-base text-[#E2C7A3] max-w-2xl leading-relaxed">
+            <p className="text-sm sm:text-base text-[#E6C38E] max-w-2xl leading-relaxed">
               Bridging direct wholesale plywood supply with on-site carpentry precision, architectural layout drawings, and complete residential &amp; commercial interior coordination in Pune.
             </p>
           </div>
@@ -75,25 +98,25 @@ export default function ServicesPage() {
             <div
               key={srv.id}
               id={srv.id}
-              className="p-8 sm:p-10 rounded-3xl bg-white border border-[#D6B58C]/40 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative overflow-hidden"
+              className="p-8 sm:p-10 rounded-3xl bg-white border border-[#D49B4B]/40 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative overflow-hidden"
             >
               {/* Left Column: Visual representation */}
               <div className={`lg:col-span-5 ${idx % 2 === 1 ? "lg:order-2" : ""}`}>
-                <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-[#002F32] border border-[#D6B58C]/40 shadow-md">
+                <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-[#181411] border border-[#D49B4B]/40 shadow-md">
                   <Image
                     src={srv.heroImage}
                     alt={srv.title}
                     fill
                     className={
                       srv.heroImage.includes("DSC_") || srv.heroImage.includes("WA0030")
-                        ? "object-contain p-2 bg-[#00181A]"
+                        ? "object-contain p-2 bg-[#12100E]"
                         : "object-cover"
                     }
                     referrerPolicy="no-referrer"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#001F22] via-transparent to-transparent opacity-60" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#14110F] via-transparent to-transparent opacity-60" />
                   <PlydotcomWatermark variant="stamp" position="bottom-right" className="m-2" />
-                  <div className="absolute top-4 left-4 p-2.5 rounded-xl bg-[#002F32]/90 border border-[#D6B58C]/40">
+                  <div className="absolute top-4 left-4 p-2.5 rounded-xl bg-[#181411]/90 border border-[#D49B4B]/40">
                     {getServiceIcon(srv.id)}
                   </div>
                 </div>
@@ -102,13 +125,13 @@ export default function ServicesPage() {
               {/* Right Column: Description, Scope & Deliverables */}
               <div className={`lg:col-span-7 space-y-5 ${idx % 2 === 1 ? "lg:order-1" : ""}`}>
                 <div className="space-y-1">
-                  <span className="text-xs font-mono font-bold text-[#003F40] uppercase tracking-wider">
+                  <span className="text-xs font-mono font-bold text-[#27211C] uppercase tracking-wider">
                     SERVICE 0{idx + 1} • PUNE
                   </span>
-                  <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#003F40]">
+                  <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#27211C]">
                     {srv.title}
                   </h2>
-                  <p className="text-xs font-mono text-[#D6B58C] font-semibold">
+                  <p className="text-xs font-mono text-[#D49B4B] font-semibold">
                     {srv.subtitle}
                   </p>
                 </div>
@@ -119,13 +142,13 @@ export default function ServicesPage() {
 
                 {/* Scope Points */}
                 <div className="space-y-2">
-                  <h3 className="text-xs font-mono font-bold text-[#003F40] uppercase">
+                  <h3 className="text-xs font-mono font-bold text-[#27211C] uppercase">
                     Core Capabilities:
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-gray-700">
                     {srv.scopePoints.map((pt, i) => (
                       <div key={i} className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#003F40] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#27211C] shrink-0 mt-0.5" />
                         <span>{pt}</span>
                       </div>
                     ))}
@@ -133,14 +156,14 @@ export default function ServicesPage() {
                 </div>
 
                 {/* Deliverables */}
-                <div className="p-3.5 rounded-xl bg-[#F8F5EF] border border-[#D6B58C]/30 space-y-1.5">
-                  <span className="text-[11px] font-mono font-bold text-[#003F40] uppercase">
+                <div className="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#D49B4B]/30 space-y-1.5">
+                  <span className="text-[11px] font-mono font-bold text-[#27211C] uppercase">
                     Key Deliverables:
                   </span>
                   <ul className="text-xs text-gray-700 space-y-1">
                     {srv.deliverables.map((del, i) => (
                       <li key={i} className="flex items-center gap-1.5">
-                        <span className="text-[#D6B58C] font-bold">›</span>
+                        <span className="text-[#D49B4B] font-bold">›</span>
                         <span>{del}</span>
                       </li>
                     ))}
@@ -151,7 +174,7 @@ export default function ServicesPage() {
                 <div className="pt-2 flex flex-wrap gap-3">
                   <button
                     onClick={() => openEnquiry(srv.enquiryPrefill)}
-                    className="px-6 py-2.5 rounded-xl bg-[#003F40] text-[#D6B58C] hover:bg-[#002F32] hover:text-[#F8F5EF] font-bold text-xs font-mono transition-colors shadow-md"
+                    className="px-6 py-2.5 rounded-xl bg-[#27211C] text-[#D49B4B] hover:bg-[#181411] hover:text-[#FAF8F5] font-bold text-xs font-mono transition-colors shadow-md"
                   >
                     Enquire {srv.enquiryPrefill}
                   </button>
@@ -175,24 +198,24 @@ export default function ServicesPage() {
 
         {/* AI High-Thinking Advisor Callout */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-          <div className="p-6 sm:p-8 rounded-3xl bg-[#002F32] border border-[#D6B58C]/40 text-[#F8F5EF] flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="p-6 sm:p-8 rounded-3xl bg-[#181411] border border-[#D49B4B]/40 text-[#FAF8F5] flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="space-y-2 max-w-xl">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-[#D6B58C]" />
-                <span className="text-xs font-mono font-bold text-[#D6B58C] uppercase tracking-wider">
+                <Sparkles className="w-5 h-5 text-[#D49B4B]" />
+                <span className="text-xs font-mono font-bold text-[#D49B4B] uppercase tracking-wider">
                   AI Architectural Advisor
                 </span>
               </div>
               <h3 className="text-lg font-bold text-white">
                 Need Complex Sheet Estimation or Plywood Grade Calculations?
               </h3>
-              <p className="text-xs text-[#E2C7A3] leading-relaxed">
+              <p className="text-xs text-[#E6C38E] leading-relaxed">
                 Open our PLYDOTCOM Assistant and toggle the AI Advisor to get instant structural wood recommendations and sheet count approximations.
               </p>
             </div>
             <button
               onClick={() => setActivePanel("chat")}
-              className="px-6 py-3 rounded-xl bg-[#D6B58C] text-[#003F40] font-bold text-xs font-mono hover:bg-[#E2C7A3] transition-colors shrink-0"
+              className="px-6 py-3 rounded-xl bg-[#D49B4B] text-[#27211C] font-bold text-xs font-mono hover:bg-[#E6C38E] transition-colors shrink-0"
             >
               Open Assistant
             </button>

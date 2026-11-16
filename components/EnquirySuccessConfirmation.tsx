@@ -25,7 +25,7 @@ export default function EnquirySuccessConfirmation({
   const isDark = theme === "dark";
 
   return (
-    <div className={`space-y-6 text-center py-6 px-4 animate-success-pop ${isDark ? "text-white" : "text-[#1E2525]"}`}>
+    <div className={`space-y-6 text-center py-6 px-4 animate-success-pop ${isDark ? "text-white" : "text-[#181411]"}`}>
       {/* Animated Lottie-style SVG Checkmark */}
       <div className="relative w-20 h-20 mx-auto flex items-center justify-center">
         {/* Pulsing ring background */}
@@ -47,7 +47,7 @@ export default function EnquirySuccessConfirmation({
             cx="28"
             cy="28"
             r="26"
-            className={`${isDark ? "stroke-[#D6B58C]/40" : "stroke-[#128C7E]/20"}`}
+            className={`${isDark ? "stroke-[#D49B4B]/40" : "stroke-[#128C7E]/20"}`}
             strokeWidth="3"
           />
           {/* Animated active circle */}
@@ -70,20 +70,20 @@ export default function EnquirySuccessConfirmation({
         </svg>
 
         {/* Decorative sparkles */}
-        <div className="absolute -top-1 -right-1 text-[#D6B58C] animate-pulse">
+        <div className="absolute -top-1 -right-1 text-[#D49B4B] animate-pulse">
           <Sparkles className="w-5 h-5 fill-current" />
         </div>
       </div>
 
       {/* Main Headline */}
       <div className="space-y-1.5">
-        <span className="text-[11px] font-mono font-bold tracking-widest text-[#D6B58C] bg-[#003F40] px-3 py-0.5 rounded-full uppercase inline-block">
+        <span className="text-[11px] font-mono font-bold tracking-widest text-[#D49B4B] bg-[#27211C] px-3 py-0.5 rounded-full uppercase inline-block">
           QUOTATION DISPATCH READY
         </span>
-        <h4 className={`text-xl sm:text-2xl font-serif font-black ${isDark ? "text-white" : "text-[#003F40]"}`}>
+        <h4 className={`text-xl sm:text-2xl font-serif font-black ${isDark ? "text-white" : "text-[#27211C]"}`}>
           Enquiry Successfully Prepared!
         </h4>
-        <p className={`text-xs sm:text-sm leading-relaxed max-w-md mx-auto ${isDark ? "text-[#E2C7A3]" : "text-gray-700"}`}>
+        <p className={`text-xs sm:text-sm leading-relaxed max-w-md mx-auto ${isDark ? "text-[#E6C38E]" : "text-gray-700"}`}>
           Your material specification has been structured for direct review by our Sus Gaon trade counter.
         </p>
       </div>
@@ -93,11 +93,11 @@ export default function EnquirySuccessConfirmation({
         <div
           className={`p-3.5 rounded-2xl max-w-md mx-auto text-left text-xs font-mono space-y-1.5 border ${
             isDark
-              ? "bg-[#00181A] border-[#D6B58C]/30 text-gray-300"
-              : "bg-[#F8F5EF] border-[#D6B58C]/40 text-gray-800"
+              ? "bg-[#12100E] border-[#D49B4B]/30 text-gray-300"
+              : "bg-[#FAF8F5] border-[#D49B4B]/40 text-gray-800"
           }`}
         >
-          <div className="flex items-center justify-between border-b pb-1 border-current/10 text-[10px] uppercase font-bold text-[#D6B58C]">
+          <div className="flex items-center justify-between border-b pb-1 border-current/10 text-[10px] uppercase font-bold text-[#D49B4B]">
             <span>Enquiry Overview</span>
             <span className="flex items-center gap-1 text-[#128C7E]">
               <ShieldCheck className="w-3 h-3" />
@@ -134,8 +134,8 @@ export default function EnquirySuccessConfirmation({
           </a>
         ) : null}
 
-        <p className={`text-[11px] font-mono flex items-center justify-center gap-1.5 ${isDark ? "text-[#E2C7A3]/70" : "text-gray-500"}`}>
-          <Clock className="w-3.5 h-3.5 text-[#D6B58C]" />
+        <p className={`text-[11px] font-mono flex items-center justify-center gap-1.5 ${isDark ? "text-[#E6C38E]/70" : "text-gray-500"}`}>
+          <Clock className="w-3.5 h-3.5 text-[#D49B4B]" />
           <span>Sus Gaon depot typical response: 15–30 mins during trade hours</span>
         </p>
       </div>
@@ -146,8 +146,8 @@ export default function EnquirySuccessConfirmation({
           onClick={onReset}
           className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-mono font-bold transition-colors border ${
             isDark
-              ? "bg-[#003F40] text-[#D6B58C] border-[#D6B58C]/40 hover:bg-[#001F22]"
-              : "bg-white text-[#003F40] border-[#003F40]/30 hover:bg-[#F8F5EF]"
+              ? "bg-[#27211C] text-[#D49B4B] border-[#D49B4B]/40 hover:bg-[#14110F]"
+              : "bg-white text-[#27211C] border-[#27211C]/30 hover:bg-[#FAF8F5]"
           }`}
         >
           <RotateCcw className="w-3.5 h-3.5" />
@@ -157,7 +157,7 @@ export default function EnquirySuccessConfirmation({
         {onClose && (
           <button
             onClick={onClose}
-            className="px-5 py-2.5 rounded-xl bg-[#D6B58C] text-[#003F40] text-xs font-bold font-mono hover:bg-[#E2C7A3] transition-colors"
+            className="px-5 py-2.5 rounded-xl bg-[#D49B4B] text-[#27211C] text-xs font-bold font-mono hover:bg-[#E6C38E] transition-colors"
           >
             Done
           </button>
