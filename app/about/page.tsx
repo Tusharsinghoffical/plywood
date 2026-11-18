@@ -358,10 +358,10 @@ export default function AboutPage() {
 
               {/* Card 3: Official Luxury Visiting Card */}
               <div className="rounded-2xl bg-[#181411] border border-[#D49B4B]/30 overflow-hidden shadow-lg flex flex-col">
-                <div className="relative aspect-[4/5] w-full bg-[#14110F]">
+                <div className="relative aspect-[16/9] w-full bg-[#14110F] my-auto">
                   <Image
-                    src="/assets/aistudio/Screenshot_20261112-182111_ee894086.jpg"
-                    alt="Official Trade Desk Visiting Card & Distributor Credentials"
+                    src="/assets/aistudio/IMG-20261116-WA0098_2023a1bc.jpg"
+                    alt="Official Trade Desk Business Card — Rakesh Desale Patil, PLYDOTCOM"
                     fill
                     className="object-contain p-2"
                     referrerPolicy="no-referrer"
@@ -369,8 +369,8 @@ export default function AboutPage() {
                   <PlydotcomWatermark variant="stamp" position="bottom-right" className="m-2" />
                 </div>
                 <div className="p-4 space-y-1">
-                  <h3 className="text-sm font-bold text-white">Trade Desk Credentials</h3>
-                  <p className="text-xs text-[#E6C38E]">Official visiting card verifying founder details, email, website, and authorized brand associations.</p>
+                  <h3 className="text-sm font-bold text-white">Trade Desk Business Card</h3>
+                  <p className="text-xs text-[#E6C38E]">Official digital business card verifying Founder Rakesh Desale Patil, Susgaon depot address, and direct WhatsApp QR.</p>
                 </div>
               </div>
             </div>

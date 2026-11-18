@@ -97,8 +97,36 @@ export default function BrandsPage() {
 
         <LayerDivider />
 
+        {/* Official Distributor Network Banner */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+          <div className="rounded-3xl overflow-hidden border-2 border-[#D49B4B]/40 bg-[#14110F] shadow-xl">
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
+              <div className="lg:col-span-7 relative aspect-[5/3] w-full bg-[#100E0C]">
+                <Image
+                  src="/assets/aistudio/IMG-20261116-WA0097_0e21773d.jpg"
+                  alt="PLYDOTCOM Official Authorised Distributor Banner — CenturyPly, ArchidPly, Greenply, Royale Touche, Luminass Ply & Recold Ply"
+                  fill
+                  className="object-contain p-2"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
+              <div className="lg:col-span-5 p-6 sm:p-8 space-y-3 text-white">
+                <span className="text-[11px] font-mono font-bold text-[#D49B4B] uppercase bg-[#27211C] px-3 py-1 rounded-full border border-[#D49B4B]/30">
+                  VERIFIED BRAND NETWORK
+                </span>
+                <h2 className="text-xl sm:text-2xl font-serif font-bold text-white">
+                  Factory-Direct Wholesale Across Leading Timber &amp; Laminate Brands
+                </h2>
+                <p className="text-xs sm:text-sm text-[#E6C38E] leading-relaxed">
+                  Direct distribution across CenturyPly, ArchidPly, Greenply, Royale Touche, Luminass Ply, and Recold Ply — backed by manufacturer warranties and Sus Gaon depot dispatch.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* 4 Main Brand Summary Cards */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
           {BRANDS.map((brand) => (
             <div
               key={brand.id}
