@@ -243,18 +243,18 @@ export default function ContactPage() {
 
       <main className="flex-1 overflow-x-clip">
         {/* Header */}
-        <section className="bg-[#181411] text-[#FAF8F5] py-14 lg:py-20 border-b border-[#D49B4B]/25">
+        <section className="bg-gradient-to-b from-[#F4EEE5] to-[#FAF8F5] text-[#27211C] py-14 lg:py-20 border-b border-[#D49B4B]/30">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <span className="text-xs font-mono font-bold tracking-widest text-[#D49B4B] uppercase bg-[#27211C] px-3 py-1 rounded-full border border-[#D49B4B]/30 self-start">
+              <span className="text-xs font-mono font-bold tracking-widest text-[#8C5E30] uppercase bg-white px-3 py-1 rounded-full border border-[#D49B4B]/35 shadow-xs self-start">
                 TRADE INQUIRIES &amp; DEPOT VISIT
               </span>
               <PlydotcomWatermark variant="hero-badge" />
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black text-white leading-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black text-[#27211C] leading-tight">
               Contact PLYDOTCOM
             </h1>
-            <p className="text-sm sm:text-base text-[#E6C38E] max-w-2xl leading-relaxed">
+            <p className="text-sm sm:text-base text-gray-700 max-w-2xl leading-relaxed">
               Connect directly with our wholesale trade desk in Sus Gaon, Pune. Enquire via WhatsApp, phone call, or submit the quotation form below.
             </p>
           </div>
@@ -279,7 +279,7 @@ export default function ContactPage() {
                 </p>
 
                 {/* Depot Real Storefront Photo */}
-                <div className="rounded-2xl overflow-hidden border border-[#D49B4B]/40 shadow-md bg-[#100E0C]">
+                <div className="rounded-2xl overflow-hidden border border-[#D49B4B]/40 shadow-md bg-[#FAF8F5]">
                   <div className="relative aspect-[2/1] w-full">
                     <Image
                       src="/assets/aistudio/IMG-20261102-WA0034_68b39730.jpg"
@@ -291,9 +291,9 @@ export default function ContactPage() {
                     />
                     <PlydotcomWatermark variant="watermark" size="md" position="bottom-right" className="m-2" />
                   </div>
-                  <div className="px-3.5 py-2 bg-[#181411] border-t border-[#D49B4B]/30 text-[11px] font-mono text-[#D49B4B] flex items-center justify-between">
+                  <div className="px-3.5 py-2 bg-[#F4EEE5] border-t border-[#D49B4B]/30 text-[11px] font-mono text-[#8C5E30] flex items-center justify-between">
                     <span>Depot Entrance • Sus Gaon</span>
-                    <span className="text-white font-bold">Pune - 411021</span>
+                    <span className="text-[#27211C] font-bold">Pune - 411021</span>
                   </div>
                 </div>
               </div>
@@ -392,16 +392,16 @@ export default function ContactPage() {
               </div>
 
               {/* Official Trade Visiting Card */}
-              <div className="p-4 rounded-2xl bg-[#181411] border border-[#D49B4B]/40 text-white space-y-3">
+              <div className="p-4 rounded-2xl bg-white border border-[#D49B4B]/40 text-[#27211C] shadow-sm space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-mono font-bold text-[#D49B4B] uppercase tracking-wider">
+                  <span className="text-[11px] font-mono font-bold text-[#8C5E30] uppercase tracking-wider">
                     OFFICIAL TRADE VISITING CARD
                   </span>
-                  <span className="text-[10px] font-mono bg-[#27211C] px-2 py-0.5 rounded text-gray-300">
+                  <span className="text-[10px] font-mono bg-[#F4EEE5] border border-[#D49B4B]/30 px-2 py-0.5 rounded text-[#27211C] font-semibold">
                     DIRECT CONTACT
                   </span>
                 </div>
-                <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#14110F] border border-[#D49B4B]/30">
+                <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#FAF8F5] border border-[#D49B4B]/30">
                   <Image
                     src="/assets/aistudio/IMG-20261102-WA0028_86c50157.jpg"
                     alt="PLYDOTCOM Founder Rakesh Patil Official Trade Visiting Card"
@@ -410,7 +410,7 @@ export default function ContactPage() {
                     referrerPolicy="no-referrer"
                   />
                 </div>
-                <p className="text-[11px] text-[#E6C38E] leading-relaxed">
+                <p className="text-[11px] text-gray-600 leading-relaxed">
                   Founder Rakesh Patil • Tapkir Wasti, Sus Gaon, Pune. Save or screenshot for direct trade dispatch.
                 </p>
               </div>

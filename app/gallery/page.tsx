@@ -96,18 +96,18 @@ export default function GalleryPage() {
 
       <main className="flex-1 overflow-x-clip">
         {/* Header */}
-        <section className="bg-[#181411] text-[#FAF8F5] py-14 lg:py-20 border-b border-[#D49B4B]/25">
+        <section className="bg-gradient-to-b from-[#F4EEE5] to-[#FAF8F5] text-[#27211C] py-14 lg:py-20 border-b border-[#D49B4B]/30">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <span className="text-xs font-mono font-bold tracking-widest text-[#D49B4B] uppercase bg-[#27211C] px-3 py-1 rounded-full border border-[#D49B4B]/30 self-start">
+              <span className="text-xs font-mono font-bold tracking-widest text-[#8C5E30] uppercase bg-white px-3 py-1 rounded-full border border-[#D49B4B]/35 shadow-xs self-start">
                 VISUAL REPOSITORY
               </span>
               <PlydotcomWatermark variant="hero-badge" />
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black text-white leading-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black text-[#27211C] leading-tight">
               Showroom, Products &amp; Creatives Gallery
             </h1>
-            <p className="text-sm sm:text-base text-[#E6C38E] max-w-2xl leading-relaxed">
+            <p className="text-sm sm:text-base text-gray-700 max-w-2xl leading-relaxed">
               Explore our Sus Gaon trade counter, official promotional posters, plywood core specimens, brand partnerships, and architectural joinery materials.
             </p>
           </div>
@@ -170,7 +170,7 @@ export default function GalleryPage() {
                   className="break-inside-avoid group rounded-2xl bg-white border border-[#D49B4B]/40 shadow-sm overflow-hidden flex flex-col cursor-pointer hover:shadow-2xl hover:border-[#27211C] transition-all transform hover:-translate-y-1"
                 >
                   {/* Media Container sized strictly to native orientation */}
-                  <div className={`relative ${aspectClass} w-full bg-[#14110F] overflow-hidden`}>
+                  <div className={`relative ${aspectClass} w-full bg-[#FAF8F5] overflow-hidden`}>
                     <Image
                       src={item.image}
                       alt={item.title}
@@ -180,7 +180,7 @@ export default function GalleryPage() {
                       }`}
                       referrerPolicy="no-referrer"
                     />
-                    <div className="absolute inset-0 bg-[#181411]/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <div className="absolute inset-0 bg-[#27211C]/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                       <span className="p-3 rounded-full bg-[#D49B4B] text-[#27211C] shadow-lg transform scale-90 group-hover:scale-100 transition-transform">
                         <Eye className="w-5 h-5" />
                       </span>
@@ -191,7 +191,7 @@ export default function GalleryPage() {
                       <span className="text-[10px] font-mono font-bold text-[#27211C] bg-[#D49B4B] px-2 py-0.5 rounded shadow-sm">
                         {item.category}
                       </span>
-                      <span className="text-[9px] font-mono font-medium text-white/90 bg-black/60 backdrop-blur-xs px-2 py-0.5 rounded border border-white/20">
+                      <span className="text-[9px] font-mono font-medium text-[#27211C] bg-white/90 backdrop-blur-xs px-2 py-0.5 rounded border border-[#D49B4B]/30 shadow-xs">
                         {item.orientationLabel || item.aspect}
                       </span>
                     </div>

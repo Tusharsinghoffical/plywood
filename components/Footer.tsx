@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Phone, Mail, MapPin, ExternalLink, MessageSquare, ArrowUpRight } from "lucide-react";
+import { Phone, Mail, MapPin, ExternalLink, ArrowUpRight } from "lucide-react";
 import { BUSINESS } from "@/data/business";
 import { PRODUCT_CATEGORIES } from "@/data/products";
 import LayerDivider from "./LayerDivider";
@@ -12,11 +12,11 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="w-full bg-[#14110F] text-[#FAF8F5] border-t border-[#D49B4B]/25 relative">
+    <footer className="w-full bg-[#181411] text-[#FAF8F5] border-t border-[#D49B4B]/30 relative">
       <LayerDivider />
 
       {/* Main Footer Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-24 md:pb-28">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-32 md:pb-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-8">
           {/* Col 1: Business Identity & Founder */}
           <div className="lg:col-span-2 space-y-4">
@@ -25,32 +25,35 @@ export default function Footer() {
                 src="/assets/aistudio/file_00000000f38c82118b091ee25a335375_a48a552e.png"
                 alt="PLYDOTCOM Wholesale Plywood Logo"
                 fill
-                className="object-contain object-left drop-shadow-md"
+                className="object-contain object-left"
                 referrerPolicy="no-referrer"
               />
             </div>
-            <p className="text-sm text-[#E6C38E]/90 leading-relaxed max-w-md">
+            <p className="text-sm text-[#CFC5B9] leading-relaxed max-w-md">
               {BUSINESS.tagline}. Based in Sus Gaon, Pune, PLYDOTCOM is your single destination for wholesale commercial &amp; marine grade plywood, decorative laminates, architectural hardware, doors and complete interior woodworking solutions.
             </p>
             <div className="pt-2 text-xs font-mono text-[#D49B4B]">
               <span>Founder: </span>
-              <strong className="text-white font-semibold">{BUSINESS.founder.name}</strong> ({BUSINESS.founder.designation})
+              <strong className="text-[#FAF8F5] font-bold">{BUSINESS.founder.name}</strong> ({BUSINESS.founder.designation})
             </div>
             <div className="flex flex-wrap gap-2 pt-1">
               {BUSINESS.brands.map((b) => (
                 <span
                   key={b.id}
-                  className="px-2.5 py-1 rounded bg-[#27211C] border border-[#D49B4B]/25 text-[11px] font-mono text-[#E6C38E]"
+                  className="px-2.5 py-1 rounded bg-[#231D18] border border-[#D49B4B]/30 text-[11px] font-mono text-[#ECE5DC] font-medium"
                 >
                   {b.name}
                 </span>
               ))}
+              <span className="px-2.5 py-1 rounded bg-[#231D18] border border-[#D49B4B]/30 text-[11px] font-mono text-[#ECE5DC] font-medium">
+                Recold Ply
+              </span>
             </div>
           </div>
 
           {/* Col 2: Quick Links */}
           <div className="space-y-3">
-            <h3 className="text-xs font-mono font-bold tracking-widest text-[#D49B4B] uppercase">
+            <h3 className="text-xs font-mono font-bold tracking-widest text-[#E6C38E] uppercase">
               Quick Navigation
             </h3>
             <ul className="space-y-2 text-sm">
@@ -66,9 +69,9 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-gray-300 hover:text-[#D49B4B] transition-colors flex items-center gap-1 group"
+                    className="text-[#D8CEC2] hover:text-[#E6C38E] hover:underline transition-colors flex items-center gap-1 group"
                   >
-                    <span className="text-xs text-[#D49B4B]/60 group-hover:text-[#D49B4B]">›</span>
+                    <span className="text-xs text-[#D49B4B] group-hover:text-[#E6C38E]">›</span>
                     <span>{link.label}</span>
                   </Link>
                 </li>
@@ -78,7 +81,7 @@ export default function Footer() {
 
           {/* Col 3: Product Categories */}
           <div className="space-y-3">
-            <h3 className="text-xs font-mono font-bold tracking-widest text-[#D49B4B] uppercase">
+            <h3 className="text-xs font-mono font-bold tracking-widest text-[#E6C38E] uppercase">
               Materials
             </h3>
             <ul className="space-y-2 text-sm">
@@ -86,15 +89,15 @@ export default function Footer() {
                 <li key={cat.id}>
                   <Link
                     href={`/products?category=${cat.slug}`}
-                    className="text-gray-300 hover:text-[#D49B4B] transition-colors flex items-center gap-1 group"
+                    className="text-[#D8CEC2] hover:text-[#E6C38E] hover:underline transition-colors flex items-center gap-1 group"
                   >
-                    <span className="text-xs text-[#D49B4B]/60 group-hover:text-[#D49B4B]">›</span>
+                    <span className="text-xs text-[#D49B4B] group-hover:text-[#E6C38E]">›</span>
                     <span className="truncate">{cat.name}</span>
                   </Link>
                 </li>
               ))}
               <li>
-                <Link href="/products" className="text-xs font-mono text-[#D49B4B] hover:underline font-semibold flex items-center gap-1">
+                <Link href="/products" className="text-xs font-mono text-[#E6C38E] hover:text-[#FAF8F5] hover:underline font-bold flex items-center gap-1">
                   <span>View All Categories</span>
                   <ArrowUpRight className="w-3 h-3" />
                 </Link>
@@ -104,13 +107,13 @@ export default function Footer() {
 
           {/* Col 4: Verified Contact Info */}
           <div className="space-y-3">
-            <h3 className="text-xs font-mono font-bold tracking-widest text-[#D49B4B] uppercase">
+            <h3 className="text-xs font-mono font-bold tracking-widest text-[#E6C38E] uppercase">
               Sus Gaon Depot
             </h3>
-            <div className="space-y-2.5 text-xs text-gray-300">
+            <div className="space-y-2.5 text-xs text-[#D8CEC2]">
               <div className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-[#D49B4B] shrink-0 mt-0.5" />
-                <address className="not-italic leading-tight text-[#E6C38E]">
+                <address className="not-italic leading-tight text-[#FAF8F5]">
                   {BUSINESS.address.full}
                 </address>
               </div>
@@ -118,10 +121,10 @@ export default function Footer() {
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-[#D49B4B] shrink-0" />
                 <div className="flex flex-col font-mono text-xs">
-                  <a href={BUSINESS.phones.primary.link} className="hover:text-[#D49B4B] text-white">
+                  <a href={BUSINESS.phones.primary.link} className="hover:text-[#E6C38E] font-bold text-[#FAF8F5]">
                     {BUSINESS.phones.primary.display} (Primary)
                   </a>
-                  <a href={BUSINESS.phones.alternative.link} className="hover:text-[#D49B4B] text-gray-300">
+                  <a href={BUSINESS.phones.alternative.link} className="hover:text-[#E6C38E] text-[#CFC5B9]">
                     {BUSINESS.phones.alternative.display}
                   </a>
                 </div>
@@ -129,7 +132,7 @@ export default function Footer() {
 
               <div className="flex items-center gap-2 min-w-0">
                 <Mail className="w-4 h-4 text-[#D49B4B] shrink-0" />
-                <a href={`mailto:${BUSINESS.email}`} className="hover:text-[#D49B4B] text-gray-300 font-mono break-all sm:break-normal">
+                <a href={`mailto:${BUSINESS.email}`} className="hover:text-[#E6C38E] text-[#FAF8F5] font-mono break-all sm:break-normal">
                   {BUSINESS.email}
                 </a>
               </div>
@@ -139,7 +142,7 @@ export default function Footer() {
                   href={BUSINESS.address.directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#27211C] text-[#D49B4B] hover:bg-[#181411] hover:text-[#FAF8F5] border border-[#D49B4B]/30 text-xs font-mono transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#27211C] text-[#E6C38E] hover:bg-[#D49B4B] hover:text-[#181411] border border-[#D49B4B]/40 text-xs font-mono font-semibold transition-colors shadow-xs"
                 >
                   <MapPin className="w-3.5 h-3.5" />
                   <span>Get Driving Directions</span>
@@ -151,7 +154,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Legal, Trademark & Copyright notice */}
-        <div className="mt-14 pt-8 border-t border-[#D49B4B]/15 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#E6C38E]/70 font-mono">
+        <div className="mt-12 pt-8 border-t border-[#D49B4B]/20 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#B8ACA0] font-mono">
           <p>© {currentYear} {BUSINESS.name} — Wholesale Plywood &amp; Interior Solutions, Pune. All rights reserved.</p>
           <p className="text-center md:text-right">
             All brand names, trademarks and logos are property of their respective owners.

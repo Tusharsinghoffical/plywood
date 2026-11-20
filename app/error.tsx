@@ -28,13 +28,13 @@ export default function ErrorPage({
 
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-[#181411] flex flex-col items-center justify-center p-6">
-      <div className="max-w-md w-full text-center space-y-6 p-8 rounded-3xl bg-[#181411] border-2 border-[#D49B4B]/40 text-[#FAF8F5] shadow-2xl">
-        <div className="inline-flex p-3 rounded-2xl bg-[#27211C] border border-[#D49B4B]/30 text-[#D49B4B]">
+      <div className="max-w-md w-full text-center space-y-6 p-8 rounded-3xl bg-white border-2 border-[#D49B4B]/45 text-[#27211C] shadow-xl">
+        <div className="inline-flex p-3 rounded-2xl bg-[#F4EEE5] border border-[#D49B4B]/40 text-[#8C5E30]">
           <AlertTriangle className="w-8 h-8" />
         </div>
         <div className="space-y-2">
-          <h1 className="text-2xl font-serif font-bold text-white">Something went wrong</h1>
-          <p className="text-sm text-[#E6C38E] leading-relaxed">
+          <h1 className="text-2xl font-serif font-bold text-[#27211C]">Something went wrong</h1>
+          <p className="text-sm text-gray-600 leading-relaxed">
             We encountered an unexpected error while preparing this view. You can retry or return to our homepage.
           </p>
         </div>
@@ -49,14 +49,14 @@ export default function ErrorPage({
           </button>
           <Link
             href="/"
-            className="px-5 py-2.5 rounded-xl bg-[#27211C] text-[#D49B4B] border border-[#D49B4B]/40 font-mono text-xs font-bold hover:bg-[#14110F] transition-colors flex items-center gap-2"
+            className="px-5 py-2.5 rounded-xl bg-[#F4EEE5] text-[#27211C] border border-[#D49B4B]/40 font-mono text-xs font-bold hover:bg-[#EFE6D8] transition-colors flex items-center gap-2"
           >
-            <Home className="w-4 h-4" />
+            <Home className="w-4 h-4 text-[#8C5E30]" />
             <span>Return Home</span>
           </Link>
         </div>
 
-        <p className="text-xs font-mono text-[#D49B4B]/80 pt-4 border-t border-[#D49B4B]/20">
+        <p className="text-xs font-mono text-[#8C5E30] pt-4 border-t border-[#D49B4B]/20">
           Need immediate material rates? Call {BUSINESS.phones.primary.display}
         </p>
       </div>

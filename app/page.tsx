@@ -58,31 +58,31 @@ export default function HomePage() {
         {/* ======================================================== */}
         {/* 1. HERO SECTION */}
         {/* ======================================================== */}
-        <section className="relative bg-[#181411] text-[#FAF8F5] overflow-hidden py-10 sm:py-14 lg:py-20 border-b border-[#D49B4B]/20">
+        <section className="relative bg-gradient-to-b from-[#F4EEE5] to-[#FAF8F5] text-[#27211C] overflow-hidden py-10 sm:py-14 lg:py-20 border-b border-[#D49B4B]/30">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               {/* Left Column: Headlines & Call to Actions */}
               <div className="lg:col-span-7 space-y-5">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <PlydotcomWatermark variant="hero-badge" />
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#27211C] border border-[#D49B4B]/40">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#D49B4B]/40 shadow-xs">
                     <span className="w-2 h-2 rounded-full bg-[#D49B4B]" />
-                    <span className="text-[11px] font-mono font-bold tracking-widest text-[#D49B4B] uppercase">
+                    <span className="text-[11px] font-mono font-bold tracking-widest text-[#8C5E30] uppercase">
                       {t.hero.badge}
                     </span>
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black tracking-tight text-white leading-tight">
+                  <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black tracking-tight text-[#27211C] leading-tight">
                     {t.hero.title}
                   </h1>
-                  <p className="text-lg sm:text-xl font-serif font-medium text-[#D49B4B]">
+                  <p className="text-lg sm:text-xl font-serif font-semibold text-[#8C5E30]">
                     {t.hero.subtitle}
                   </p>
                 </div>
 
-                <p className="text-sm sm:text-base text-[#E6C38E] max-w-xl leading-relaxed">
+                <p className="text-sm sm:text-base text-gray-700 max-w-xl leading-relaxed">
                   {t.hero.description}
                 </p>
 
@@ -98,24 +98,24 @@ export default function HomePage() {
 
                   <button
                     onClick={() => openQuickEnquiry()}
-                    className="px-5 py-3 rounded-xl bg-[#27211C] text-[#D49B4B] border border-[#D49B4B]/40 text-sm font-bold hover:bg-[#14110F] hover:text-[#FAF8F5] transition-all shadow-sm active:scale-95"
+                    className="px-5 py-3 rounded-xl bg-white text-[#27211C] border border-[#D49B4B]/50 text-sm font-bold hover:bg-[#EFE6D8] transition-all shadow-sm active:scale-95"
                   >
                     {t.hero.ctaEnquiry}
                   </button>
                 </div>
 
                 {/* Local Trust Badges */}
-                <div className="pt-4 border-t border-[#D49B4B]/15 grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs font-mono text-[#E6C38E]/90">
+                <div className="pt-4 border-t border-[#D49B4B]/25 grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs font-mono text-[#27211C]/85">
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#D49B4B] shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-[#8C5E30] shrink-0" />
                     <span>Sus Gaon, Pune Depot</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#D49B4B] shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-[#8C5E30] shrink-0" />
                     <span>Wholesale Trade Supply</span>
                   </div>
                   <div className="flex items-center gap-2 col-span-2 sm:col-span-1">
-                    <CheckCircle2 className="w-4 h-4 text-[#D49B4B] shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-[#8C5E30] shrink-0" />
                     <span>Carpentry &amp; Design</span>
                   </div>
                 </div>
@@ -123,7 +123,7 @@ export default function HomePage() {
 
               {/* Right Column: Founder Portrait */}
               <div className="lg:col-span-5 flex justify-center">
-                <div className="relative w-full max-w-sm sm:max-w-md aspect-[4/5] rounded-2xl overflow-hidden border-2 border-[#D49B4B]/40 shadow-xl bg-[#14110F]">
+                <div className="relative w-full max-w-sm sm:max-w-md aspect-[4/5] rounded-2xl overflow-hidden border-2 border-[#D49B4B]/50 shadow-xl bg-[#F4EEE5]">
                   <Image
                     src="/assets/aistudio/DSC_5382_52a98927.JPG"
                     alt="Rakesh Patil, Founder of PLYDOTCOM Wholesale Plywood Pune"
@@ -132,20 +132,20 @@ export default function HomePage() {
                     priority
                     referrerPolicy="no-referrer"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#14110F] via-transparent to-transparent opacity-80" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#27211C]/50 via-transparent to-transparent opacity-60" />
                   <PlydotcomWatermark variant="watermark" size="sm" position="top-right" className="m-3" />
 
-                  <div className="absolute bottom-3.5 left-3.5 right-3.5 p-3 rounded-xl bg-[#181411]/90 border border-[#D49B4B]/35 backdrop-blur-xs">
+                  <div className="absolute bottom-3.5 left-3.5 right-3.5 p-3 rounded-xl bg-white/95 border border-[#D49B4B]/45 backdrop-blur-xs shadow-md">
                     <div className="flex items-center justify-between">
                       <div>
-                        <h2 className="text-sm font-bold text-white tracking-wide">
+                        <h2 className="text-sm font-bold text-[#27211C] tracking-wide">
                           {BUSINESS.founder.name}
                         </h2>
-                        <p className="text-[11px] font-mono text-[#D49B4B]">
+                        <p className="text-[11px] font-mono text-[#8C5E30] font-semibold">
                           {BUSINESS.founder.designation} • {BUSINESS.name}
                         </p>
                       </div>
-                      <span className="text-[10px] font-mono bg-[#27211C] text-[#E6C38E] px-2 py-0.5 rounded border border-[#D49B4B]/20">
+                      <span className="text-[10px] font-mono font-bold bg-[#F4EEE5] text-[#8C5E30] px-2 py-0.5 rounded border border-[#D49B4B]/30">
                         PUNE
                       </span>
                     </div>
@@ -216,23 +216,23 @@ export default function HomePage() {
         {/* ======================================================== */}
         {/* 3. PRODUCT CATEGORIES (Clean 8-Category Grid) */}
         {/* ======================================================== */}
-        <section className="bg-[#181411] text-[#FAF8F5] py-14 lg:py-20 border-y border-[#D49B4B]/25">
+        <section className="bg-[#F4EEE5] text-[#27211C] py-14 lg:py-20 border-y border-[#D49B4B]/25">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
               <div className="space-y-1.5">
-                <span className="text-xs font-mono font-bold tracking-widest text-[#D49B4B] uppercase">
+                <span className="text-xs font-mono font-bold tracking-widest text-[#8C5E30] uppercase">
                   TRADE &amp; RETAIL SUPPLIES
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white">
+                <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#27211C]">
                   {t.categoriesSection.title}
                 </h2>
-                <p className="text-xs sm:text-sm text-[#E6C38E] max-w-xl">
+                <p className="text-xs sm:text-sm text-gray-700 max-w-xl">
                   {t.categoriesSection.subtitle}
                 </p>
               </div>
               <Link
                 href="/products"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#D49B4B] text-[#27211C] text-xs font-mono font-bold hover:bg-[#E6C38E] transition-colors self-start md:self-auto"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#D49B4B] text-[#27211C] text-xs font-mono font-bold hover:bg-[#E6C38E] transition-colors shadow-xs self-start md:self-auto"
               >
                 <span>{t.categoriesSection.viewAll}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -243,10 +243,10 @@ export default function HomePage() {
               {PRODUCT_CATEGORIES.map((cat) => (
                 <div
                   key={cat.id}
-                  className="rounded-2xl bg-[#14110F] border border-[#D49B4B]/30 overflow-hidden flex flex-col justify-between group hover:border-[#D49B4B] transition-all"
+                  className="rounded-2xl bg-white border border-[#D49B4B]/35 shadow-sm overflow-hidden flex flex-col justify-between group hover:border-[#8C5E30] hover:shadow-md transition-all"
                 >
                   <div>
-                    <div className="relative aspect-[4/3] w-full bg-[#100E0C] overflow-hidden border-b border-[#D49B4B]/20">
+                    <div className="relative aspect-[4/3] w-full bg-[#FAF8F5] overflow-hidden border-b border-[#D49B4B]/20">
                       <Image
                         src={cat.image}
                         alt={cat.name}
@@ -258,10 +258,10 @@ export default function HomePage() {
                     </div>
 
                     <div className="p-4 space-y-1.5">
-                      <h3 className="text-sm sm:text-base font-bold text-white group-hover:text-[#D49B4B] transition-colors">
+                      <h3 className="text-sm sm:text-base font-bold text-[#27211C] group-hover:text-[#8C5E30] transition-colors">
                         {cat.name}
                       </h3>
-                      <p className="text-xs text-[#E6C38E]/85 leading-relaxed line-clamp-2">
+                      <p className="text-xs text-gray-600 leading-relaxed line-clamp-2">
                         {cat.shortDescription}
                       </p>
                     </div>
@@ -270,13 +270,13 @@ export default function HomePage() {
                   <div className="px-4 pb-4 pt-2 flex items-center justify-between border-t border-[#D49B4B]/15">
                     <Link
                       href={`/products?category=${cat.slug}`}
-                      className="text-xs font-mono font-bold text-[#D49B4B] hover:underline"
+                      className="text-xs font-mono font-bold text-[#8C5E30] hover:underline"
                     >
                       Explore →
                     </Link>
                     <button
                       onClick={() => openQuickEnquiry(cat.name)}
-                      className="px-3 py-1 rounded-lg bg-[#27211C] hover:bg-[#D49B4B] text-[#E6C38E] hover:text-[#27211C] text-xs font-medium transition-colors border border-[#D49B4B]/30"
+                      className="px-3 py-1 rounded-lg bg-[#F4EEE5] hover:bg-[#D49B4B] text-[#27211C] text-xs font-semibold transition-colors border border-[#D49B4B]/35"
                     >
                       Enquire
                     </button>
@@ -288,7 +288,7 @@ export default function HomePage() {
         </section>
 
         {/* ======================================================== */}
-        {/* 4. AUTHORISED DISTRIBUTOR BRANDS (4 Brands) */}
+        {/* 4. AUTHORISED DISTRIBUTOR BRANDS (5 Official Brands) */}
         {/* ======================================================== */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
@@ -312,23 +312,29 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
             {BRANDS.map((brand) => (
               <Link
                 key={brand.id}
                 href={`/brands#${brand.id}`}
-                className="p-5 rounded-2xl bg-white border border-[#D49B4B]/40 shadow-sm hover:shadow-md hover:border-[#27211C] transition-all flex flex-col items-center text-center space-y-3 group"
+                className="p-5 rounded-2xl bg-white border border-[#D49B4B]/40 shadow-sm hover:shadow-md hover:border-[#8C5E30] transition-all flex flex-col items-center text-center space-y-3 group"
               >
-                <div className="relative w-40 h-14">
-                  <Image
-                    src={brand.logo}
-                    alt={`${brand.name} Authorised Distributor Logo`}
-                    fill
-                    className="object-contain"
-                    referrerPolicy="no-referrer"
-                  />
+                <div
+                  className={`w-full h-16 flex items-center justify-center rounded-xl px-3 py-2 ${
+                    brand.darkLogoBg ? "bg-[#27211C]" : "bg-[#FAF8F5] border border-[#D49B4B]/20"
+                  }`}
+                >
+                  <div className="relative w-full h-12">
+                    <Image
+                      src={brand.logo}
+                      alt={`${brand.name} Authorised Distributor Logo`}
+                      fill
+                      className="object-contain"
+                      referrerPolicy="no-referrer"
+                    />
+                  </div>
                 </div>
-                <span className="text-[11px] font-mono font-bold text-[#27211C] bg-[#E6C38E]/40 px-2.5 py-0.5 rounded-full">
+                <span className="text-[11px] font-mono font-bold text-[#8C5E30] bg-[#F4EEE5] border border-[#D49B4B]/25 px-2.5 py-0.5 rounded-full">
                   {brand.badge}
                 </span>
                 <p className="text-xs text-gray-600 line-clamp-3 leading-relaxed">
@@ -342,23 +348,23 @@ export default function HomePage() {
         {/* ======================================================== */}
         {/* 5. WOODWORKING & INTERIOR SERVICES (3 Services) */}
         {/* ======================================================== */}
-        <section className="bg-[#181411] text-[#FAF8F5] py-14 lg:py-20 border-y border-[#D49B4B]/25">
+        <section className="bg-[#F4EEE5] text-[#27211C] py-14 lg:py-20 border-y border-[#D49B4B]/25">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
               <div className="space-y-1.5">
-                <span className="text-xs font-mono font-bold tracking-widest text-[#D49B4B] uppercase">
+                <span className="text-xs font-mono font-bold tracking-widest text-[#8C5E30] uppercase">
                   EXPERT WOODWORKING
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white">
+                <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#27211C]">
                   {t.servicesSection.title}
                 </h2>
-                <p className="text-xs sm:text-sm text-[#E6C38E] max-w-xl">
+                <p className="text-xs sm:text-sm text-gray-700 max-w-xl">
                   {t.servicesSection.subtitle}
                 </p>
               </div>
               <Link
                 href="/services"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#27211C] text-[#D49B4B] border border-[#D49B4B]/40 text-xs font-mono font-bold hover:bg-[#D49B4B] hover:text-[#27211C] transition-colors self-start md:self-auto"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-[#27211C] border border-[#D49B4B]/45 text-xs font-mono font-bold hover:bg-[#D49B4B] transition-colors shadow-xs self-start md:self-auto"
               >
                 <span>View All Services</span>
                 <ArrowRight className="w-4 h-4" />
@@ -369,10 +375,10 @@ export default function HomePage() {
               {SERVICES.map((srv, idx) => (
                 <div
                   key={srv.id}
-                  className="rounded-2xl bg-[#14110F] border border-[#D49B4B]/30 overflow-hidden flex flex-col justify-between hover:border-[#D49B4B] transition-all group"
+                  className="rounded-2xl bg-white border border-[#D49B4B]/35 shadow-sm overflow-hidden flex flex-col justify-between hover:border-[#8C5E30] hover:shadow-md transition-all group"
                 >
                   <div>
-                    <div className="relative aspect-[4/3] w-full bg-[#100E0C] overflow-hidden border-b border-[#D49B4B]/20">
+                    <div className="relative aspect-[4/3] w-full bg-[#FAF8F5] overflow-hidden border-b border-[#D49B4B]/20">
                       <Image
                         src={srv.heroImage}
                         alt={srv.title}
@@ -386,10 +392,10 @@ export default function HomePage() {
                       <PlydotcomWatermark variant="stamp" position="bottom-right" className="m-1.5" />
                     </div>
                     <div className="p-5 space-y-2">
-                      <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-[#D49B4B] transition-colors">
+                      <h3 className="text-base sm:text-lg font-bold text-[#27211C] group-hover:text-[#8C5E30] transition-colors">
                         {srv.title}
                       </h3>
-                      <p className="text-xs text-[#E6C38E]/90 leading-relaxed line-clamp-3">
+                      <p className="text-xs text-gray-600 leading-relaxed line-clamp-3">
                         {srv.shortDesc}
                       </p>
                     </div>
@@ -398,7 +404,7 @@ export default function HomePage() {
                   <div className="px-5 pb-5 pt-3 border-t border-[#D49B4B]/20 flex items-center justify-between">
                     <Link
                       href={`/services#${srv.id}`}
-                      className="text-xs font-mono font-bold text-[#D49B4B] hover:underline"
+                      className="text-xs font-mono font-bold text-[#8C5E30] hover:underline"
                     >
                       Learn More →
                     </Link>
@@ -422,7 +428,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center bg-white rounded-3xl border border-[#D49B4B]/40 p-6 sm:p-8 lg:p-10 shadow-sm">
             {/* Storefront Image */}
             <div className="lg:col-span-5">
-              <div className="relative aspect-[2/1] rounded-2xl overflow-hidden border border-[#D49B4B]/40 bg-[#100E0C]">
+              <div className="relative aspect-[2/1] rounded-2xl overflow-hidden border border-[#D49B4B]/40 bg-[#FAF8F5]">
                 <Image
                   src="/assets/aistudio/IMG-20261102-WA0034_68b39730.jpg"
                   alt="PLYDOTCOM Physical Wholesale Depot Storefront at Sus Gaon, Pune"
@@ -467,20 +473,20 @@ export default function HomePage() {
         {/* ======================================================== */}
         {/* 7. CURATED GALLERY PREVIEW (6 Items) */}
         {/* ======================================================== */}
-        <section className="bg-[#14110F] text-[#FAF8F5] py-14 lg:py-20 border-t border-[#D49B4B]/25">
+        <section className="bg-[#F4EEE5] text-[#27211C] py-14 lg:py-20 border-t border-[#D49B4B]/25">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
               <div className="space-y-1">
-                <span className="text-xs font-mono font-bold tracking-widest text-[#D49B4B] uppercase">
+                <span className="text-xs font-mono font-bold tracking-widest text-[#8C5E30] uppercase">
                   SHOWROOM &amp; MATERIALS
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white">
+                <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#27211C]">
                   Depot &amp; Product Gallery
                 </h2>
               </div>
               <Link
                 href="/gallery"
-                className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[#D49B4B] hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[#8C5E30] hover:underline"
               >
                 <span>View Full Gallery →</span>
               </Link>
@@ -491,9 +497,9 @@ export default function HomePage() {
                 <div
                   key={item.id}
                   onClick={() => setSelectedGalleryItem(item)}
-                  className="rounded-xl overflow-hidden bg-[#181411] border border-[#D49B4B]/30 cursor-pointer group hover:border-[#D49B4B] transition-all flex flex-col justify-between"
+                  className="rounded-xl overflow-hidden bg-white border border-[#D49B4B]/35 shadow-xs cursor-pointer group hover:border-[#8C5E30] hover:shadow-md transition-all flex flex-col justify-between"
                 >
-                  <div className="relative aspect-[4/3] w-full bg-[#100E0C] overflow-hidden">
+                  <div className="relative aspect-[4/3] w-full bg-[#FAF8F5] overflow-hidden">
                     <Image
                       src={item.image}
                       alt={item.title}
@@ -501,12 +507,12 @@ export default function HomePage() {
                       className="object-contain p-1.5 transition-transform duration-300 group-hover:scale-105"
                       referrerPolicy="no-referrer"
                     />
-                    <div className="absolute inset-0 bg-[#181411]/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                      <Eye className="w-4 h-4 text-white" />
+                    <div className="absolute inset-0 bg-[#27211C]/25 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                      <Eye className="w-4 h-4 text-white drop-shadow" />
                     </div>
                   </div>
                   <div className="p-2.5 border-t border-[#D49B4B]/20">
-                    <h4 className="text-[11px] font-bold text-white group-hover:text-[#D49B4B] truncate">
+                    <h4 className="text-[11px] font-bold text-[#27211C] group-hover:text-[#8C5E30] truncate">
                       {item.title}
                     </h4>
                   </div>

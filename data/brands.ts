@@ -12,6 +12,7 @@ export interface BrandInfo {
   id: string;
   name: string;
   logo: string;
+  darkLogoBg?: boolean;
   badge: string;
   tagline: string;
   description: string;
@@ -24,7 +25,7 @@ export const BRANDS: BrandInfo[] = [
   {
     id: "centuryply",
     name: "CenturyPly",
-    logo: "/assets/brands/centuryply.svg",
+    logo: "/assets/aistudio/Century_Plyboards.svg_90b8e0fc.webp",
     badge: "Authorised Distributor",
     tagline: "Raho Befikar",
     description: "One of India's foremost plywood manufacturers, renowned for ViroKill antimicrobial technology, Club Prime BWP grade, BWR Commercial Plywood, and calibrated plywood solutions.",
@@ -40,7 +41,7 @@ export const BRANDS: BrandInfo[] = [
   {
     id: "archidply",
     name: "ArchidPly",
-    logo: "/assets/brands/archidply.svg",
+    logo: "/assets/aistudio/Archidply_Industries_Limited_-_Logo_-_300_5a1b0138.jpg",
     badge: "Authorised Distributor",
     tagline: "Creating Warm Spaces",
     description: "Pioneering Indian engineered wood company specializing in high-grade eco-friendly plywood, Natural Wood Veneers, Solid Core Flush Doors, and calibrated structural boards.",
@@ -56,11 +57,11 @@ export const BRANDS: BrandInfo[] = [
   {
     id: "greenply",
     name: "Greenply",
-    logo: "/assets/brands/greenply.svg",
+    logo: "/assets/aistudio/Greenply_logo.svg_0f885c36.webp",
     badge: "Authorised Distributor",
     tagline: "India's Trusted Plywood",
     description: "A household name in quality plywood, HDHMR Board, Pre-Laminated Particle Board, and block boards, renowned for zero-emission (E-0) formulations and heavy-duty marine applications.",
-    specialties: ["HDHMR Board", "Pre-Laminated Particle Board", "Seasoned Timber & Battens", "Zero Emission (E-0) Boards"],
+    specialties: ["HDHMR Board", "WP MDF (Waterproof Green MDF)", "Pre-Laminated Particle Board", "Zero Emission (E-0) Boards"],
     authorizedStatus: "Authorised Wholesale Distributor Partner in Pune",
     featuredProducts: [
       { name: "HDHMR Board", image: "/assets/aistudio/image__8__4c687b20.png", aspectRatio: "16/10" },
@@ -72,7 +73,8 @@ export const BRANDS: BrandInfo[] = [
   {
     id: "royale-touche",
     name: "Royale Touche",
-    logo: "/assets/brands/royale-touche.svg",
+    logo: "/assets/aistudio/rt-logo_45818956.png",
+    darkLogoBg: true,
     badge: "Authorised Distributor",
     tagline: "Luxury Laminates & Surfaces",
     description: "India's premier luxury laminate brand manufacturing true 1.25mm thick Royale Touche Laminates, Decorative Wooden Laminates, and Fluted Wall Louvers with deep natural textures.",
@@ -83,6 +85,22 @@ export const BRANDS: BrandInfo[] = [
       { name: "Decorative Wooden Laminates", image: "/assets/aistudio/image__3__9867765b.png", aspectRatio: "16/9" },
       { name: "Fluted Wall Louvers", image: "/assets/aistudio/image__7__220c0d33.png", aspectRatio: "1/1" },
       { name: "BWR Commercial Plywood", image: "/assets/aistudio/image_17df9236.png", aspectRatio: "4/3" },
+    ],
+  },
+  {
+    id: "recold-ply",
+    name: "Recold Ply",
+    logo: "/assets/aistudio/Recold_Ply_House-Style_Logo_0b180693.png",
+    badge: "Authorised Distributor",
+    tagline: "Strong Core Everyday Value",
+    description: "Trusted structural commercial and moisture-resistant plywood sheets, Flexy Ply, and raw core boards offering reliable screw-holding and calibrated value for residential fitouts.",
+    specialties: ["BWR Commercial Plywood", "Raw Plywood Sheets", "Flexy Ply (Flexible Plywood)", "MDF & WP MDF Boards"],
+    authorizedStatus: "Authorised Wholesale Distributor Partner in Pune",
+    featuredProducts: [
+      { name: "Flexy Ply (Flexible Plywood)", image: "/assets/aistudio/IMG-20261116-WA0085_c8e5ce7d.jpg", aspectRatio: "3/4" },
+      { name: "Raw Plywood", image: "/assets/aistudio/IMG-20261116-WA0083_531f2c51.jpg", aspectRatio: "3/4" },
+      { name: "WP MDF (Green MDF)", image: "/assets/aistudio/IMG-20261116-WA0082_37d78e79.jpg", aspectRatio: "3/4" },
+      { name: "MDF Board", image: "/assets/aistudio/IMG-20261116-WA0076_0a0fbe3d.jpg", aspectRatio: "3/4" },
     ],
   },
 ];

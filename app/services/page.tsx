@@ -63,28 +63,28 @@ export default function ServicesPage() {
 
       <main className="flex-1 overflow-x-clip">
         {/* Header with Blueprint Grid motif */}
-        <section className="bg-[#181411] text-[#FAF8F5] py-14 lg:py-20 border-b border-[#D49B4B]/25 relative overflow-hidden">
+        <section className="bg-gradient-to-b from-[#F4EEE5] to-[#FAF8F5] text-[#27211C] py-14 lg:py-20 border-b border-[#D49B4B]/30 relative overflow-hidden">
           {/* Blueprint Grid background (Motif 4) */}
           <div
-            className="absolute inset-0 opacity-10 pointer-events-none"
+            className="absolute inset-0 opacity-15 pointer-events-none"
             style={{
               backgroundImage:
-                "linear-gradient(#3A86C8 1px, transparent 1px), linear-gradient(90deg, #3A86C8 1px, transparent 1px)",
+                "linear-gradient(rgba(140, 94, 48, 0.16) 1px, transparent 1px), linear-gradient(90deg, rgba(140, 94, 48, 0.16) 1px, transparent 1px)",
               backgroundSize: "32px 32px",
             }}
           />
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 relative z-10">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <span className="text-xs font-mono font-bold tracking-widest text-[#D49B4B] uppercase bg-[#27211C] px-3 py-1 rounded-full border border-[#D49B4B]/30 self-start">
+              <span className="text-xs font-mono font-bold tracking-widest text-[#8C5E30] uppercase bg-white px-3 py-1 rounded-full border border-[#D49B4B]/35 shadow-xs self-start">
                 CRAFTSMANSHIP &amp; SPATIAL PLANNING
               </span>
               <PlydotcomWatermark variant="hero-badge" />
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black text-white leading-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black text-[#27211C] leading-tight">
               Woodworking &amp; Interior Services
             </h1>
-            <p className="text-sm sm:text-base text-[#E6C38E] max-w-2xl leading-relaxed">
+            <p className="text-sm sm:text-base text-gray-700 max-w-2xl leading-relaxed">
               Bridging direct wholesale plywood supply with on-site carpentry precision, architectural layout drawings, and complete residential &amp; commercial interior coordination in Pune.
             </p>
           </div>
@@ -103,7 +103,7 @@ export default function ServicesPage() {
               {/* Left Column: Visual representation */}
               <div className={`lg:col-span-5 space-y-4 ${idx % 2 === 1 ? "lg:order-2" : ""}`}>
                 <div
-                  className={`relative w-full mx-auto rounded-2xl overflow-hidden bg-[#100E0C] border border-[#D49B4B]/40 shadow-md ${
+                  className={`relative w-full mx-auto rounded-2xl overflow-hidden bg-[#FAF8F5] border border-[#D49B4B]/40 shadow-sm ${
                     srv.aspectRatio === "2/3"
                       ? "max-w-[260px] sm:max-w-xs aspect-[2/3]"
                       : srv.aspectRatio === "16/9"
@@ -119,7 +119,7 @@ export default function ServicesPage() {
                     referrerPolicy="no-referrer"
                   />
                   <PlydotcomWatermark variant="stamp" position="bottom-right" className="m-2" />
-                  <div className="absolute top-3 left-3 p-2.5 rounded-xl bg-[#181411]/90 border border-[#D49B4B]/40">
+                  <div className="absolute top-3 left-3 p-2.5 rounded-xl bg-white/95 border border-[#D49B4B]/40 shadow-xs">
                     {getServiceIcon(srv.id)}
                   </div>
                 </div>
@@ -217,7 +217,7 @@ export default function ServicesPage() {
                         onClick={() => openEnquiry(`${srv.title} — ${mat.name}`)}
                         className="rounded-2xl bg-[#FAF8F5] border border-[#D49B4B]/40 overflow-hidden flex flex-col justify-between group cursor-pointer hover:border-[#27211C] hover:shadow-md transition-all"
                       >
-                        <div className="relative aspect-[4/3] w-full bg-[#100E0C] overflow-hidden">
+                        <div className="relative aspect-[4/3] w-full bg-white overflow-hidden">
                           <Image
                             src={mat.image}
                             alt={mat.name}
@@ -243,24 +243,24 @@ export default function ServicesPage() {
 
         {/* AI High-Thinking Advisor Callout */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-          <div className="p-6 sm:p-8 rounded-3xl bg-[#181411] border border-[#D49B4B]/40 text-[#FAF8F5] flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="p-6 sm:p-8 rounded-3xl bg-[#F4EEE5] border border-[#D49B4B]/40 text-[#27211C] shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="space-y-2 max-w-xl">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-[#D49B4B]" />
-                <span className="text-xs font-mono font-bold text-[#D49B4B] uppercase tracking-wider">
+                <Sparkles className="w-5 h-5 text-[#8C5E30]" />
+                <span className="text-xs font-mono font-bold text-[#8C5E30] uppercase tracking-wider">
                   AI Architectural Advisor
                 </span>
               </div>
-              <h3 className="text-lg font-bold text-white">
+              <h3 className="text-lg font-bold text-[#27211C]">
                 Need Complex Sheet Estimation or Plywood Grade Calculations?
               </h3>
-              <p className="text-xs text-[#E6C38E] leading-relaxed">
+              <p className="text-xs text-gray-700 leading-relaxed">
                 Open our PLYDOTCOM Assistant and toggle the AI Advisor to get instant structural wood recommendations and sheet count approximations.
               </p>
             </div>
             <button
               onClick={() => setActivePanel("chat")}
-              className="px-6 py-3 rounded-xl bg-[#D49B4B] text-[#27211C] font-bold text-xs font-mono hover:bg-[#E6C38E] transition-colors shrink-0"
+              className="px-6 py-3 rounded-xl bg-[#D49B4B] text-[#27211C] font-bold text-xs font-mono hover:bg-[#E6C38E] transition-colors shadow-xs shrink-0"
             >
               Open Assistant
             </button>

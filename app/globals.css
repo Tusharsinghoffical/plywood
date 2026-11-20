@@ -37,14 +37,14 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #14110F;
+  background: #EFE6D8;
 }
 ::-webkit-scrollbar-thumb {
-  background: #D49B4B;
+  background: #C48A3A;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #E6C38E;
+  background: #9A6B26;
 }
 
 /* Animated success checkmark & celebratory transitions */

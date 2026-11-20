@@ -2,14 +2,14 @@
 
 import React from "react";
 import Image from "next/image";
-import { ShieldCheck, Award, Sparkles } from "lucide-react";
+import { ShieldCheck, Sparkles } from "lucide-react";
 
 export type WatermarkVariant =
-  | "watermark"    // Compact floating glassmorphism pill for image corners
-  | "stamp"        // Minimal corner seal for image thumbnails
-  | "hero-badge"   // Premium header badge for hero sections
-  | "banner"       // Authoritative banner for modals & material showcases
-  | "overlay";     // Diagonal or bottom-docked translucent authenticity watermark
+  | "watermark"
+  | "stamp"
+  | "hero-badge"
+  | "banner"
+  | "overlay";
 
 interface PlydotcomWatermarkProps {
   variant?: WatermarkVariant;
@@ -30,7 +30,6 @@ export default function PlydotcomWatermark({
 }: PlydotcomWatermarkProps) {
   const logoSrc = "/assets/aistudio/file_00000000f38c82118b091ee25a335375_a48a552e.png";
 
-  // Position classes when used inside relative image containers
   const positionClasses = {
     "bottom-right": "absolute bottom-3 right-3",
     "bottom-left": "absolute bottom-3 left-3",
@@ -40,11 +39,11 @@ export default function PlydotcomWatermark({
     "inline": "relative",
   }[position];
 
-  // 1. Minimal Corner Stamp (ideal for gallery cards & product thumbnails)
+  // 1. Minimal Corner Stamp
   if (variant === "stamp") {
     return (
       <div
-        className={`${positionClasses} z-10 pointer-events-none flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#12100E]/85 backdrop-blur-md border border-[#D49B4B]/40 text-[#D49B4B] shadow-md ${className}`}
+        className={`${positionClasses} z-10 pointer-events-none flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-white/90 backdrop-blur-md border border-[#D49B4B]/45 text-[#27211C] shadow-sm ${className}`}
         title="PLYDOTCOM Verified Wholesale Material"
       >
         <div className="relative w-7 h-3.5 aspect-[2/1] shrink-0">
@@ -56,14 +55,14 @@ export default function PlydotcomWatermark({
             referrerPolicy="no-referrer"
           />
         </div>
-        <span className="text-[9px] font-mono font-bold tracking-wider uppercase text-[#E6C38E]">
+        <span className="text-[9px] font-mono font-bold tracking-wider uppercase text-[#27211C]">
           PLYDOTCOM
         </span>
       </div>
     );
   }
 
-  // 2. Compact Floating Watermark (ideal for Lightbox, Hero carousels, Modal previews)
+  // 2. Compact Floating Watermark
   if (variant === "watermark") {
     const sizeMap = {
       sm: { logoW: "w-8 h-4", text: "text-[9px]", sub: "text-[7px]", py: "py-0.5 px-2" },
@@ -73,23 +72,23 @@ export default function PlydotcomWatermark({
 
     return (
       <div
-        className={`${positionClasses} z-20 pointer-events-none flex items-center gap-2 rounded-lg bg-[#14110F]/90 backdrop-blur-md border border-[#D49B4B]/50 shadow-xl ${sizeMap.py} ${className}`}
+        className={`${positionClasses} z-20 pointer-events-none flex items-center gap-2 rounded-lg bg-white/92 backdrop-blur-md border border-[#D49B4B]/50 shadow-md ${sizeMap.py} ${className}`}
       >
         <div className={`relative ${sizeMap.logoW} aspect-[2/1] shrink-0`}>
           <Image
             src={logoSrc}
             alt="PLYDOTCOM Wholesale Plywood"
             fill
-            className="object-contain drop-shadow"
+            className="object-contain"
             referrerPolicy="no-referrer"
           />
         </div>
         <div className="flex flex-col border-l border-[#D49B4B]/30 pl-2">
-          <span className={`font-serif font-black tracking-wider text-white ${sizeMap.text} leading-none`}>
+          <span className={`font-serif font-black tracking-wider text-[#27211C] ${sizeMap.text} leading-none`}>
             PLYDOTCOM
           </span>
           {showSubtitle && (
-            <span className={`font-mono text-[#D49B4B] uppercase tracking-widest font-semibold mt-0.5 leading-none ${sizeMap.sub}`}>
+            <span className={`font-mono text-[#9A6B26] uppercase tracking-widest font-semibold mt-0.5 leading-none ${sizeMap.sub}`}>
               {subtitleText}
             </span>
           )}
@@ -98,13 +97,13 @@ export default function PlydotcomWatermark({
     );
   }
 
-  // 3. Hero Badge (prominent, authoritative verification for page hero sections)
+  // 3. Hero Badge (light architectural badge)
   if (variant === "hero-badge") {
     return (
       <div
-        className={`inline-flex items-center gap-3.5 p-2 pr-4 rounded-2xl bg-[#12100E]/90 backdrop-blur-md border border-[#D49B4B]/40 shadow-xl text-left ${className}`}
+        className={`inline-flex items-center gap-3 p-2 pr-4 rounded-2xl bg-white border border-[#D49B4B]/45 shadow-sm text-left ${className}`}
       >
-        <div className="relative w-16 sm:w-20 h-8 sm:h-10 aspect-[2/1] shrink-0 bg-[#181411]/60 rounded-lg p-1 border border-[#D49B4B]/30">
+        <div className="relative w-16 sm:w-20 h-8 sm:h-10 aspect-[2/1] shrink-0 bg-[#FAF8F5] rounded-lg p-1 border border-[#D49B4B]/25">
           <Image
             src={logoSrc}
             alt="PLYDOTCOM Official Brand"
@@ -116,15 +115,15 @@ export default function PlydotcomWatermark({
         </div>
         <div className="flex flex-col justify-center">
           <div className="flex items-center gap-1.5">
-            <span className="font-serif font-black tracking-wider text-white text-xs sm:text-sm">
+            <span className="font-serif font-black tracking-wider text-[#27211C] text-xs sm:text-sm">
               PLYDOTCOM
             </span>
-            <span className="inline-flex items-center gap-0.5 text-[9px] font-mono font-bold text-[#27211C] bg-[#D49B4B] px-1.5 py-0.2 rounded-full">
-              <ShieldCheck className="w-2.5 h-2.5 text-[#27211C]" />
+            <span className="inline-flex items-center gap-0.5 text-[9px] font-mono font-bold text-[#27211C] bg-[#E6C38E]/60 border border-[#D49B4B]/40 px-1.5 py-0.5 rounded-full">
+              <ShieldCheck className="w-2.5 h-2.5 text-[#8C5E30]" />
               VERIFIED
             </span>
           </div>
-          <span className="text-[10px] sm:text-[11px] font-mono text-[#E6C38E] font-medium tracking-tight">
+          <span className="text-[10px] sm:text-[11px] font-mono text-[#5C4B3B] font-medium tracking-tight">
             Authorised Wholesale Depot • Sus Gaon, Pune
           </span>
         </div>
@@ -132,11 +131,11 @@ export default function PlydotcomWatermark({
     );
   }
 
-  // 4. Authoritative Banner (for material showcases, detail drawers & rate cards)
+  // 4. Authoritative Banner
   if (variant === "banner") {
     return (
       <div
-        className={`flex flex-col sm:flex-row items-center justify-between gap-3 p-3.5 rounded-xl bg-gradient-to-r from-[#14110F] via-[#181411] to-[#12100E] border border-[#D49B4B]/40 shadow-md ${className}`}
+        className={`flex flex-col sm:flex-row items-center justify-between gap-3 p-3.5 rounded-xl bg-white border border-[#D49B4B]/40 shadow-sm ${className}`}
       >
         <div className="flex items-center gap-3">
           <div className="relative w-14 sm:w-16 h-7 sm:h-8 aspect-[2/1] shrink-0">
@@ -150,18 +149,18 @@ export default function PlydotcomWatermark({
           </div>
           <div>
             <div className="flex items-center gap-1.5">
-              <span className="text-xs sm:text-sm font-serif font-black text-white">
+              <span className="text-xs sm:text-sm font-serif font-black text-[#27211C]">
                 PLYDOTCOM WHOLESALE SPECIFICATION
               </span>
-              <Sparkles className="w-3.5 h-3.5 text-[#D49B4B]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#C48A3A]" />
             </div>
-            <p className="text-[11px] font-mono text-[#D49B4B]">
+            <p className="text-[11px] font-mono text-[#8C5E30]">
               Direct Factory Allocation • IS:710 Marine &amp; Calibrated Interior Panels
             </p>
           </div>
         </div>
         <div className="flex items-center gap-2 self-end sm:self-auto">
-          <span className="text-[10px] font-mono bg-[#27211C] text-[#E6C38E] px-2.5 py-1 rounded border border-[#D49B4B]/30 whitespace-nowrap">
+          <span className="text-[10px] font-mono bg-[#F4EEE5] text-[#27211C] px-2.5 py-1 rounded border border-[#D49B4B]/30 whitespace-nowrap">
             Sus-Pashan Road Depot
           </span>
         </div>
@@ -169,17 +168,17 @@ export default function PlydotcomWatermark({
     );
   }
 
-  // 5. Translucent Authenticity Overlay (subtle background/corner watermark)
+  // 5. Translucent Authenticity Overlay
   return (
     <div
-      className={`${positionClasses} z-10 pointer-events-none select-none opacity-40 hover:opacity-80 transition-opacity ${className}`}
+      className={`${positionClasses} z-10 pointer-events-none select-none opacity-45 hover:opacity-80 transition-opacity ${className}`}
     >
       <div className="relative w-24 h-12 aspect-[2/1]">
         <Image
           src={logoSrc}
           alt="PLYDOTCOM Watermark"
           fill
-          className="object-contain drop-shadow-md"
+          className="object-contain drop-shadow-sm"
           referrerPolicy="no-referrer"
         />
       </div>

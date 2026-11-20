@@ -41,31 +41,31 @@ export default function CategoryDetailClient({
 
       <main className="flex-1 overflow-x-clip">
         {/* Category Hero */}
-        <section className="bg-[#181411] text-[#FAF8F5] py-12 lg:py-16 border-b border-[#D49B4B]/25">
+        <section className="bg-gradient-to-b from-[#F4EEE5] to-[#FAF8F5] text-[#27211C] py-12 lg:py-16 border-b border-[#D49B4B]/30">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
             {/* Breadcrumb */}
-            <nav className="flex items-center gap-2 text-xs font-mono text-[#D49B4B]/80" aria-label="Breadcrumb">
-              <Link href="/" className="hover:text-white">Home</Link>
+            <nav className="flex items-center gap-2 text-xs font-mono text-gray-600" aria-label="Breadcrumb">
+              <Link href="/" className="hover:text-[#27211C]">Home</Link>
               <span>/</span>
-              <Link href="/products" className="hover:text-white">Products</Link>
+              <Link href="/products" className="hover:text-[#27211C]">Products</Link>
               <span>/</span>
-              <span className="text-[#D49B4B] font-semibold">{category.name}</span>
+              <span className="text-[#8C5E30] font-semibold">{category.name}</span>
             </nav>
 
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
               <div className="md:col-span-8 space-y-3">
-                <span className="text-xs font-mono font-bold tracking-widest text-[#D49B4B] uppercase bg-[#27211C] px-3 py-1 rounded-full border border-[#D49B4B]/30">
+                <span className="text-xs font-mono font-bold tracking-widest text-[#8C5E30] uppercase bg-white px-3 py-1 rounded-full border border-[#D49B4B]/35 shadow-xs inline-block">
                   CATEGORY PROFILE
                 </span>
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black text-white">
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black text-[#27211C]">
                   {category.name}
                 </h1>
-                <p className="text-sm sm:text-base text-[#E6C38E] leading-relaxed max-w-2xl">
+                <p className="text-sm sm:text-base text-gray-700 leading-relaxed max-w-2xl">
                   {category.shortDescription}
                 </p>
-                <div className="pt-2 flex flex-wrap gap-2 text-xs font-mono text-[#D49B4B]">
+                <div className="pt-2 flex flex-wrap gap-2 text-xs font-mono text-[#8C5E30]">
                   {category.highlightPoints.map((pt, i) => (
-                    <span key={i} className="px-2.5 py-1 rounded bg-[#14110F] border border-[#D49B4B]/25">
+                    <span key={i} className="px-2.5 py-1 rounded bg-white border border-[#D49B4B]/35 shadow-xs">
                       ✓ {pt}
                     </span>
                   ))}
@@ -75,7 +75,7 @@ export default function CategoryDetailClient({
               <div className="md:col-span-4 flex justify-start md:justify-end">
                 <button
                   onClick={() => openEnquiry(category.name)}
-                  className="px-6 py-3 rounded-xl bg-[#D49B4B] text-[#27211C] font-bold text-sm hover:bg-[#E6C38E] transition-colors shadow-lg"
+                  className="px-6 py-3 rounded-xl bg-[#D49B4B] text-[#27211C] font-bold text-sm hover:bg-[#E6C38E] transition-colors shadow-md"
                 >
                   Request Category Rate Card
                 </button>
@@ -108,7 +108,7 @@ export default function CategoryDetailClient({
                 className="rounded-2xl bg-white border border-[#D49B4B]/40 shadow-sm overflow-hidden flex flex-col justify-between p-5 space-y-4 hover:shadow-xl transition-all"
               >
                 <div className="space-y-3">
-                  <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-[#100E0C]">
+                  <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-[#FAF8F5] border border-[#D49B4B]/20">
                     <Image
                       src={prod.images[0]}
                       alt={prod.name}

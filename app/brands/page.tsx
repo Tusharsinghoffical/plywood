@@ -73,24 +73,24 @@ export default function BrandsPage() {
 
       <main className="flex-1 overflow-x-clip">
         {/* Header */}
-        <section className="bg-[#181411] text-[#FAF8F5] py-14 lg:py-20 border-b border-[#D49B4B]/25">
+        <section className="bg-gradient-to-b from-[#F4EEE5] to-[#FAF8F5] text-[#27211C] py-14 lg:py-20 border-b border-[#D49B4B]/30">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold tracking-widest text-[#D49B4B] uppercase bg-[#27211C] px-3 py-1 rounded-full border border-[#D49B4B]/30">
+                <span className="text-xs font-mono font-bold tracking-widest text-[#8C5E30] uppercase bg-white px-3 py-1 rounded-full border border-[#D49B4B]/35 shadow-xs">
                   DIRECT WHOLESALE DISTRIBUTION
                 </span>
-                <span className="text-xs font-mono text-gray-300 hidden sm:inline-block">
+                <span className="text-xs font-mono text-gray-600 hidden sm:inline-block">
                   PUNE DEPOT
                 </span>
               </div>
               <PlydotcomWatermark variant="hero-badge" />
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black text-white leading-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black text-[#27211C] leading-tight">
               Authorised Distributor Brands
             </h1>
-            <p className="text-sm sm:text-base text-[#E6C38E] max-w-2xl leading-relaxed">
-              PLYDOTCOM lists CenturyPly, ArchidPly, Greenply, and Royale Touche as its authorised distributor brands. Direct wholesale supply ensures 100% genuine core veneers, manufacturer warranty coverage, and verified factory batch codes.
+            <p className="text-sm sm:text-base text-gray-700 max-w-2xl leading-relaxed">
+              PLYDOTCOM lists CenturyPly, ArchidPly, Greenply, Royale Touche, and Recold Ply as its authorised distributor brands. Direct wholesale supply ensures 100% genuine core veneers, manufacturer warranty coverage, and verified factory batch codes.
             </p>
           </div>
         </section>
@@ -99,9 +99,9 @@ export default function BrandsPage() {
 
         {/* Official Distributor Network Banner */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
-          <div className="rounded-3xl overflow-hidden border-2 border-[#D49B4B]/40 bg-[#14110F] shadow-xl">
+          <div className="rounded-3xl overflow-hidden border-2 border-[#D49B4B]/40 bg-white shadow-md">
             <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
-              <div className="lg:col-span-7 relative aspect-[5/3] w-full bg-[#100E0C]">
+              <div className="lg:col-span-7 relative aspect-[5/3] w-full bg-[#FAF8F5]">
                 <Image
                   src="/assets/aistudio/IMG-20261116-WA0097_0e21773d.jpg"
                   alt="PLYDOTCOM Official Authorised Distributor Banner — CenturyPly, ArchidPly, Greenply, Royale Touche, Luminass Ply & Recold Ply"
@@ -110,14 +110,14 @@ export default function BrandsPage() {
                   referrerPolicy="no-referrer"
                 />
               </div>
-              <div className="lg:col-span-5 p-6 sm:p-8 space-y-3 text-white">
-                <span className="text-[11px] font-mono font-bold text-[#D49B4B] uppercase bg-[#27211C] px-3 py-1 rounded-full border border-[#D49B4B]/30">
+              <div className="lg:col-span-5 p-6 sm:p-8 space-y-3 text-[#27211C]">
+                <span className="text-[11px] font-mono font-bold text-[#8C5E30] uppercase bg-[#F4EEE5] px-3 py-1 rounded-full border border-[#D49B4B]/30 inline-block">
                   VERIFIED BRAND NETWORK
                 </span>
-                <h2 className="text-xl sm:text-2xl font-serif font-bold text-white">
+                <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#27211C]">
                   Factory-Direct Wholesale Across Leading Timber &amp; Laminate Brands
                 </h2>
-                <p className="text-xs sm:text-sm text-[#E6C38E] leading-relaxed">
+                <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
                   Direct distribution across CenturyPly, ArchidPly, Greenply, Royale Touche, Luminass Ply, and Recold Ply — backed by manufacturer warranties and Sus Gaon depot dispatch.
                 </p>
               </div>
@@ -125,26 +125,32 @@ export default function BrandsPage() {
           </div>
         </section>
 
-        {/* 4 Main Brand Summary Cards */}
+        {/* Main Brand Summary Cards */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
           {BRANDS.map((brand) => (
             <div
               key={brand.id}
               id={brand.id}
-              className="p-5 sm:p-8 lg:p-10 rounded-3xl bg-white border border-[#D49B4B]/40 shadow-xl grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center"
+              className="p-5 sm:p-8 lg:p-10 rounded-3xl bg-white border border-[#D49B4B]/40 shadow-md grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center"
             >
               {/* Brand Logo in original box with object-contain */}
               <div className="md:col-span-4 flex flex-col items-center justify-center p-5 sm:p-6 rounded-2xl bg-[#FAF8F5] border border-[#D49B4B]/30 min-h-[11rem]">
-                <div className="relative w-40 sm:w-48 h-20">
-                  <Image
-                    src={brand.logo}
-                    alt={`${brand.name} Official Logo`}
-                    fill
-                    className="object-contain"
-                    referrerPolicy="no-referrer"
-                  />
+                <div
+                  className={`w-full max-w-[13rem] h-24 flex items-center justify-center rounded-xl px-4 py-2 ${
+                    brand.darkLogoBg ? "bg-[#27211C]" : "bg-white border border-[#D49B4B]/20"
+                  }`}
+                >
+                  <div className="relative w-40 sm:w-44 h-16">
+                    <Image
+                      src={brand.logo}
+                      alt={`${brand.name} Official Logo`}
+                      fill
+                      className="object-contain"
+                      referrerPolicy="no-referrer"
+                    />
+                  </div>
                 </div>
-                <span className="mt-3 text-[11px] font-mono font-bold text-[#27211C] uppercase bg-[#D49B4B]/40 px-3 py-0.5 rounded-full">
+                <span className="mt-3 text-[11px] font-mono font-bold text-[#8C5E30] uppercase bg-[#F4EEE5] border border-[#D49B4B]/30 px-3 py-0.5 rounded-full">
                   {brand.badge}
                 </span>
               </div>
@@ -227,7 +233,7 @@ export default function BrandsPage() {
                         onClick={() => openEnquiry(`${brand.name} — ${fp.name}`)}
                         className="rounded-2xl bg-[#FAF8F5] border border-[#D49B4B]/40 overflow-hidden flex flex-col justify-between group cursor-pointer hover:border-[#27211C] hover:shadow-md transition-all"
                       >
-                        <div className="relative aspect-[4/3] w-full bg-[#100E0C] overflow-hidden">
+                        <div className="relative aspect-[4/3] w-full bg-white overflow-hidden">
                           <Image
                             src={fp.image}
                             alt={fp.name}
@@ -254,35 +260,35 @@ export default function BrandsPage() {
         {/* ======================================================== */}
         {/* DEEP DIVE: CENTURYPLY AUTHORISED PRODUCT RANGE & KNOWLEDGE */}
         {/* ======================================================== */}
-        <section className="bg-[#181411] text-[#FAF8F5] py-16 lg:py-20 border-y border-[#D49B4B]/30">
+        <section className="bg-[#F4EEE5] text-[#27211C] py-16 lg:py-20 border-y border-[#D49B4B]/30">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             {/* Century Header Banner */}
-            <div className="p-8 rounded-3xl bg-[#14110F] border-2 border-[#D49B4B]/40 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="p-8 rounded-3xl bg-white border-2 border-[#D49B4B]/40 shadow-md flex flex-col md:flex-row items-center justify-between gap-6">
               <div className="space-y-2">
-                <span className="text-xs font-mono font-bold tracking-widest text-[#D49B4B] uppercase">
+                <span className="text-xs font-mono font-bold tracking-widest text-[#8C5E30] uppercase">
                   CENTURY PLYBOARDS (INDIA) LIMITED • AUTHORISED DISTRIBUTOR
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white">
+                <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#27211C]">
                   CenturyPly Premium Plywood Portfolio in Pune
                 </h2>
-                <p className="text-xs sm:text-sm text-[#E6C38E] max-w-2xl leading-relaxed">
+                <p className="text-xs sm:text-sm text-gray-700 max-w-2xl leading-relaxed">
                   CenturyPly is renowned across India for groundbreaking technologies including ViroKill and Firewall. Available in direct pallet and sheet wholesale at our Sus Gaon depot.
                 </p>
               </div>
 
               {/* Customer Care Verification Badge */}
-              <div className="p-4 rounded-2xl bg-[#27211C] border border-[#D49B4B]/30 text-center shrink-0 space-y-1">
-                <span className="text-[10px] font-mono text-[#D49B4B] block uppercase">
+              <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#D49B4B]/35 text-center shrink-0 space-y-1">
+                <span className="text-[10px] font-mono text-[#8C5E30] font-bold block uppercase">
                   Century Customer Care Helpline
                 </span>
                 <a
                   href="tel:18005722122"
-                  className="text-lg font-mono font-bold text-white hover:text-[#D49B4B] transition-colors flex items-center justify-center gap-2"
+                  className="text-lg font-mono font-bold text-[#27211C] hover:text-[#8C5E30] transition-colors flex items-center justify-center gap-2"
                 >
-                  <PhoneCall className="w-4 h-4 text-[#D49B4B]" />
+                  <PhoneCall className="w-4 h-4 text-[#8C5E30]" />
                   <span>1800-5722-122</span>
                 </a>
-                <span className="text-[10px] text-gray-300 block">
+                <span className="text-[10px] text-gray-600 block">
                   Verify CenturyPromise Digital Warranty
                 </span>
               </div>
@@ -293,11 +299,11 @@ export default function BrandsPage() {
               {CENTURYPLY_PRODUCTS.map((prod) => (
                 <div
                   key={prod.id}
-                  className="rounded-3xl bg-white text-[#181411] border-2 border-[#D49B4B]/40 overflow-hidden shadow-xl flex flex-col justify-between group hover:border-[#D49B4B] transition-all"
+                  className="rounded-3xl bg-white text-[#181411] border-2 border-[#D49B4B]/40 overflow-hidden shadow-md flex flex-col justify-between group hover:border-[#8C5E30] transition-all"
                 >
                   <div>
                     {/* Media Container - Native Aspect Ratio Alignment */}
-                    <div className="relative aspect-[4/3] w-full bg-[#100E0C] overflow-hidden flex items-center justify-center">
+                    <div className="relative aspect-[4/3] w-full bg-[#FAF8F5] overflow-hidden flex items-center justify-center border-b border-[#D49B4B]/20">
                       {prod.image && (
                         <Image
                           src={prod.image}
@@ -372,13 +378,13 @@ export default function BrandsPage() {
             {/* CenturyPly Frequently Asked Questions Accordion */}
             <div className="pt-6 space-y-6">
               <div className="text-center max-w-2xl mx-auto space-y-2">
-                <span className="text-xs font-mono font-bold tracking-widest text-[#D49B4B] uppercase">
+                <span className="text-xs font-mono font-bold tracking-widest text-[#8C5E30] uppercase">
                   FREQUENTLY ASKED QUESTIONS
                 </span>
-                <h3 className="text-2xl font-serif font-bold text-white">
+                <h3 className="text-2xl font-serif font-bold text-[#27211C]">
                   CenturyPly Buyer FAQs &amp; Warranty Verification
                 </h3>
-                <p className="text-xs sm:text-sm text-[#E6C38E]">
+                <p className="text-xs sm:text-sm text-gray-700">
                   Common contractor, architect, and homeowner questions regarding waterproof testing, Total Cover Warranty, and care.
                 </p>
               </div>
@@ -389,24 +395,24 @@ export default function BrandsPage() {
                   return (
                     <div
                       key={idx}
-                      className="rounded-2xl bg-[#14110F] border border-[#D49B4B]/35 overflow-hidden transition-all shadow-md"
+                      className="rounded-2xl bg-white border border-[#D49B4B]/35 overflow-hidden transition-all shadow-sm"
                     >
                       <button
                         onClick={() => setExpandedFaq(isOpen ? null : idx)}
                         className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 focus:outline-none"
                       >
-                        <span className="text-sm font-bold text-[#FAF8F5]">
+                        <span className="text-sm font-bold text-[#27211C]">
                           {faq.question}
                         </span>
                         <ChevronDown
-                          className={`w-4 h-4 text-[#D49B4B] shrink-0 transition-transform duration-200 ${
+                          className={`w-4 h-4 text-[#8C5E30] shrink-0 transition-transform duration-200 ${
                             isOpen ? "rotate-180" : ""
                           }`}
                         />
                       </button>
 
                       {isOpen && (
-                        <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-[#E6C38E] leading-relaxed border-t border-[#D49B4B]/20 bg-[#161310]/50">
+                        <div className="px-5 pb-5 pt-2 text-xs sm:text-sm text-gray-700 leading-relaxed border-t border-[#D49B4B]/20 bg-[#FAF8F5]">
                           {faq.answer}
                         </div>
                       )}
@@ -420,8 +426,8 @@ export default function BrandsPage() {
 
         {/* Disclaimer Note */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="p-4 rounded-xl bg-[#181411]/10 border border-[#181411]/20 text-center text-xs font-mono text-gray-600">
-            Note: All brand names, trademarks, certifications and logos (CenturyPly, ArchidPly, Greenply, Royale Touche) are property of their respective owners. PLYDOTCOM is an authorised distributor partner in Pune.
+          <div className="p-4 rounded-xl bg-white border border-[#D49B4B]/35 text-center text-xs font-mono text-gray-600 shadow-xs">
+            Note: All brand names, trademarks, certifications and logos (CenturyPly, ArchidPly, Greenply, Royale Touche, Recold Ply) are property of their respective owners. PLYDOTCOM is an authorised distributor partner in Pune.
           </div>
         </section>
       </main>

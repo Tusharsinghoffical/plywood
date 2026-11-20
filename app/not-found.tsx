@@ -15,15 +15,15 @@ export default function NotFound() {
       <Navbar />
 
       <main className="flex-1 flex items-center justify-center p-6 sm:p-12">
-        <div className="max-w-xl w-full text-center space-y-6 p-8 sm:p-12 rounded-3xl bg-[#181411] border-2 border-[#D49B4B]/40 text-[#FAF8F5] shadow-2xl">
+        <div className="max-w-xl w-full text-center space-y-6 p-8 sm:p-12 rounded-3xl bg-white border-2 border-[#D49B4B]/45 text-[#27211C] shadow-xl">
           <div className="space-y-2">
-            <span className="text-xs font-mono font-bold tracking-widest text-[#D49B4B] uppercase bg-[#27211C] px-3.5 py-1 rounded-full border border-[#D49B4B]/30">
+            <span className="text-xs font-mono font-bold tracking-widest text-[#8C5E30] uppercase bg-[#F4EEE5] px-3.5 py-1 rounded-full border border-[#D49B4B]/35 inline-block">
               404 • PAGE NOT FOUND
             </span>
-            <h1 className="text-4xl sm:text-5xl font-serif font-black text-white">
+            <h1 className="text-4xl sm:text-5xl font-serif font-black text-[#27211C]">
               Dimension Out of Range
             </h1>
-            <p className="text-sm text-[#E6C38E] max-w-md mx-auto leading-relaxed">
+            <p className="text-sm text-gray-600 max-w-md mx-auto leading-relaxed">
               The page or material specification you are looking for does not exist or has been relocated within our catalog.
             </p>
           </div>
@@ -40,19 +40,19 @@ export default function NotFound() {
             </Link>
             <Link
               href="/products"
-              className="px-6 py-2.5 rounded-xl bg-[#27211C] text-[#D49B4B] border border-[#D49B4B]/40 font-mono text-xs font-bold hover:bg-[#14110F] transition-colors"
+              className="px-6 py-2.5 rounded-xl bg-[#F4EEE5] text-[#27211C] border border-[#D49B4B]/40 font-mono text-xs font-bold hover:bg-[#EFE6D8] transition-colors"
             >
               Browse Products
             </Link>
             <Link
               href="/contact"
-              className="px-6 py-2.5 rounded-xl text-gray-300 hover:text-white text-xs font-mono transition-colors"
+              className="px-6 py-2.5 rounded-xl text-gray-600 hover:text-[#27211C] text-xs font-mono transition-colors"
             >
               Contact Depot
             </Link>
           </div>
 
-          <p className="text-xs font-mono text-[#D49B4B]/80 pt-4 border-t border-[#D49B4B]/20">
+          <p className="text-xs font-mono text-[#8C5E30] pt-4 border-t border-[#D49B4B]/20">
             Direct Trade Assistance: {BUSINESS.phones.primary.display} • Sus Gaon, Pune
           </p>
         </div>

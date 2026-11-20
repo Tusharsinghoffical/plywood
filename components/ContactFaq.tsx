@@ -323,12 +323,12 @@ export default function ContactFaq() {
       </div>
 
       {/* Direct Contact Banner */}
-      <div className="mt-10 p-6 sm:p-8 rounded-3xl bg-[#181411] border-2 border-[#D49B4B]/35 text-[#FAF8F5] max-w-4xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl">
+      <div className="mt-10 p-6 sm:p-8 rounded-3xl bg-[#F4EEE5] border-2 border-[#D49B4B]/40 text-[#27211C] max-w-4xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-md">
         <div className="space-y-2 max-w-xl">
-          <h3 className="text-lg sm:text-xl font-serif font-bold text-white">
+          <h3 className="text-lg sm:text-xl font-serif font-bold text-[#27211C]">
             Have a specific project cut-list or custom specification?
           </h3>
-          <p className="text-xs sm:text-sm text-[#E6C38E] leading-relaxed">
+          <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
             Our trade desk at Sus Gaon is ready to review your requirements and provide itemized wholesale quotations.
           </p>
         </div>
@@ -347,9 +347,9 @@ export default function ContactFaq() {
           </a>
           <a
             href={`tel:${BUSINESS.phones.primary.clean}`}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#27211C] text-[#D49B4B] hover:bg-[#14110F] hover:text-white border border-[#D49B4B]/40 text-xs font-mono font-bold transition-all"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-[#27211C] hover:bg-[#EFE6D8] border border-[#D49B4B]/45 text-xs font-mono font-bold transition-all shadow-xs"
           >
-            <Phone className="w-4 h-4" />
+            <Phone className="w-4 h-4 text-[#8C5E30]" />
             <span>Call Trade Desk</span>
           </a>
         </div>

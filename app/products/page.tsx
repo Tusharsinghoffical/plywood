@@ -63,11 +63,31 @@ export default function ProductsPage() {
     }
   }, []);
 
-  // Save enquiry items to localStorage
+  // Keep in sync if Enquiry List is modified from MobileBottomNav drawer
+  useEffect(() => {
+    const onEnquiryChange = () => {
+      try {
+        const stored = localStorage.getItem("plydotcom_enquiry_list");
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          setEnquiryItems(Array.isArray(parsed) ? parsed : []);
+        } else {
+          setEnquiryItems([]);
+        }
+      } catch {
+        setEnquiryItems([]);
+      }
+    };
+    window.addEventListener("plydotcom-enquiry-change", onEnquiryChange);
+    return () => window.removeEventListener("plydotcom-enquiry-change", onEnquiryChange);
+  }, []);
+
+  // Save enquiry items to localStorage and notify MobileBottomNav
   const saveItems = (items: string[]) => {
     setEnquiryItems(items);
     try {
       localStorage.setItem("plydotcom_enquiry_list", JSON.stringify(items));
+      window.dispatchEvent(new Event("plydotcom-enquiry-change"));
     } catch {
       // ignore
     }
@@ -164,17 +184,17 @@ export default function ProductsPage() {
 
       <main className="flex-1 overflow-x-clip">
         {/* Page Hero Header */}
-        <section className="bg-[#181411] text-[#FAF8F5] py-12 lg:py-16 border-b border-[#D49B4B]/25">
+        <section className="bg-gradient-to-b from-[#F4EEE5] to-[#FAF8F5] text-[#27211C] py-12 lg:py-16 border-b border-[#D49B4B]/30">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
                 <div className="flex flex-wrap items-center gap-3">
                   <PlydotcomWatermark variant="hero-badge" />
                 </div>
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black text-white mt-3">
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black text-[#27211C] mt-3">
                   Products &amp; Material Catalog
                 </h1>
-                <p className="text-sm sm:text-base text-[#E6C38E] max-w-2xl mt-1">
+                <p className="text-sm sm:text-base text-gray-700 max-w-2xl mt-1">
                   Enquiry-based wholesale catalog. Add multiple items to your Enquiry List to receive a consolidated wholesale rate card.
                 </p>
               </div>
@@ -186,9 +206,9 @@ export default function ProductsPage() {
 
         {/* Authentic Wholesale Pricing Guarantee Banner */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-          <div className="rounded-3xl overflow-hidden border-2 border-[#D49B4B]/40 bg-gradient-to-r from-[#8B1E1E] via-[#181411] to-[#14110F] shadow-xl text-white">
+          <div className="rounded-3xl overflow-hidden border-2 border-[#D49B4B]/50 bg-gradient-to-r from-[#FFFDF9] via-[#F4EEE5] to-[#EFE6D8] shadow-md text-[#27211C]">
             <div className="grid grid-cols-1 md:grid-cols-12 items-center">
-              <div className="md:col-span-5 relative aspect-[16/10] md:aspect-auto md:h-64 w-full bg-[#1A0505]">
+              <div className="md:col-span-5 relative aspect-[16/10] md:aspect-auto md:h-64 w-full bg-white border-b md:border-b-0 md:border-r border-[#D49B4B]/25">
                 <Image
                   src="/assets/aistudio/IMG-20261102-WA0033_fa127fe5.jpg"
                   alt="Wholesale Plywood Starting at ₹52/sft Guaranteed Low Price Banner"
@@ -198,13 +218,13 @@ export default function ProductsPage() {
                 />
               </div>
               <div className="md:col-span-7 p-6 sm:p-8 space-y-3">
-                <span className="text-[11px] font-mono font-bold uppercase tracking-wider bg-[#FFDE59] text-[#8B1E1E] px-3 py-1 rounded-full">
+                <span className="text-[11px] font-mono font-bold uppercase tracking-wider bg-[#8B1E1E] text-[#FFDE59] px-3 py-1 rounded-full inline-block">
                   GUARANTEED LOW WHOLESALE PRICE
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white">
+                <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#27211C]">
                   Plywood Starting at ₹52 Per Sft. (incl. GST)
                 </h2>
-                <p className="text-xs sm:text-sm text-[#FAF8F5]/90 leading-relaxed">
+                <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
                   2X Refund if you find it cheaper elsewhere on verified like-for-like brand quotes. Direct volume rates on Plynerr, Greenply, and CenturyPly from our Sus Gaon, Pune depot.
                 </p>
                 <div className="pt-2 flex flex-wrap items-center gap-3">
@@ -212,11 +232,11 @@ export default function ProductsPage() {
                     href="https://wa.me/918087962121?text=Hello%20PLYDOTCOM%2C%20I%20want%20to%20enquire%20about%20the%20Rs%2052%2Fsft%20wholesale%20plywood%20offer."
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-5 py-2.5 rounded-xl bg-[#FFDE59] text-[#8B1E1E] font-bold text-xs font-mono hover:bg-yellow-300 transition-colors shadow-md"
+                    className="px-5 py-2.5 rounded-xl bg-[#D49B4B] text-[#27211C] font-bold text-xs font-mono hover:bg-[#E6C38E] transition-colors shadow-sm"
                   >
                     Claim ₹52/sft Wholesale Rate →
                   </a>
-                  <span className="text-[11px] font-mono text-gray-300">
+                  <span className="text-[11px] font-mono text-gray-600">
                     *T&amp;C Apply • Valid on bulk orders
                   </span>
                 </div>
@@ -384,20 +404,19 @@ export default function ProductsPage() {
                             setSelectedProduct(prod);
                             setModalImageIndex(0);
                           }}
-                          className="relative aspect-[4/3] w-full bg-[#12100E] overflow-hidden cursor-pointer"
+                          className="relative aspect-[4/3] w-full bg-[#FAF8F5] border-b border-[#D49B4B]/20 overflow-hidden cursor-pointer"
                         >
                           <Image
                             src={prod.images[0]}
                             alt={prod.name}
                             fill
-                            className="object-contain p-2 bg-[#100E0C] transition-transform duration-300 group-hover:scale-[1.03]"
+                            className="object-contain p-2 bg-[#FAF8F5] transition-transform duration-300 group-hover:scale-[1.03]"
                             referrerPolicy="no-referrer"
                           />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#14110F] via-transparent to-transparent opacity-40 pointer-events-none" />
                           <span className="absolute top-2.5 left-2.5 text-[10px] font-mono font-bold text-[#27211C] bg-[#D49B4B] px-2 py-0.5 rounded shadow">
                             {prod.categoryName}
                           </span>
-                          <span className="absolute top-2.5 right-2.5 text-[9px] font-mono text-white/90 bg-black/60 backdrop-blur-xs px-2 py-0.5 rounded border border-white/10">
+                          <span className="absolute top-2.5 right-2.5 text-[9px] font-mono text-[#27211C] bg-white/90 backdrop-blur-xs px-2 py-0.5 rounded border border-[#D49B4B]/30 shadow-xs">
                             {prod.aspectRatio ? `${prod.aspectRatio.replace("/", ":")} Format` : "Proportional"}
                           </span>
 
@@ -485,7 +504,7 @@ export default function ProductsPage() {
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-3 sm:p-4 animate-in fade-in duration-150"
         >
           <div className="bg-white rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl border border-[#D49B4B]/50 flex flex-col max-h-[90dvh]">
-            <div className="relative aspect-[16/10] max-h-[36dvh] w-full bg-[#12100E] shrink-0">
+            <div className="relative aspect-[16/10] max-h-[36dvh] w-full bg-[#FAF8F5] border-b border-[#D49B4B]/20 shrink-0">
               <Image
                 src={selectedProduct.images[modalImageIndex] || selectedProduct.images[0]}
                 alt={selectedProduct.name}
@@ -496,7 +515,7 @@ export default function ProductsPage() {
               <button
                 onClick={() => setSelectedProduct(null)}
                 aria-label="Close detail modal"
-                className="absolute top-3 right-3 p-1.5 rounded-full bg-black/70 text-white hover:bg-black transition-colors z-20"
+                className="absolute top-3 right-3 p-1.5 rounded-full bg-white/95 text-[#27211C] border border-[#D49B4B]/40 hover:bg-[#F4EEE5] shadow-md transition-colors z-20"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -504,7 +523,7 @@ export default function ProductsPage() {
                 <span className="text-xs font-mono font-bold bg-[#D49B4B] text-[#27211C] px-2.5 py-1 rounded">
                   {selectedProduct.categoryName}
                 </span>
-                <span className="text-[10px] font-mono bg-black/60 text-white px-2 py-0.5 rounded">
+                <span className="text-[10px] font-mono bg-white/95 text-[#27211C] border border-[#D49B4B]/30 px-2 py-0.5 rounded shadow-xs">
                   View {modalImageIndex + 1} of {selectedProduct.images.length}
                 </span>
               </div>
@@ -514,16 +533,16 @@ export default function ProductsPage() {
 
             {/* Thumbnail switcher if multiple images available */}
             {selectedProduct.images.length > 1 && (
-              <div className="px-6 pt-3 flex items-center gap-2 border-b border-gray-100 bg-gray-50 pb-2 overflow-x-auto">
-                <span className="text-[11px] font-mono text-gray-500 mr-1 shrink-0">Available Views:</span>
+              <div className="px-6 pt-3 flex items-center gap-2 border-b border-gray-100 bg-[#FAF8F5] pb-2 overflow-x-auto">
+                <span className="text-[11px] font-mono text-gray-600 mr-1 shrink-0">Available Views:</span>
                 {selectedProduct.images.map((img, i) => (
                   <button
                     key={i}
                     onClick={() => setModalImageIndex(i)}
                     className={`relative w-12 h-12 rounded-lg overflow-hidden border shrink-0 transition-all ${
                       modalImageIndex === i
-                        ? "border-[#27211C] ring-2 ring-[#27211C] bg-black scale-105"
-                        : "border-[#D49B4B]/50 bg-black/80 opacity-70 hover:opacity-100"
+                        ? "border-[#8C5E30] ring-2 ring-[#D49B4B] bg-white scale-105"
+                        : "border-[#D49B4B]/40 bg-white opacity-75 hover:opacity-100"
                     }`}
                   >
                     <Image
