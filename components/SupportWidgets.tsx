@@ -30,6 +30,7 @@ export type ActivePanel = null | "whatsapp" | "call" | "enquiry" | "chat";
 interface SupportWidgetsProps {
   externalOpenPanel?: ActivePanel;
   onPanelChange?: (panel: ActivePanel) => void;
+  hideWhatsAppButton?: boolean;
 }
 
 const ENQUIRY_STORAGE_KEY = "plydotcom_enquiry_list";
@@ -42,6 +43,7 @@ function getNextMsgId(prefix: string): string {
 export default function SupportWidgets({
   externalOpenPanel,
   onPanelChange,
+  hideWhatsAppButton = false,
 }: SupportWidgetsProps) {
   const pathname = usePathname();
   const [internalPanel, setInternalPanel] = useState<ActivePanel>(null);
@@ -325,25 +327,29 @@ export default function SupportWidgets({
       {/* Bottom margin bottom-24 keeps clear separation above bottom-6 BackToTop */}
       {/* ======================================================== */}
       <aside
-        className="hidden lg:flex fixed right-6 bottom-24 z-40 flex-col items-center gap-3"
+        className={`hidden lg:flex fixed right-6 z-40 flex-col items-center gap-3 ${
+          hideWhatsAppButton ? "bottom-[148px]" : "bottom-24"
+        }`}
         aria-label="Customer Support Actions"
       >
         {/* WhatsApp Circular Button */}
-        <div className="relative group">
-          <button
-            onClick={() => setActivePanel(activePanel === "whatsapp" ? null : "whatsapp")}
-            aria-label="Chat on WhatsApp"
-            aria-expanded={activePanel === "whatsapp"}
-            className={`w-12 h-12 rounded-full bg-gradient-to-br from-[#25D366] to-[#128C7E] text-white border border-white/60 flex items-center justify-center shadow-[0_8px_22px_rgba(18,140,126,0.34)] hover:shadow-[0_12px_28px_rgba(18,140,126,0.48)] hover:scale-110 hover:-translate-y-0.5 active:scale-95 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D49B4B] ${
-              activePanel === "whatsapp" ? "ring-2 ring-[#27211C] scale-105" : ""
-            }`}
-          >
-            <MessageCircle className="w-5 h-5 fill-current" />
-          </button>
-          <div className="absolute right-full mr-3 top-1/2 -translate-y-1/2 opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 bg-white border border-[#D49B4B]/40 text-[#27211C] text-xs font-mono font-semibold px-3 py-1.5 rounded-lg shadow-lg whitespace-nowrap pointer-events-none">
-            WhatsApp Desk
+        {!hideWhatsAppButton && (
+          <div className="relative group">
+            <button
+              onClick={() => setActivePanel(activePanel === "whatsapp" ? null : "whatsapp")}
+              aria-label="Chat on WhatsApp"
+              aria-expanded={activePanel === "whatsapp"}
+              className={`w-12 h-12 rounded-full bg-gradient-to-br from-[#25D366] to-[#128C7E] text-white border border-white/60 flex items-center justify-center shadow-[0_8px_22px_rgba(18,140,126,0.34)] hover:shadow-[0_12px_28px_rgba(18,140,126,0.48)] hover:scale-110 hover:-translate-y-0.5 active:scale-95 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D49B4B] ${
+                activePanel === "whatsapp" ? "ring-2 ring-[#27211C] scale-105" : ""
+              }`}
+            >
+              <MessageCircle className="w-5 h-5 fill-current" />
+            </button>
+            <div className="absolute right-full mr-3 top-1/2 -translate-y-1/2 opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 bg-white border border-[#D49B4B]/40 text-[#27211C] text-xs font-mono font-semibold px-3 py-1.5 rounded-lg shadow-lg whitespace-nowrap pointer-events-none">
+              WhatsApp Desk
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Call Circular Button */}
         <div className="relative group">
@@ -405,7 +411,13 @@ export default function SupportWidgets({
       {/* Mobile / Tablet Bottom-Right Circular Floating Actions (< 1024px) */}
       {/* Clears MobileBottomNav (64px) + BackToTop (bottom-80px) cleanly */}
       {/* ======================================================== */}
-      <div className="lg:hidden fixed bottom-[138px] md:bottom-[84px] right-4 z-40 flex flex-col items-end gap-3">
+      <div
+        className={`lg:hidden fixed right-4 md:right-6 z-40 flex flex-col items-end gap-3 ${
+          hideWhatsAppButton
+            ? "bottom-[196px] md:bottom-[144px]"
+            : "bottom-[138px] md:bottom-[84px]"
+        }`}
+      >
         {/* Expanded Vertical Circular Action Stack */}
         {mobileFabOpen && (
           <div className="flex flex-col items-end gap-2.5 animate-in fade-in slide-in-from-bottom-2 duration-150">
@@ -458,16 +470,18 @@ export default function SupportWidgets({
 
         {/* Primary Circular Mobile Floating Buttons */}
         <div className="flex flex-col items-center gap-2.5">
-          <button
-            onClick={() => {
-              setMobileFabOpen(false);
-              setActivePanel("whatsapp");
-            }}
-            aria-label="WhatsApp Support"
-            className="w-11 h-11 md:w-12 md:h-12 rounded-full bg-gradient-to-br from-[#25D366] to-[#128C7E] text-white flex items-center justify-center shadow-[0_8px_22px_rgba(18,140,126,0.36)] border border-white/60 hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D49B4B]"
-          >
-            <MessageCircle className="w-5 h-5 fill-current" />
-          </button>
+          {!hideWhatsAppButton && (
+            <button
+              onClick={() => {
+                setMobileFabOpen(false);
+                setActivePanel("whatsapp");
+              }}
+              aria-label="WhatsApp Support"
+              className="w-11 h-11 md:w-12 md:h-12 rounded-full bg-gradient-to-br from-[#25D366] to-[#128C7E] text-white flex items-center justify-center shadow-[0_8px_22px_rgba(18,140,126,0.36)] border border-white/60 hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D49B4B]"
+            >
+              <MessageCircle className="w-5 h-5 fill-current" />
+            </button>
+          )}
 
           <button
             onClick={() => setMobileFabOpen(!mobileFabOpen)}

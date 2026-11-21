@@ -28,6 +28,9 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SupportWidgets, { ActivePanel } from "@/components/SupportWidgets";
 import BackToTop from "@/components/BackToTop";
+import BlurUpProductImage from "@/components/BlurUpProductImage";
+import FloatingWhatsAppQuoteButton from "@/components/FloatingWhatsAppQuoteButton";
+import { getCategoryBlurDataUrl } from "@/lib/imagePlaceholders";
 import { Locale, getTranslations } from "@/data/i18n";
 import { saveEnquiryDraft } from "@/lib/enquiryDraft";
 
@@ -247,12 +250,12 @@ export default function HomePage() {
                 >
                   <div>
                     <div className="relative aspect-[4/3] w-full bg-[#FAF8F5] overflow-hidden border-b border-[#D49B4B]/20">
-                      <Image
+                      <BlurUpProductImage
                         src={cat.image}
                         alt={cat.name}
-                        fill
-                        className="object-contain p-2.5 transition-transform duration-300 group-hover:scale-105"
-                        referrerPolicy="no-referrer"
+                        blurDataUrl={getCategoryBlurDataUrl(cat.id)}
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        className="object-contain p-2.5 group-hover:scale-105"
                       />
                       <PlydotcomWatermark variant="stamp" position="bottom-right" className="m-1.5" />
                     </div>
@@ -603,11 +606,13 @@ export default function HomePage() {
         onClose={() => setSelectedGalleryItem(null)}
       />
 
-      {/* Support Widgets System & Back to top */}
+      {/* Support Widgets System, Dedicated Floating WhatsApp Quote CTA & Back to top */}
       <SupportWidgets
         externalOpenPanel={activePanel}
         onPanelChange={setActivePanel}
+        hideWhatsAppButton
       />
+      <FloatingWhatsAppQuoteButton />
       <BackToTop />
     </div>
   );
