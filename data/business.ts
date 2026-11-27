@@ -74,7 +74,7 @@ export const BUSINESS: BusinessData = {
   founder: {
     name: "Rakesh Patil",
     designation: "Founder",
-    photoUrl: "/assets/aistudio/DSC_5382_52a98927.JPG",
+    photoUrl: "/assets/aistudio/WhatsApp_Image_2026-11-21_at_7.16.30_AM_ffcea62b.jpeg",
   },
   storefrontPhotoUrl: "/assets/aistudio/IMG-20261102-WA0034_68b39730.jpg",
   email: "plydotcom@gmail.com",

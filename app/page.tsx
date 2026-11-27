@@ -65,7 +65,7 @@ export default function HomePage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               {/* Left Column: Headlines & Call to Actions */}
-              <div className="lg:col-span-7 space-y-5">
+              <div className="lg:col-span-6 space-y-5">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <PlydotcomWatermark variant="hero-badge" />
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#D49B4B]/40 shadow-xs">
@@ -124,31 +124,32 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Right Column: Founder Portrait */}
-              <div className="lg:col-span-5 flex justify-center">
-                <div className="relative w-full max-w-sm sm:max-w-md aspect-[4/5] rounded-2xl overflow-hidden border-2 border-[#D49B4B]/50 shadow-xl bg-[#F4EEE5]">
-                  <Image
-                    src="/assets/aistudio/DSC_5382_52a98927.JPG"
-                    alt="Rakesh Patil, Founder of PLYDOTCOM Wholesale Plywood Pune"
-                    fill
-                    className="object-cover object-top"
-                    priority
-                    referrerPolicy="no-referrer"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#27211C]/50 via-transparent to-transparent opacity-60" />
-                  <PlydotcomWatermark variant="watermark" size="sm" position="top-right" className="m-3" />
+              {/* Right Column: Founder Showcase Card */}
+              <div className="lg:col-span-6 flex justify-center">
+                <div className="w-full rounded-2xl overflow-hidden border-2 border-[#D49B4B]/50 shadow-xl bg-white">
+                  <div className="relative w-full aspect-[1280/764] bg-[#1F3A38] overflow-hidden">
+                    <Image
+                      src="/assets/aistudio/WhatsApp_Image_2026-11-21_at_7.16.30_AM_ffcea62b.jpeg"
+                      alt="Rakesh Patil, Founder of PLYDOTCOM Wholesale Plywood Pune"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover object-center"
+                      priority
+                      referrerPolicy="no-referrer"
+                    />
+                  </div>
 
-                  <div className="absolute bottom-3.5 left-3.5 right-3.5 p-3 rounded-xl bg-white/95 border border-[#D49B4B]/45 backdrop-blur-xs shadow-md">
-                    <div className="flex items-center justify-between">
+                  <div className="px-4 py-3 bg-white border-t border-[#D49B4B]/30">
+                    <div className="flex items-center justify-between gap-3">
                       <div>
-                        <h2 className="text-sm font-bold text-[#27211C] tracking-wide">
+                        <h2 className="text-sm sm:text-base font-bold text-[#27211C] tracking-wide">
                           {BUSINESS.founder.name}
                         </h2>
                         <p className="text-[11px] font-mono text-[#8C5E30] font-semibold">
                           {BUSINESS.founder.designation} • {BUSINESS.name}
                         </p>
                       </div>
-                      <span className="text-[10px] font-mono font-bold bg-[#F4EEE5] text-[#8C5E30] px-2 py-0.5 rounded border border-[#D49B4B]/30">
+                      <span className="text-[10px] font-mono font-bold bg-[#F4EEE5] text-[#8C5E30] px-2.5 py-1 rounded border border-[#D49B4B]/30 shrink-0">
                         PUNE
                       </span>
                     </div>

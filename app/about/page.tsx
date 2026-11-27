@@ -79,23 +79,24 @@ export default function AboutPage() {
 
         {/* Founder & Business Identity Section */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Founder Photography */}
-            <div className="lg:col-span-5 relative">
-              <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border-2 border-[#D49B4B]/45 shadow-xl bg-[#F4EEE5]">
-                <Image
-                  src="/assets/aistudio/DSC_5382_52a98927.JPG"
-                  alt="Rakesh Patil, Founder of PLYDOTCOM"
-                  fill
-                  className="object-cover object-top"
-                  priority
-                  referrerPolicy="no-referrer"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#27211C]/45 via-transparent to-transparent opacity-60" />
-                <PlydotcomWatermark variant="watermark" size="sm" position="top-right" className="m-3" />
-                <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-white/95 border border-[#D49B4B]/40 shadow-md">
-                  <div className="flex items-center gap-2">
-                    <UserCheck className="w-5 h-5 text-[#8C5E30]" />
+            <div className="lg:col-span-6 relative">
+              <div className="rounded-2xl overflow-hidden border-2 border-[#D49B4B]/45 shadow-xl bg-white">
+                <div className="relative w-full aspect-[1280/764] bg-[#1F3A38] overflow-hidden">
+                  <Image
+                    src="/assets/aistudio/WhatsApp_Image_2026-11-21_at_7.16.30_AM_ffcea62b.jpeg"
+                    alt="Rakesh Patil, Founder of PLYDOTCOM"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover object-center"
+                    priority
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
+                <div className="p-4 bg-white border-t border-[#D49B4B]/30">
+                  <div className="flex items-center gap-2.5">
+                    <UserCheck className="w-5 h-5 text-[#8C5E30] shrink-0" />
                     <div>
                       <h3 className="text-base font-bold text-[#27211C]">{BUSINESS.founder.name}</h3>
                       <p className="text-xs font-mono text-[#8C5E30] font-semibold">{BUSINESS.founder.designation} • PLYDOTCOM</p>
@@ -106,7 +107,7 @@ export default function AboutPage() {
             </div>
 
             {/* Narrative & Scope */}
-            <div className="lg:col-span-7 space-y-6">
+            <div className="lg:col-span-6 space-y-6">
               <span className="text-xs font-mono font-bold tracking-widest text-[#27211C] uppercase bg-[#E6C38E]/40 px-3 py-1 rounded-full">
                 FOUNDER &amp; LEADERSHIP
               </span>

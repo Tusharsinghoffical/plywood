@@ -27,13 +27,13 @@ export const IMAGE_REGISTRY: Record<string, ImageRegistryItem> = {
   },
   "founder-photo": {
     id: "founder-photo",
-    file: "/assets/aistudio/DSC_5382_52a98927.JPG",
+    file: "/assets/aistudio/WhatsApp_Image_2026-11-21_at_7.16.30_AM_ffcea62b.jpeg",
     alt: "Rakesh Patil, Founder of PLYDOTCOM Wholesale Plywood Pune",
     category: "founder",
     source: "owner",
     usedOn: ["HeroSection", "AboutPage", "Gallery"],
-    width: 800,
-    height: 900,
+    width: 1280,
+    height: 764,
   },
   "shop-exterior": {
     id: "shop-exterior",
