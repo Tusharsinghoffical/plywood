@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { CheckCircle2, ArrowRight, MessageCircle, Hammer, Compass, Building, Sparkles } from "lucide-react";
+import { CheckCircle2, ArrowRight, MessageCircle, Hammer, Compass, Building, BotMessageSquare } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SupportWidgets, { ActivePanel } from "@/components/SupportWidgets";
@@ -241,26 +241,27 @@ export default function ServicesPage() {
           ))}
         </section>
 
-        {/* AI High-Thinking Advisor Callout */}
+        {/* Quick Help Desk Assistant Callout */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-          <div className="p-6 sm:p-8 rounded-3xl bg-[#F4EEE5] border border-[#D49B4B]/40 text-[#27211C] shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="p-6 sm:p-8 rounded-2xl bg-[#F3EDE4] border border-[#1C1714]/12 text-[#1C1714] shadow-xs flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="space-y-2 max-w-xl">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-[#8C5E30]" />
-                <span className="text-xs font-mono font-bold text-[#8C5E30] uppercase tracking-wider">
-                  AI Architectural Advisor
+                <BotMessageSquare className="w-5 h-5 text-[#8C5E30]" />
+                <span className="text-xs font-mono font-bold text-[#8C5E30] tracking-wider">
+                  PLYDOTCOM Help Desk
                 </span>
               </div>
-              <h3 className="text-lg font-bold text-[#27211C]">
-                Need Complex Sheet Estimation or Plywood Grade Calculations?
+              <h3 className="text-lg font-bold text-[#1C1714]">
+                Need Quick Help with Materials, Services or Quotes?
               </h3>
-              <p className="text-xs text-gray-700 leading-relaxed">
-                Open our PLYDOTCOM Assistant and toggle the AI Advisor to get instant structural wood recommendations and sheet count approximations.
+              <p className="text-xs sm:text-sm text-[#52483F] leading-relaxed">
+                Open our PLYDOTCOM Assistant for instant product information, carpentry service details, Sus Gaon depot directions, or direct WhatsApp handoff.
               </p>
             </div>
             <button
+              type="button"
               onClick={() => setActivePanel("chat")}
-              className="px-6 py-3 rounded-xl bg-[#D49B4B] text-[#27211C] font-bold text-xs font-mono hover:bg-[#E6C38E] transition-colors shadow-xs shrink-0"
+              className="px-6 py-3 rounded-xl bg-[#1C1714] text-[#FAF8F5] font-semibold text-xs hover:bg-[#322923] transition-colors shrink-0 whitespace-nowrap"
             >
               Open Assistant
             </button>

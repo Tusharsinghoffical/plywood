@@ -1,17 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
   ArrowRight,
+  ArrowUpRight,
   Phone,
   MessageCircle,
-  ShieldCheck,
-  Award,
-  Hammer,
-  Home as HomeIcon,
-  CheckCircle2,
   ExternalLink,
   Eye,
   MapPin,
@@ -21,9 +17,7 @@ import { PRODUCT_CATEGORIES } from "@/data/products";
 import { BRANDS } from "@/data/brands";
 import { SERVICES } from "@/data/services";
 import { GALLERY_ITEMS, GalleryItem } from "@/data/gallery";
-import LayerDivider from "@/components/LayerDivider";
 import ImageLightbox from "@/components/ImageLightbox";
-import PlydotcomWatermark from "@/components/PlydotcomWatermark";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SupportWidgets, { ActivePanel } from "@/components/SupportWidgets";
@@ -34,10 +28,40 @@ import { getCategoryBlurDataUrl } from "@/lib/imagePlaceholders";
 import { Locale, getTranslations } from "@/data/i18n";
 import { saveEnquiryDraft } from "@/lib/enquiryDraft";
 
+type CategoryGroupFilter = "all" | "boards" | "surfaces" | "hardware-timber";
+
+const CATEGORY_FILTER_TABS: Array<{ id: CategoryGroupFilter; label: string }> = [
+  { id: "all", label: "All Lines" },
+  { id: "boards", label: "Plywood & Boards" },
+  { id: "surfaces", label: "Laminates & Panels" },
+  { id: "hardware-timber", label: "Hardware, Doors & Timber" },
+];
+
+const CATEGORY_GROUP_MAP: Record<string, CategoryGroupFilter> = {
+  "plywood-blockboards": "boards",
+  "particle-hdhmr": "boards",
+  "laminates-veneers": "surfaces",
+  "mdf-pvc-decorative": "surfaces",
+  hardware: "hardware-timber",
+  doors: "hardware-timber",
+  timber: "hardware-timber",
+  "wood-btc": "hardware-timber",
+};
+
+const CURATED_GALLERY_IDS = [
+  "gal-wh-wpmdf-01",
+  "gal-wh-flexy-01",
+  "gal-wh-decolam-03",
+  "gal-prod-04",
+  "gal-prod-05",
+  "gal-wh-raw-01",
+];
+
 export default function HomePage() {
   const [currentLocale, setCurrentLocale] = useState<Locale>("en");
   const [activePanel, setActivePanel] = useState<ActivePanel>(null);
   const [selectedGalleryItem, setSelectedGalleryItem] = useState<GalleryItem | null>(null);
+  const [categoryFilter, setCategoryFilter] = useState<CategoryGroupFilter>("all");
 
   const t = getTranslations(currentLocale);
 
@@ -48,9 +72,46 @@ export default function HomePage() {
     setActivePanel("enquiry");
   };
 
+  const filteredCategories = useMemo(() => {
+    if (categoryFilter === "all") return PRODUCT_CATEGORIES;
+    return PRODUCT_CATEGORIES.filter(
+      (cat) => CATEGORY_GROUP_MAP[cat.id] === categoryFilter
+    );
+  }, [categoryFilter]);
+
+  const curatedGallery = useMemo(() => {
+    const picked = CURATED_GALLERY_IDS.map((id) =>
+      GALLERY_ITEMS.find((item) => item.id === id)
+    ).filter((item): item is GalleryItem => Boolean(item));
+    return picked.length === 6 ? picked : GALLERY_ITEMS.slice(0, 6);
+  }, []);
+
+  const valuePillars = [
+    {
+      index: "01",
+      title: t.highlights.quality,
+      desc: t.highlights.qualityDesc,
+    },
+    {
+      index: "02",
+      title: t.highlights.brands,
+      desc: t.highlights.brandsDesc,
+    },
+    {
+      index: "03",
+      title: t.highlights.carpentry,
+      desc: t.highlights.carpentryDesc,
+    },
+    {
+      index: "04",
+      title: t.highlights.interiors,
+      desc: t.highlights.interiorsDesc,
+    },
+  ];
+
   return (
-    <div className="min-h-[100dvh] bg-[#FAF8F5] text-[#181411] flex flex-col font-sans selection:bg-[#D49B4B] selection:text-[#27211C]">
-      {/* Global Navigation */}
+    <div className="min-h-[100dvh] bg-[#FAF8F5] text-[#1C1714] flex flex-col font-sans selection:bg-[#D49B4B] selection:text-[#181411]">
+      {/* Dark Espresso Global Navigation */}
       <Navbar
         currentLocale={currentLocale}
         onLocaleChange={setCurrentLocale}
@@ -59,74 +120,62 @@ export default function HomePage() {
 
       <main className="flex-1 overflow-x-clip">
         {/* ======================================================== */}
-        {/* 1. HERO SECTION */}
+        {/* 1. EDITORIAL ARCHITECTURAL HERO */}
         {/* ======================================================== */}
-        <section className="relative bg-gradient-to-b from-[#F4EEE5] to-[#FAF8F5] text-[#27211C] overflow-hidden py-10 sm:py-14 lg:py-20 border-b border-[#D49B4B]/30">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-              {/* Left Column: Headlines & Call to Actions */}
-              <div className="lg:col-span-6 space-y-5">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <PlydotcomWatermark variant="hero-badge" />
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#D49B4B]/40 shadow-xs">
-                    <span className="w-2 h-2 rounded-full bg-[#D49B4B]" />
-                    <span className="text-[11px] font-mono font-bold tracking-widest text-[#8C5E30] uppercase">
-                      {t.hero.badge}
-                    </span>
-                  </div>
-                </div>
+        <section className="bg-[#FAF8F5] border-b border-[#1C1714]/10 py-10 sm:py-16 lg:py-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              {/* Left Column: Editorial Headline & Primary Action */}
+              <div className="lg:col-span-6 space-y-6">
+                <p className="text-xs font-mono tracking-[0.14em] text-[#8C5E30] font-semibold">
+                  Sus Gaon, Pune · {t.hero.badge}
+                </p>
 
-                <div className="space-y-2">
-                  <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black tracking-tight text-[#27211C] leading-tight">
+                <div className="space-y-3">
+                  <h1 className="text-4xl sm:text-5xl lg:text-[3.25rem] font-serif font-bold tracking-tight text-[#1C1714] leading-[1.08] [text-wrap:balance]">
                     {t.hero.title}
                   </h1>
-                  <p className="text-lg sm:text-xl font-serif font-semibold text-[#8C5E30]">
+                  <p className="text-base sm:text-lg font-medium text-[#7A542B] leading-snug">
                     {t.hero.subtitle}
                   </p>
                 </div>
 
-                <p className="text-sm sm:text-base text-gray-700 max-w-xl leading-relaxed">
+                <p className="text-[15px] sm:text-base text-[#52483F] max-w-xl leading-relaxed">
                   {t.hero.description}
                 </p>
 
-                {/* Primary CTAs */}
+                {/* Primary & Secondary Actions */}
                 <div className="flex flex-wrap items-center gap-3 pt-1">
                   <Link
                     href="/products"
-                    className="px-5 py-3 rounded-xl bg-[#D49B4B] text-[#27211C] text-sm font-bold tracking-wide hover:bg-[#E6C38E] transition-all shadow-md active:scale-95 flex items-center gap-2 group"
+                    className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#1C1714] text-[#FAF8F5] text-sm font-semibold tracking-wide hover:bg-[#322923] transition-all duration-200 shadow-sm active:scale-[0.98] group whitespace-nowrap"
                   >
                     <span>{t.hero.ctaExplore}</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="w-4 h-4 text-[#D49B4B] group-hover:translate-x-0.5 transition-transform" />
                   </Link>
 
                   <button
+                    type="button"
                     onClick={() => openQuickEnquiry()}
-                    className="px-5 py-3 rounded-xl bg-white text-[#27211C] border border-[#D49B4B]/50 text-sm font-bold hover:bg-[#EFE6D8] transition-all shadow-sm active:scale-95"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white text-[#1C1714] border border-[#1C1714]/20 text-sm font-semibold hover:border-[#8C5E30] hover:bg-[#F3EDE4] transition-all duration-200 active:scale-[0.98] whitespace-nowrap"
                   >
                     {t.hero.ctaEnquiry}
                   </button>
                 </div>
 
-                {/* Local Trust Badges */}
-                <div className="pt-4 border-t border-[#D49B4B]/25 grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs font-mono text-[#27211C]/85">
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#8C5E30] shrink-0" />
-                    <span>Sus Gaon, Pune Depot</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#8C5E30] shrink-0" />
-                    <span>Wholesale Trade Supply</span>
-                  </div>
-                  <div className="flex items-center gap-2 col-span-2 sm:col-span-1">
-                    <CheckCircle2 className="w-4 h-4 text-[#8C5E30] shrink-0" />
-                    <span>Carpentry &amp; Design</span>
-                  </div>
+                {/* Clean Unboxed Metadata Strip */}
+                <div className="pt-5 border-t border-[#1C1714]/10 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-mono text-[#61564C]">
+                  <span>Sus Gaon Depot</span>
+                  <span aria-hidden="true" className="text-[#C89242]">·</span>
+                  <span>Wholesale Trade Supply</span>
+                  <span aria-hidden="true" className="text-[#C89242]">·</span>
+                  <span>Carpentry &amp; Architectural Design</span>
                 </div>
               </div>
 
-              {/* Right Column: Founder Showcase Card */}
-              <div className="lg:col-span-6 flex justify-center">
-                <div className="w-full rounded-2xl overflow-hidden border-2 border-[#D49B4B]/50 shadow-xl bg-white">
+              {/* Right Column: Founder Showcase Frame */}
+              <div className="lg:col-span-6">
+                <div className="w-full rounded-2xl overflow-hidden bg-white border border-[#1C1714]/12 shadow-[0_22px_50px_-26px_rgba(24,20,17,0.28)]">
                   <div className="relative w-full aspect-[1280/764] bg-[#1F3A38] overflow-hidden">
                     <Image
                       src="/assets/aistudio/WhatsApp_Image_2026-11-21_at_7.16.30_AM_ffcea62b.jpeg"
@@ -139,20 +188,18 @@ export default function HomePage() {
                     />
                   </div>
 
-                  <div className="px-4 py-3 bg-white border-t border-[#D49B4B]/30">
-                    <div className="flex items-center justify-between gap-3">
-                      <div>
-                        <h2 className="text-sm sm:text-base font-bold text-[#27211C] tracking-wide">
-                          {BUSINESS.founder.name}
-                        </h2>
-                        <p className="text-[11px] font-mono text-[#8C5E30] font-semibold">
-                          {BUSINESS.founder.designation} • {BUSINESS.name}
-                        </p>
-                      </div>
-                      <span className="text-[10px] font-mono font-bold bg-[#F4EEE5] text-[#8C5E30] px-2.5 py-1 rounded border border-[#D49B4B]/30 shrink-0">
-                        PUNE
-                      </span>
+                  <div className="px-5 py-3.5 bg-white border-t border-[#1C1714]/10 flex items-center justify-between gap-4">
+                    <div className="min-w-0">
+                      <h2 className="text-sm sm:text-base font-bold text-[#1C1714] truncate">
+                        {BUSINESS.founder.name}
+                      </h2>
+                      <p className="text-xs text-[#61564C] truncate">
+                        {BUSINESS.founder.designation}, {BUSINESS.name}
+                      </p>
                     </div>
+                    <span className="text-xs font-mono text-[#8C5E30] font-medium whitespace-nowrap shrink-0">
+                      Sus Gaon, Pune
+                    </span>
                   </div>
                 </div>
               </div>
@@ -160,412 +207,472 @@ export default function HomePage() {
           </div>
         </section>
 
-        <LayerDivider />
-
         {/* ======================================================== */}
-        {/* 2. FOUR CORE HIGHLIGHTS */}
+        {/* 2. FOUR ARCHITECTURAL PILLARS (Clean Hairline Strip) */}
         {/* ======================================================== */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="p-5 rounded-2xl bg-white border border-[#D49B4B]/40 shadow-sm space-y-2">
-              <div className="w-10 h-10 rounded-xl bg-[#27211C] text-[#D49B4B] flex items-center justify-center">
-                <ShieldCheck className="w-5 h-5" />
-              </div>
-              <h3 className="text-base font-bold text-[#27211C]">
-                {t.highlights.quality}
-              </h3>
-              <p className="text-xs text-gray-600 leading-relaxed">
-                {t.highlights.qualityDesc}
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-white border border-[#D49B4B]/40 shadow-sm space-y-2">
-              <div className="w-10 h-10 rounded-xl bg-[#27211C] text-[#D49B4B] flex items-center justify-center">
-                <Award className="w-5 h-5" />
-              </div>
-              <h3 className="text-base font-bold text-[#27211C]">
-                {t.highlights.brands}
-              </h3>
-              <p className="text-xs text-gray-600 leading-relaxed">
-                {t.highlights.brandsDesc}
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-white border border-[#D49B4B]/40 shadow-sm space-y-2">
-              <div className="w-10 h-10 rounded-xl bg-[#27211C] text-[#D49B4B] flex items-center justify-center">
-                <Hammer className="w-5 h-5" />
-              </div>
-              <h3 className="text-base font-bold text-[#27211C]">
-                {t.highlights.carpentry}
-              </h3>
-              <p className="text-xs text-gray-600 leading-relaxed">
-                {t.highlights.carpentryDesc}
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-white border border-[#D49B4B]/40 shadow-sm space-y-2">
-              <div className="w-10 h-10 rounded-xl bg-[#27211C] text-[#D49B4B] flex items-center justify-center">
-                <HomeIcon className="w-5 h-5" />
-              </div>
-              <h3 className="text-base font-bold text-[#27211C]">
-                {t.highlights.interiors}
-              </h3>
-              <p className="text-xs text-gray-600 leading-relaxed">
-                {t.highlights.interiorsDesc}
-              </p>
+        <section className="bg-white border-b border-[#1C1714]/10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#1C1714]/10">
+              {valuePillars.map((pillar) => (
+                <div key={pillar.index} className="py-7 sm:px-6 first:sm:pl-0 last:sm:pr-0 space-y-2">
+                  <span className="block text-xs font-mono tabular-nums font-semibold text-[#A67432]">
+                    {pillar.index}
+                  </span>
+                  <h3 className="text-base font-semibold text-[#1C1714]">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-xs sm:text-[13px] text-[#61564C] leading-relaxed">
+                    {pillar.desc}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
 
         {/* ======================================================== */}
-        {/* 3. PRODUCT CATEGORIES (Clean 8-Category Grid) */}
+        {/* 3. EXPLORE PRODUCT RANGE (Interactive Filter + Blur-Up) */}
         {/* ======================================================== */}
-        <section className="bg-[#F4EEE5] text-[#27211C] py-14 lg:py-20 border-y border-[#D49B4B]/25">
+        <section className="bg-[#FAF8F5] py-16 lg:py-24">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-              <div className="space-y-1.5">
-                <span className="text-xs font-mono font-bold tracking-widest text-[#8C5E30] uppercase">
-                  TRADE &amp; RETAIL SUPPLIES
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#27211C]">
+            {/* Section Header + Interactive Filter Controls */}
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+              <div className="space-y-2 max-w-2xl">
+                <p className="text-xs font-mono tracking-[0.14em] text-[#8C5E30] font-semibold">
+                  Trade &amp; Retail Supplies
+                </p>
+                <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#1C1714] tracking-tight [text-wrap:balance]">
                   {t.categoriesSection.title}
                 </h2>
-                <p className="text-xs sm:text-sm text-gray-700 max-w-xl">
+                <p className="text-sm text-[#52483F] leading-relaxed">
                   {t.categoriesSection.subtitle}
                 </p>
               </div>
-              <Link
-                href="/products"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#D49B4B] text-[#27211C] text-xs font-mono font-bold hover:bg-[#E6C38E] transition-colors shadow-xs self-start md:self-auto"
-              >
-                <span>{t.categoriesSection.viewAll}</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+                <div
+                  role="tablist"
+                  aria-label="Filter product categories"
+                  className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[#EFE9DF] border border-[#1C1714]/8"
+                >
+                  {CATEGORY_FILTER_TABS.map((tab) => {
+                    const active = categoryFilter === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => setCategoryFilter(tab.id)}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap ${
+                          active
+                            ? "bg-white text-[#1C1714] font-semibold shadow-xs"
+                            : "text-[#5C5046] hover:text-[#1C1714]"
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <Link
+                  href="/products"
+                  className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#1C1714] hover:text-[#8C5E30] transition-colors whitespace-nowrap self-start sm:self-center px-1"
+                >
+                  <span>{t.categoriesSection.viewAll}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {PRODUCT_CATEGORIES.map((cat) => (
-                <div
+            {/* Clean Specimen Cards with Lazy Blur-Up Images */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {filteredCategories.map((cat) => (
+                <article
                   key={cat.id}
-                  className="rounded-2xl bg-white border border-[#D49B4B]/35 shadow-sm overflow-hidden flex flex-col justify-between group hover:border-[#8C5E30] hover:shadow-md transition-all"
+                  className="rounded-xl bg-white border border-[#1C1714]/10 overflow-hidden flex flex-col justify-between group transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C89242]/70 hover:shadow-[0_14px_34px_-18px_rgba(24,20,17,0.2)]"
                 >
                   <div>
-                    <div className="relative aspect-[4/3] w-full bg-[#FAF8F5] overflow-hidden border-b border-[#D49B4B]/20">
+                    <Link
+                      href={`/products?category=${cat.slug}`}
+                      className="block relative aspect-[4/3] w-full bg-[#F5F0E8]/75 overflow-hidden border-b border-[#1C1714]/8"
+                    >
                       <BlurUpProductImage
                         src={cat.image}
                         alt={cat.name}
                         blurDataUrl={getCategoryBlurDataUrl(cat.id)}
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                        className="object-contain p-2.5 group-hover:scale-105"
+                        className="object-contain p-3 group-hover:scale-[1.04]"
                       />
-                      <PlydotcomWatermark variant="stamp" position="bottom-right" className="m-1.5" />
-                    </div>
+                    </Link>
 
-                    <div className="p-4 space-y-1.5">
-                      <h3 className="text-sm sm:text-base font-bold text-[#27211C] group-hover:text-[#8C5E30] transition-colors">
-                        {cat.name}
+                    <div className="p-5 space-y-2">
+                      <h3 className="text-[15px] font-semibold text-[#1C1714] group-hover:text-[#8C5E30] transition-colors leading-snug">
+                        <Link href={`/products?category=${cat.slug}`}>
+                          {cat.name}
+                        </Link>
                       </h3>
-                      <p className="text-xs text-gray-600 leading-relaxed line-clamp-2">
+                      <p className="text-xs text-[#61564C] leading-relaxed line-clamp-2">
                         {cat.shortDescription}
                       </p>
+                      {cat.highlightPoints[0] && (
+                        <p className="text-[11px] font-mono text-[#8C5E30] pt-1 truncate">
+                          {cat.highlightPoints[0]}
+                        </p>
+                      )}
                     </div>
                   </div>
 
-                  <div className="px-4 pb-4 pt-2 flex items-center justify-between border-t border-[#D49B4B]/15">
+                  <div className="px-5 py-3.5 border-t border-[#1C1714]/8 flex items-center justify-between gap-3 bg-[#FCFBF9]">
                     <Link
                       href={`/products?category=${cat.slug}`}
-                      className="text-xs font-mono font-bold text-[#8C5E30] hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[#1C1714] hover:text-[#8C5E30] transition-colors whitespace-nowrap"
                     >
-                      Explore →
+                      <span>Explore</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                     <button
+                      type="button"
                       onClick={() => openQuickEnquiry(cat.name)}
-                      className="px-3 py-1 rounded-lg bg-[#F4EEE5] hover:bg-[#D49B4B] text-[#27211C] text-xs font-semibold transition-colors border border-[#D49B4B]/35"
+                      className="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#1C1714] bg-[#F3EDE4] hover:bg-[#D49B4B] transition-colors whitespace-nowrap"
                     >
                       Enquire
                     </button>
                   </div>
-                </div>
+                </article>
               ))}
             </div>
           </div>
         </section>
 
         {/* ======================================================== */}
-        {/* 4. AUTHORISED DISTRIBUTOR BRANDS (5 Official Brands) */}
+        {/* 4. AUTHORISED DISTRIBUTOR BRANDS (Architectural Matrix) */}
         {/* ======================================================== */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-            <div className="space-y-1.5">
-              <span className="text-xs font-mono font-bold tracking-widest text-[#27211C] uppercase bg-[#E6C38E]/40 px-3 py-1 rounded-full">
-                GENUINE WHOLESALE CHANNELS
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#27211C]">
-                {t.brandsSection.title}
-              </h2>
-              <p className="text-xs sm:text-sm text-gray-600 max-w-xl">
-                {t.brandsSection.subtitle}
-              </p>
-            </div>
-            <Link
-              href="/brands"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#27211C] text-[#D49B4B] text-xs font-mono font-bold hover:bg-[#181411] transition-colors self-start md:self-auto"
-            >
-              <span>Explore Brand Specs</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-            {BRANDS.map((brand) => (
-              <Link
-                key={brand.id}
-                href={`/brands#${brand.id}`}
-                className="p-5 rounded-2xl bg-white border border-[#D49B4B]/40 shadow-sm hover:shadow-md hover:border-[#8C5E30] transition-all flex flex-col items-center text-center space-y-3 group"
-              >
-                <div
-                  className={`w-full h-16 flex items-center justify-center rounded-xl px-3 py-2 ${
-                    brand.darkLogoBg ? "bg-[#27211C]" : "bg-[#FAF8F5] border border-[#D49B4B]/20"
-                  }`}
-                >
-                  <div className="relative w-full h-12">
-                    <Image
-                      src={brand.logo}
-                      alt={`${brand.name} Authorised Distributor Logo`}
-                      fill
-                      className="object-contain"
-                      referrerPolicy="no-referrer"
-                    />
-                  </div>
-                </div>
-                <span className="text-[11px] font-mono font-bold text-[#8C5E30] bg-[#F4EEE5] border border-[#D49B4B]/25 px-2.5 py-0.5 rounded-full">
-                  {brand.badge}
-                </span>
-                <p className="text-xs text-gray-600 line-clamp-3 leading-relaxed">
-                  {brand.description}
+        <section className="bg-white py-16 lg:py-24 border-y border-[#1C1714]/10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+              <div className="space-y-2 max-w-2xl">
+                <p className="text-xs font-mono tracking-[0.14em] text-[#8C5E30] font-semibold">
+                  Genuine Wholesale Channels
                 </p>
+                <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#1C1714] tracking-tight [text-wrap:balance]">
+                  {t.brandsSection.title}
+                </h2>
+                <p className="text-sm text-[#52483F] leading-relaxed">
+                  {t.brandsSection.subtitle}
+                </p>
+              </div>
+              <Link
+                href="/brands"
+                className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[#1C1714] hover:text-[#8C5E30] transition-colors whitespace-nowrap self-start md:self-auto"
+              >
+                <span>Explore Brand Specs</span>
+                <ArrowUpRight className="w-4 h-4" />
               </Link>
-            ))}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 rounded-2xl border border-[#1C1714]/12 overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-[#1C1714]/10 bg-white">
+              {BRANDS.map((brand) => (
+                <Link
+                  key={brand.id}
+                  href={`/brands#${brand.id}`}
+                  className="p-6 flex flex-col justify-between gap-4 hover:bg-[#FAF8F5] transition-colors group"
+                >
+                  <div className="space-y-4">
+                    <div
+                      className={`w-full h-18 rounded-xl flex items-center justify-center px-3.5 py-2.5 ${
+                        brand.darkLogoBg
+                          ? "bg-[#1C1714]"
+                          : "bg-[#FAF8F5] border border-[#1C1714]/8"
+                      }`}
+                    >
+                      <div className="relative w-full h-12">
+                        <Image
+                          src={brand.logo}
+                          alt={`${brand.name} Authorised Distributor Logo`}
+                          fill
+                          sizes="(max-width: 640px) 80vw, (max-width: 1024px) 40vw, 18vw"
+                          className="object-contain"
+                          referrerPolicy="no-referrer"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <p className="text-[11px] font-mono text-[#8C5E30] font-medium">
+                        {brand.badge}
+                      </p>
+                      <p className="text-xs text-[#52483F] leading-relaxed line-clamp-3">
+                        {brand.description}
+                      </p>
+                    </div>
+                  </div>
+
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-[#1C1714] group-hover:text-[#8C5E30] transition-colors">
+                    <span>View Specs</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                  </span>
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
 
         {/* ======================================================== */}
-        {/* 5. WOODWORKING & INTERIOR SERVICES (3 Services) */}
+        {/* 5. SERVICES (Editorial Numbered 3-Column Showcase) */}
         {/* ======================================================== */}
-        <section className="bg-[#F4EEE5] text-[#27211C] py-14 lg:py-20 border-y border-[#D49B4B]/25">
+        <section className="bg-[#F3EDE4] py-16 lg:py-24 border-b border-[#1C1714]/10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-              <div className="space-y-1.5">
-                <span className="text-xs font-mono font-bold tracking-widest text-[#8C5E30] uppercase">
-                  EXPERT WOODWORKING
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#27211C]">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+              <div className="space-y-2 max-w-2xl">
+                <p className="text-xs font-mono tracking-[0.14em] text-[#8C5E30] font-semibold">
+                  Expert Woodworking
+                </p>
+                <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#1C1714] tracking-tight [text-wrap:balance]">
                   {t.servicesSection.title}
                 </h2>
-                <p className="text-xs sm:text-sm text-gray-700 max-w-xl">
+                <p className="text-sm text-[#52483F] leading-relaxed">
                   {t.servicesSection.subtitle}
                 </p>
               </div>
               <Link
                 href="/services"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-[#27211C] border border-[#D49B4B]/45 text-xs font-mono font-bold hover:bg-[#D49B4B] transition-colors shadow-xs self-start md:self-auto"
+                className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[#1C1714] hover:text-[#8C5E30] transition-colors whitespace-nowrap self-start md:self-auto"
               >
                 <span>View All Services</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowUpRight className="w-4 h-4" />
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
               {SERVICES.map((srv, idx) => (
-                <div
+                <article
                   key={srv.id}
-                  className="rounded-2xl bg-white border border-[#D49B4B]/35 shadow-sm overflow-hidden flex flex-col justify-between hover:border-[#8C5E30] hover:shadow-md transition-all group"
+                  className="rounded-xl bg-white border border-[#1C1714]/10 overflow-hidden flex flex-col justify-between group transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-18px_rgba(24,20,17,0.2)]"
                 >
                   <div>
-                    <div className="relative aspect-[4/3] w-full bg-[#FAF8F5] overflow-hidden border-b border-[#D49B4B]/20">
+                    <div className="relative aspect-[4/3] w-full bg-[#FAF8F5] overflow-hidden border-b border-[#1C1714]/8">
                       <Image
                         src={srv.heroImage}
                         alt={srv.title}
                         fill
-                        className="object-contain p-2 group-hover:scale-105 transition-transform duration-300"
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-contain p-3 transition-transform duration-300 group-hover:scale-[1.03]"
                         referrerPolicy="no-referrer"
                       />
-                      <span className="absolute top-2.5 left-2.5 text-[10px] font-mono font-bold text-[#27211C] bg-[#D49B4B] px-2 py-0.5 rounded">
-                        SERVICE 0{idx + 1}
-                      </span>
-                      <PlydotcomWatermark variant="stamp" position="bottom-right" className="m-1.5" />
                     </div>
-                    <div className="p-5 space-y-2">
-                      <h3 className="text-base sm:text-lg font-bold text-[#27211C] group-hover:text-[#8C5E30] transition-colors">
+                    <div className="p-6 space-y-2.5">
+                      <h3 className="text-base sm:text-lg font-semibold text-[#1C1714] group-hover:text-[#8C5E30] transition-colors leading-snug">
+                        <span className="font-mono tabular-nums text-xs text-[#A67432] mr-2">
+                          0{idx + 1}.
+                        </span>
                         {srv.title}
                       </h3>
-                      <p className="text-xs text-gray-600 leading-relaxed line-clamp-3">
+                      <p className="text-xs sm:text-[13px] text-[#61564C] leading-relaxed line-clamp-3">
                         {srv.shortDesc}
                       </p>
                     </div>
                   </div>
 
-                  <div className="px-5 pb-5 pt-3 border-t border-[#D49B4B]/20 flex items-center justify-between">
+                  <div className="px-6 py-4 border-t border-[#1C1714]/8 flex items-center justify-between gap-3 bg-[#FCFBF9]">
                     <Link
                       href={`/services#${srv.id}`}
-                      className="text-xs font-mono font-bold text-[#8C5E30] hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[#1C1714] hover:text-[#8C5E30] transition-colors whitespace-nowrap"
                     >
-                      Learn More →
+                      <span>Learn More</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                     <button
+                      type="button"
                       onClick={() => openQuickEnquiry(srv.enquiryPrefill)}
-                      className="px-3 py-1.5 rounded-lg bg-[#D49B4B] text-[#27211C] text-xs font-bold hover:bg-[#E6C38E] transition-colors"
+                      className="px-3.5 py-1.5 rounded-lg bg-[#1C1714] text-[#FAF8F5] hover:bg-[#322923] text-xs font-semibold transition-colors whitespace-nowrap"
                     >
                       Enquire
                     </button>
                   </div>
-                </div>
+                </article>
               ))}
             </div>
           </div>
         </section>
 
         {/* ======================================================== */}
-        {/* 6. ABOUT & DEPOT OVERVIEW */}
+        {/* 6. ABOUT & SUS GAON DEPOT (Clean Split — No Box-in-Box) */}
         {/* ======================================================== */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center bg-white rounded-3xl border border-[#D49B4B]/40 p-6 sm:p-8 lg:p-10 shadow-sm">
-            {/* Storefront Image */}
-            <div className="lg:col-span-5">
-              <div className="relative aspect-[2/1] rounded-2xl overflow-hidden border border-[#D49B4B]/40 bg-[#FAF8F5]">
-                <Image
-                  src="/assets/aistudio/IMG-20261102-WA0034_68b39730.jpg"
-                  alt="PLYDOTCOM Physical Wholesale Depot Storefront at Sus Gaon, Pune"
-                  fill
-                  className="object-contain p-1"
-                  referrerPolicy="no-referrer"
-                />
-                <PlydotcomWatermark variant="watermark" size="sm" position="bottom-right" className="m-2" />
+        <section className="bg-white py-16 lg:py-24 border-b border-[#1C1714]/10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+              {/* Storefront Photography */}
+              <div className="lg:col-span-6">
+                <div className="relative aspect-[2/1] w-full rounded-2xl overflow-hidden border border-[#1C1714]/12 bg-[#FAF8F5] shadow-[0_18px_40px_-24px_rgba(24,20,17,0.22)]">
+                  <Image
+                    src="/assets/aistudio/IMG-20261102-WA0034_68b39730.jpg"
+                    alt="PLYDOTCOM Physical Wholesale Depot Storefront at Sus Gaon, Pune"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover object-center"
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
               </div>
-            </div>
 
-            {/* About Summary */}
-            <div className="lg:col-span-7 space-y-4">
-              <span className="text-xs font-mono font-bold tracking-widest text-[#27211C] uppercase bg-[#E6C38E]/40 px-3 py-1 rounded-full">
-                ABOUT PLYDOTCOM • SUS GAON, PUNE
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#27211C] leading-snug">
-                {t.aboutTeaser.title}
-              </h2>
-              <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
-                {t.aboutTeaser.description}
-              </p>
-              <div className="pt-2 flex flex-wrap gap-3">
-                <Link
-                  href="/about"
-                  className="px-5 py-2.5 rounded-xl bg-[#27211C] text-[#D49B4B] hover:bg-[#181411] text-xs sm:text-sm font-bold transition-colors flex items-center gap-2"
-                >
-                  <span>{t.aboutTeaser.exploreMore}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  href="/gallery"
-                  className="px-5 py-2.5 rounded-xl border border-[#27211C]/30 text-[#27211C] hover:bg-[#27211C]/10 text-xs sm:text-sm font-medium transition-colors"
-                >
-                  View Depot Gallery
-                </Link>
+              {/* Editorial Story & Key Facts */}
+              <div className="lg:col-span-6 space-y-5">
+                <p className="text-xs font-mono tracking-[0.14em] text-[#8C5E30] font-semibold">
+                  About PLYDOTCOM · Sus Gaon, Pune
+                </p>
+                <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#1C1714] leading-tight [text-wrap:balance]">
+                  {t.aboutTeaser.title}
+                </h2>
+                <p className="text-sm sm:text-[15px] text-[#52483F] leading-relaxed">
+                  {t.aboutTeaser.description}
+                </p>
+
+                {/* Unboxed Key Figures */}
+                <div className="grid grid-cols-3 gap-4 py-4 border-y border-[#1C1714]/10">
+                  <div>
+                    <div className="text-xl sm:text-2xl font-serif font-bold tabular-nums text-[#1C1714]">
+                      5+
+                    </div>
+                    <div className="text-xs text-[#61564C]">Authorised Brands</div>
+                  </div>
+                  <div>
+                    <div className="text-xl sm:text-2xl font-serif font-bold tabular-nums text-[#1C1714]">
+                      8
+                    </div>
+                    <div className="text-xs text-[#61564C]">Material Categories</div>
+                  </div>
+                  <div>
+                    <div className="text-xl sm:text-2xl font-serif font-bold text-[#1C1714]">
+                      Pune
+                    </div>
+                    <div className="text-xs text-[#61564C]">Direct Yard Supply</div>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <Link
+                    href="/about"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#1C1714] text-[#FAF8F5] hover:bg-[#322923] text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
+                  >
+                    <span>{t.aboutTeaser.exploreMore}</span>
+                    <ArrowRight className="w-4 h-4 text-[#D49B4B]" />
+                  </Link>
+                  <Link
+                    href="/gallery"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-[#1C1714]/20 text-[#1C1714] hover:bg-[#FAF8F5] hover:border-[#8C5E30] text-xs sm:text-sm font-medium transition-colors whitespace-nowrap"
+                  >
+                    View Depot Gallery
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
         {/* ======================================================== */}
-        {/* 7. CURATED GALLERY PREVIEW (6 Items) */}
+        {/* 7. CURATED DEPOT & MATERIAL GALLERY (Diverse 6-Tile Grid) */}
         {/* ======================================================== */}
-        <section className="bg-[#F4EEE5] text-[#27211C] py-14 lg:py-20 border-t border-[#D49B4B]/25">
+        <section className="bg-[#FAF8F5] py-16 lg:py-24 border-b border-[#1C1714]/10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
-              <div className="space-y-1">
-                <span className="text-xs font-mono font-bold tracking-widest text-[#8C5E30] uppercase">
-                  SHOWROOM &amp; MATERIALS
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#27211C]">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+              <div className="space-y-1.5">
+                <p className="text-xs font-mono tracking-[0.14em] text-[#8C5E30] font-semibold">
+                  Showroom &amp; Materials
+                </p>
+                <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#1C1714] tracking-tight">
                   Depot &amp; Product Gallery
                 </h2>
               </div>
               <Link
                 href="/gallery"
-                className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[#8C5E30] hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#1C1714] hover:text-[#8C5E30] transition-colors whitespace-nowrap"
               >
-                <span>View Full Gallery →</span>
+                <span>View Full Gallery</span>
+                <ArrowUpRight className="w-4 h-4" />
               </Link>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-              {GALLERY_ITEMS.slice(0, 6).map((item) => (
-                <div
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-5">
+              {curatedGallery.map((item) => (
+                <button
                   key={item.id}
+                  type="button"
                   onClick={() => setSelectedGalleryItem(item)}
-                  className="rounded-xl overflow-hidden bg-white border border-[#D49B4B]/35 shadow-xs cursor-pointer group hover:border-[#8C5E30] hover:shadow-md transition-all flex flex-col justify-between"
+                  className="text-left rounded-xl overflow-hidden bg-white border border-[#1C1714]/10 cursor-pointer group hover:border-[#C89242]/70 hover:shadow-[0_12px_30px_-18px_rgba(24,20,17,0.22)] transition-all flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D49B4B]"
                 >
-                  <div className="relative aspect-[4/3] w-full bg-[#FAF8F5] overflow-hidden">
+                  <div className="relative aspect-[4/3] w-full bg-[#F5F0E8]/70 overflow-hidden">
                     <Image
                       src={item.image}
                       alt={item.title}
                       fill
-                      className="object-contain p-1.5 transition-transform duration-300 group-hover:scale-105"
+                      sizes="(max-width: 768px) 50vw, 33vw"
+                      className="object-contain p-2 transition-transform duration-300 group-hover:scale-[1.04]"
                       referrerPolicy="no-referrer"
                     />
-                    <div className="absolute inset-0 bg-[#27211C]/25 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                      <Eye className="w-4 h-4 text-white drop-shadow" />
+                    <div className="absolute inset-0 bg-[#1C1714]/25 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                      <span className="w-9 h-9 rounded-full bg-white/95 text-[#1C1714] flex items-center justify-center shadow-md">
+                        <Eye className="w-4 h-4" />
+                      </span>
                     </div>
                   </div>
-                  <div className="p-2.5 border-t border-[#D49B4B]/20">
-                    <h4 className="text-[11px] font-bold text-[#27211C] group-hover:text-[#8C5E30] truncate">
-                      {item.title}
-                    </h4>
+                  <div className="px-4 py-3 border-t border-[#1C1714]/8 flex items-center justify-between gap-2 w-full">
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-mono text-[#8C5E30] truncate">
+                        {item.category}
+                      </p>
+                      <h3 className="text-xs sm:text-sm font-semibold text-[#1C1714] group-hover:text-[#8C5E30] transition-colors truncate">
+                        {item.title}
+                      </h3>
+                    </div>
                   </div>
-                </div>
+                </button>
               ))}
             </div>
           </div>
         </section>
 
         {/* ======================================================== */}
-        {/* 8. CONTACT & LOCATION MAP */}
+        {/* 8. VISIT US & LOCATION MAP */}
         {/* ======================================================== */}
-        <section className="bg-white py-14 lg:py-20 border-t border-[#D49B4B]/30">
+        <section className="bg-white py-16 lg:py-24">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-5 space-y-4">
-                <span className="text-xs font-mono font-bold tracking-widest text-[#27211C] uppercase bg-[#E6C38E]/40 px-3 py-1 rounded-full">
-                  VISIT US IN SUS GAON, PUNE
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#27211C]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div className="lg:col-span-5 space-y-5">
+                <p className="text-xs font-mono tracking-[0.14em] text-[#8C5E30] font-semibold">
+                  Visit Us in Sus Gaon, Pune
+                </p>
+                <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#1C1714] leading-tight [text-wrap:balance]">
                   {t.ctaBanner.title}
                 </h2>
-                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                <p className="text-sm text-[#52483F] leading-relaxed">
                   {t.ctaBanner.subtitle}
                 </p>
 
-                <div className="space-y-2 text-xs sm:text-sm text-gray-700 pt-1">
-                  <p className="flex items-start gap-2">
-                    <MapPin className="w-4 h-4 text-[#27211C] shrink-0 mt-0.5" />
+                <div className="space-y-3 pt-2 border-t border-[#1C1714]/10 text-sm text-[#3A312A]">
+                  <p className="flex items-start gap-2.5">
+                    <MapPin className="w-4 h-4 text-[#8C5E30] shrink-0 mt-1" />
                     <span>{BUSINESS.address.full}</span>
                   </p>
-                  <p className="font-mono text-xs text-gray-600 pl-6">
-                    Phones: {BUSINESS.phones.primary.display} • {BUSINESS.phones.alternative.display}
+                  <p className="font-mono tabular-nums text-xs text-[#61564C] pl-6.5">
+                    {BUSINESS.phones.primary.display} · {BUSINESS.phones.alternative.display}
                   </p>
                 </div>
 
                 <div className="pt-2 flex flex-wrap gap-2.5">
                   <a
                     href={BUSINESS.phones.primary.link}
-                    className="px-4 py-2.5 rounded-xl bg-[#27211C] text-[#D49B4B] font-bold text-xs flex items-center gap-1.5 hover:bg-[#181411] transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1C1714] text-[#FAF8F5] font-semibold text-xs hover:bg-[#322923] transition-colors whitespace-nowrap"
                   >
-                    <Phone className="w-3.5 h-3.5" />
+                    <Phone className="w-3.5 h-3.5 text-[#D49B4B]" />
                     <span>{t.ctaBanner.callNow}</span>
                   </a>
                   <a
                     href={`https://wa.me/${BUSINESS.phones.primary.clean}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-4 py-2.5 rounded-xl bg-[#128C7E] text-white font-bold text-xs flex items-center gap-1.5 hover:bg-[#0E6D62] transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#128C7E] text-white font-semibold text-xs hover:bg-[#0E6D62] transition-colors whitespace-nowrap"
                   >
                     <MessageCircle className="w-3.5 h-3.5 fill-current" />
                     <span>{t.ctaBanner.whatsappUs}</span>
@@ -574,7 +681,7 @@ export default function HomePage() {
                     href={BUSINESS.address.directionsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-4 py-2.5 rounded-xl border border-[#27211C]/30 text-[#27211C] font-mono font-semibold text-xs flex items-center gap-1.5 hover:bg-gray-50 transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#1C1714]/20 text-[#1C1714] font-medium text-xs hover:bg-[#FAF8F5] hover:border-[#8C5E30] transition-colors whitespace-nowrap"
                   >
                     <span>Directions</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -582,7 +689,7 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="lg:col-span-7 h-64 sm:h-80 rounded-2xl overflow-hidden border border-[#D49B4B]/50 shadow-md">
+              <div className="lg:col-span-7 h-72 sm:h-96 rounded-2xl overflow-hidden border border-[#1C1714]/12 shadow-sm">
                 <iframe
                   title="PLYDOTCOM Sus Gaon Pune Depot Map"
                   src={BUSINESS.address.googleMapsEmbedUrl}
@@ -598,7 +705,7 @@ export default function HomePage() {
         </section>
       </main>
 
-      {/* Global Footer */}
+      {/* Dark Espresso Global Footer */}
       <Footer />
 
       {/* Lightbox for Gallery Preview */}

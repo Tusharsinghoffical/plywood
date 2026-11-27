@@ -153,12 +153,31 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom Legal, Trademark & Copyright notice */}
-        <div className="mt-12 pt-8 border-t border-[#D49B4B]/20 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#B8ACA0] font-mono">
-          <p>© {currentYear} {BUSINESS.name} — Wholesale Plywood &amp; Interior Solutions, Pune. All rights reserved.</p>
-          <p className="text-center md:text-right">
-            All brand names, trademarks and logos are property of their respective owners.
-          </p>
+        {/* Bottom Legal, Trademark, Copyright & Developer Credit */}
+        <div className="mt-12 pt-8 border-t border-[#D49B4B]/20 space-y-3 text-xs text-[#B8ACA0] font-mono">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-3">
+            <p className="text-center md:text-left">
+              © {currentYear} {BUSINESS.name} — Wholesale Plywood &amp; Interior Solutions, Pune. All rights reserved.
+            </p>
+            <p className="text-center md:text-right">
+              All brand names, trademarks and logos are property of their respective owners.
+            </p>
+          </div>
+          <div className="pt-3 border-t border-[#D49B4B]/10 flex flex-wrap items-center justify-center md:justify-between gap-2 text-[#CFC5B9]">
+            <span>
+              Developed &amp; Maintained by{" "}
+              <strong className="text-[#FAF8F5] font-semibold">Tushar Singh</strong>
+            </span>
+            <a
+              href="https://www.codewithtushar.me/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-[#E6C38E] hover:text-[#FAF8F5] hover:underline font-semibold transition-colors whitespace-nowrap"
+            >
+              <span>Connect here (codewithtushar.me)</span>
+              <ExternalLink className="w-3 h-3 shrink-0" />
+            </a>
+          </div>
         </div>
       </div>
     </footer>

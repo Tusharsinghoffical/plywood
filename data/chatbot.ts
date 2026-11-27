@@ -194,12 +194,13 @@ export class StaticChatEngine implements ChatEngine {
       raw.includes("century") ||
       raw.includes("greenply") ||
       raw.includes("archid") ||
-      raw.includes("royale")
+      raw.includes("royale") ||
+      raw.includes("recold")
     ) {
       return {
         id: "msg-" + Date.now(),
         sender: "bot",
-        text: "PLYDOTCOM is an Authorised Wholesale Distributor for: CenturyPly, ArchidPly, Greenply, and Royale Touche.",
+        text: "PLYDOTCOM is an Authorised Wholesale Distributor for: CenturyPly, ArchidPly, Greenply, Royale Touche, and Recold Ply.",
         timestamp: time,
         quickReplies: ["Product Enquiry", "Get a Quote"],
         actionLink: {
