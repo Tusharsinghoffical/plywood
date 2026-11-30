@@ -26,12 +26,12 @@ export default function BlurUpProductImage({
   if (hasError) {
     return (
       <div
-        className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#F4EEE5] to-[#E8DBC8] p-4 text-center"
+        className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#F5EFE6] to-[#EAD0A8]/55 p-4 text-center"
         role="img"
         aria-label={alt}
       >
-        <Layers className="w-7 h-7 text-[#8C5E30]/75" />
-        <span className="text-xs font-medium text-[#5C4B3B] line-clamp-2">
+        <Layers className="w-7 h-7 text-[#035B6B]/80" />
+        <span className="text-xs font-medium text-[#3D555C] line-clamp-2">
           {alt}
         </span>
       </div>

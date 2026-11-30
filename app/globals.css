@@ -8,16 +8,16 @@
 
 @layer base {
   :root {
-    --ply-primary: #27211C;
-    --ply-deep: #181411;
-    --ply-gold: #D49B4B;
-    --ply-beige: #E6C38E;
+    --ply-primary: #035B6B;
+    --ply-deep: #024552;
+    --ply-gold: #DFB47A;
+    --ply-beige: #EAD0A8;
     --ply-offwhite: #FAF8F5;
-    --ply-charcoal: #181411;
-    --ply-wood: #B88644;
-    --ply-wood-dark: #8C5E30;
+    --ply-charcoal: #0B2B33;
+    --ply-wood: #C49658;
+    --ply-wood-dark: #8F6832;
     --ply-whatsapp: #128C7E;
-    --ply-call: #1565C0;
+    --ply-call: #035B6B;
   }
 
   html {
@@ -43,14 +43,14 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #EFE6D8;
+  background: #F2EAE0;
 }
 ::-webkit-scrollbar-thumb {
-  background: #C48A3A;
+  background: #035B6B;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #9A6B26;
+  background: #024552;
 }
 
 /* Animated success checkmark & celebratory transitions */

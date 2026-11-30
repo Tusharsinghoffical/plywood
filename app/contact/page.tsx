@@ -227,7 +227,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-[100dvh] bg-[#FAF8F5] text-[#181411] flex flex-col font-sans selection:bg-[#D49B4B] selection:text-[#27211C]">
+    <div className="min-h-[100dvh] bg-[#FAF8F5] text-[#0B2B33] flex flex-col font-sans selection:bg-[#DFB47A] selection:text-[#023842]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd) }}
@@ -243,18 +243,18 @@ export default function ContactPage() {
 
       <main className="flex-1 overflow-x-clip">
         {/* Header */}
-        <section className="bg-gradient-to-b from-[#F4EEE5] to-[#FAF8F5] text-[#27211C] py-14 lg:py-20 border-b border-[#D49B4B]/30">
+        <section className="bg-gradient-to-b from-[#F5EFE6] to-[#FAF8F5] text-[#0B2B33] py-14 lg:py-20 border-b border-[#035B6B]/15">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <span className="text-xs font-mono font-bold tracking-widest text-[#8C5E30] uppercase bg-white px-3 py-1 rounded-full border border-[#D49B4B]/35 shadow-xs self-start">
+              <span className="text-xs font-mono font-bold tracking-widest text-[#035B6B] uppercase bg-white px-3 py-1 rounded-full border border-[#035B6B]/20 shadow-xs self-start">
                 TRADE INQUIRIES &amp; DEPOT VISIT
               </span>
               <PlydotcomWatermark variant="hero-badge" />
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black text-[#27211C] leading-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black text-[#0B2B33] leading-tight">
               Contact PLYDOTCOM
             </h1>
-            <p className="text-sm sm:text-base text-gray-700 max-w-2xl leading-relaxed">
+            <p className="text-sm sm:text-base text-[#3D555C] max-w-2xl leading-relaxed">
               Connect directly with our wholesale trade desk in Sus Gaon, Pune. Enquire via WhatsApp, phone call, or submit the quotation form below.
             </p>
           </div>
@@ -268,18 +268,18 @@ export default function ContactPage() {
             {/* Left 5 Cols: Verified Business Contact Information */}
             <div className="lg:col-span-5 space-y-8">
               <div className="space-y-3">
-                <span className="text-xs font-mono font-bold tracking-widest text-[#27211C] uppercase bg-[#E6C38E]/40 px-3 py-1 rounded-full">
+                <span className="text-xs font-mono font-bold tracking-widest text-[#035B6B] uppercase bg-[#DFB47A]/25 border border-[#DFB47A]/40 px-3 py-1 rounded-full">
                   DEPOT &amp; SHOWROOM
                 </span>
-                <h2 className="text-2xl font-serif font-bold text-[#27211C]">
+                <h2 className="text-2xl font-serif font-bold text-[#0B2B33]">
                   Sus Gaon Trade Counter
                 </h2>
-                <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#3D555C] leading-relaxed">
                   Located near Shetty Garage on Sus-Pashan Road, our depot handles direct vehicle loading, pallet distribution, and carpenter cutting orders.
                 </p>
 
                 {/* Depot Real Storefront Photo */}
-                <div className="rounded-2xl overflow-hidden border border-[#D49B4B]/40 shadow-md bg-[#FAF8F5]">
+                <div className="rounded-2xl overflow-hidden border border-[#035B6B]/20 shadow-md bg-[#FAF8F5]">
                   <div className="relative aspect-[2/1] w-full">
                     <Image
                       src="/assets/aistudio/IMG-20261102-WA0034_68b39730.jpg"
@@ -291,28 +291,28 @@ export default function ContactPage() {
                     />
                     <PlydotcomWatermark variant="watermark" size="md" position="bottom-right" className="m-2" />
                   </div>
-                  <div className="px-3.5 py-2 bg-[#F4EEE5] border-t border-[#D49B4B]/30 text-[11px] font-mono text-[#8C5E30] flex items-center justify-between">
+                  <div className="px-3.5 py-2 bg-[#F5EFE6] border-t border-[#035B6B]/15 text-[11px] font-mono text-[#8F6832] flex items-center justify-between">
                     <span>Depot Entrance • Sus Gaon</span>
-                    <span className="text-[#27211C] font-bold">Pune - 411021</span>
+                    <span className="text-[#035B6B] font-bold">Pune - 411021</span>
                   </div>
                 </div>
               </div>
 
               {/* Verified Information Cards */}
-              <div className="space-y-4 text-xs sm:text-sm text-gray-800">
+              <div className="space-y-4 text-xs sm:text-sm text-[#3D555C]">
                 {/* Address Card */}
-                <div className="p-4 rounded-2xl bg-white border border-[#D49B4B]/40 shadow-sm flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-[#27211C] shrink-0 mt-0.5" />
+                <div className="p-4 rounded-2xl bg-white border border-[#035B6B]/18 shadow-sm flex items-start gap-3">
+                  <MapPin className="w-5 h-5 text-[#035B6B] shrink-0 mt-0.5" />
                   <div className="space-y-1">
-                    <strong className="block font-bold text-[#27211C]">Depot Address:</strong>
-                    <address className="not-italic leading-relaxed text-gray-700">
+                    <strong className="block font-bold text-[#0B2B33]">Depot Address:</strong>
+                    <address className="not-italic leading-relaxed text-[#3D555C]">
                       {BUSINESS.address.full}
                     </address>
                     <a
                       href={BUSINESS.address.directionsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-mono font-bold text-[#27211C] hover:underline pt-1"
+                      className="inline-flex items-center gap-1 text-xs font-mono font-bold text-[#035B6B] hover:text-[#8F6832] hover:underline pt-1"
                     >
                       <span>Get Driving Directions</span>
                       <ExternalLink className="w-3 h-3" />
@@ -321,36 +321,36 @@ export default function ContactPage() {
                 </div>
 
                 {/* Phones Card */}
-                <div className="p-4 rounded-2xl bg-white border border-[#D49B4B]/40 shadow-sm flex items-start gap-3">
-                  <Phone className="w-5 h-5 text-[#27211C] shrink-0 mt-0.5" />
+                <div className="p-4 rounded-2xl bg-white border border-[#035B6B]/18 shadow-sm flex items-start gap-3">
+                  <Phone className="w-5 h-5 text-[#035B6B] shrink-0 mt-0.5" />
                   <div className="space-y-1 font-mono">
-                    <strong className="block font-sans font-bold text-[#27211C]">Direct Phone Lines:</strong>
+                    <strong className="block font-sans font-bold text-[#0B2B33]">Direct Phone Lines:</strong>
                     <p>
-                      <a href={BUSINESS.phones.primary.link} className="hover:underline font-bold text-gray-900">
+                      <a href={BUSINESS.phones.primary.link} className="hover:underline font-bold text-[#0B2B33]">
                         {BUSINESS.phones.primary.display}
                       </a>{" "}
-                      <span className="text-xs text-gray-500">(Primary Phone &amp; WhatsApp)</span>
+                      <span className="text-xs text-[#4A6269]">(Primary Phone &amp; WhatsApp)</span>
                     </p>
                     <p>
-                      <a href={BUSINESS.phones.alternative.link} className="hover:underline text-gray-800">
+                      <a href={BUSINESS.phones.alternative.link} className="hover:underline text-[#3D555C]">
                         {BUSINESS.phones.alternative.display}
                       </a>{" "}
-                      <span className="text-xs text-gray-500">(Alternative Contact)</span>
+                      <span className="text-xs text-[#4A6269]">(Alternative Contact)</span>
                     </p>
                   </div>
                 </div>
 
                 {/* Email & Web Card */}
-                <div className="p-4 rounded-2xl bg-white border border-[#D49B4B]/40 shadow-sm flex items-start gap-3">
-                  <Mail className="w-5 h-5 text-[#27211C] shrink-0 mt-0.5" />
+                <div className="p-4 rounded-2xl bg-white border border-[#035B6B]/18 shadow-sm flex items-start gap-3">
+                  <Mail className="w-5 h-5 text-[#035B6B] shrink-0 mt-0.5" />
                   <div className="space-y-1">
-                    <strong className="block font-bold text-[#27211C]">Electronic Mail:</strong>
+                    <strong className="block font-bold text-[#0B2B33]">Electronic Mail:</strong>
                     <p className="font-mono text-xs">
-                      <a href={`mailto:${BUSINESS.email}`} className="hover:underline">
+                      <a href={`mailto:${BUSINESS.email}`} className="text-[#035B6B] hover:underline">
                         {BUSINESS.email}
                       </a>
                     </p>
-                    <p className="font-mono text-xs text-gray-500">
+                    <p className="font-mono text-xs text-[#4A6269]">
                       Website: {BUSINESS.website}
                     </p>
                   </div>
@@ -359,7 +359,7 @@ export default function ContactPage() {
 
               {/* Direct WhatsApp Quick Connect Boxes */}
               <div className="space-y-2 pt-2">
-                <span className="text-xs font-mono font-bold text-[#27211C] uppercase">
+                <span className="text-xs font-mono font-bold text-[#035B6B] uppercase">
                   Direct WhatsApp Channels:
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -392,16 +392,16 @@ export default function ContactPage() {
               </div>
 
               {/* Official Trade Visiting Card */}
-              <div className="p-4 rounded-2xl bg-white border border-[#D49B4B]/40 text-[#27211C] shadow-sm space-y-3">
+              <div className="p-4 rounded-2xl bg-white border border-[#035B6B]/20 text-[#0B2B33] shadow-sm space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-mono font-bold text-[#8C5E30] uppercase tracking-wider">
+                  <span className="text-[11px] font-mono font-bold text-[#8F6832] uppercase tracking-wider">
                     OFFICIAL TRADE VISITING CARD
                   </span>
-                  <span className="text-[10px] font-mono bg-[#F4EEE5] border border-[#D49B4B]/30 px-2 py-0.5 rounded text-[#27211C] font-semibold">
+                  <span className="text-[10px] font-mono bg-[#F5EFE6] border border-[#DFB47A]/45 px-2 py-0.5 rounded text-[#035B6B] font-semibold">
                     DIRECT CONTACT
                   </span>
                 </div>
-                <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#FAF8F5] border border-[#D49B4B]/30">
+                <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#FAF8F5] border border-[#035B6B]/15">
                   <Image
                     src="/assets/aistudio/IMG-20261102-WA0028_86c50157.jpg"
                     alt="PLYDOTCOM Founder Rakesh Patil Official Trade Visiting Card"
@@ -410,7 +410,7 @@ export default function ContactPage() {
                     referrerPolicy="no-referrer"
                   />
                 </div>
-                <p className="text-[11px] text-gray-600 leading-relaxed">
+                <p className="text-[11px] text-[#4A6269] leading-relaxed">
                   Founder Rakesh Patil • Tapkir Wasti, Sus Gaon, Pune. Save or screenshot for direct trade dispatch.
                 </p>
               </div>
@@ -420,16 +420,16 @@ export default function ContactPage() {
             <div className="lg:col-span-7">
               <div
                 id="contact-form"
-                className="p-5 sm:p-8 lg:p-10 rounded-3xl bg-white border-2 border-[#D49B4B]/50 shadow-2xl space-y-6"
+                className="p-5 sm:p-8 lg:p-10 rounded-3xl bg-white border-2 border-[#035B6B]/25 shadow-2xl space-y-6"
               >
-                <div className="space-y-1 pb-3 border-b border-[#D49B4B]/20">
-                  <span className="text-xs font-mono font-bold tracking-widest text-[#27211C] uppercase">
+                <div className="space-y-1 pb-3 border-b border-[#035B6B]/15">
+                  <span className="text-xs font-mono font-bold tracking-widest text-[#8F6832] uppercase">
                     ONLINE SPECIFICATION FORM
                   </span>
-                  <h3 className="text-2xl font-serif font-bold text-[#27211C]">
+                  <h3 className="text-2xl font-serif font-bold text-[#0B2B33]">
                     Request a Wholesale Quote
                   </h3>
-                  <p className="text-xs text-gray-600 leading-relaxed">
+                  <p className="text-xs text-[#4A6269] leading-relaxed">
                     Submit your sheet requirements, brand choice, or service interest. Your enquiry opens directly in WhatsApp or Email with zero fake delays.
                   </p>
                 </div>
@@ -464,7 +464,7 @@ export default function ContactPage() {
 
                     {/* Name */}
                     <div>
-                      <label htmlFor="contact-name" className="block text-xs font-mono font-bold text-[#27211C] mb-1">
+                      <label htmlFor="contact-name" className="block text-xs font-mono font-bold text-[#0B2B33] mb-1">
                         Full Name <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -477,7 +477,7 @@ export default function ContactPage() {
                           setDraft(upd);
                         }}
                         placeholder="e.g. Rajesh Shinde"
-                        className="w-full px-4 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#D49B4B]/40 text-base sm:text-sm focus:outline-none focus:ring-1 focus:ring-[#27211C]"
+                        className="w-full px-4 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#035B6B]/25 text-base sm:text-sm text-[#0B2B33] focus:outline-none focus:ring-1 focus:ring-[#035B6B]"
                       />
                       {errors.fullName && (
                         <p className="text-[11px] text-red-500 mt-1">{errors.fullName}</p>
@@ -489,13 +489,13 @@ export default function ContactPage() {
                       {/* Mobile Number Field */}
                       <div>
                         <div className="flex items-center justify-between mb-1">
-                          <label htmlFor="contact-phone" className="block text-xs font-mono font-bold text-[#27211C]">
+                          <label htmlFor="contact-phone" className="block text-xs font-mono font-bold text-[#0B2B33]">
                             Mobile Number <span className="text-red-500">*</span>
                           </label>
                           {phoneTouched && (
                             <span
                               className={`text-[10px] font-mono font-semibold ${
-                                phoneFeedback.isValid ? "text-green-600" : "text-amber-600"
+                                phoneFeedback.isValid ? "text-green-600" : "text-[#8F6832]"
                               }`}
                             >
                               {cleanPhone.length}/10 digits
@@ -522,12 +522,12 @@ export default function ContactPage() {
                               }
                             }}
                             placeholder="e.g. 9823012345"
-                            className={`w-full px-4 py-2.5 pr-10 rounded-xl bg-[#FAF8F5] text-base sm:text-sm transition-all focus:outline-none border ${
+                            className={`w-full px-4 py-2.5 pr-10 rounded-xl bg-[#FAF8F5] text-base sm:text-sm text-[#0B2B33] transition-all focus:outline-none border ${
                               phoneTouched && draft.phone.trim()
                                 ? phoneFeedback.isValid
                                   ? "border-green-500 focus:ring-2 focus:ring-green-500/20 bg-green-50/20"
                                   : "border-red-400 focus:ring-2 focus:ring-red-400/20 bg-red-50/20"
-                                : "border-[#D49B4B]/40 focus:ring-1 focus:ring-[#27211C]"
+                                : "border-[#035B6B]/25 focus:ring-1 focus:ring-[#035B6B]"
                             }`}
                           />
                           <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
@@ -557,13 +557,13 @@ export default function ContactPage() {
                       {/* Email Address Field */}
                       <div>
                         <div className="flex items-center justify-between mb-1">
-                          <label htmlFor="contact-email" className="block text-xs font-mono font-bold text-[#27211C]">
-                            Email Address <span className="text-gray-400 font-normal">(Optional)</span>
+                          <label htmlFor="contact-email" className="block text-xs font-mono font-bold text-[#0B2B33]">
+                            Email Address <span className="text-[#4A6269] font-normal">(Optional)</span>
                           </label>
                           {draft.email.trim() && (
                             <span
                               className={`text-[10px] font-mono ${
-                                emailFeedback.isValid ? "text-green-600" : "text-amber-600"
+                                emailFeedback.isValid ? "text-green-600" : "text-[#8F6832]"
                               }`}
                             >
                               {emailFeedback.isValid ? "Valid" : "Check format"}
@@ -589,12 +589,12 @@ export default function ContactPage() {
                               }
                             }}
                             placeholder="name@example.com"
-                            className={`w-full px-4 py-2.5 pr-10 rounded-xl bg-[#FAF8F5] text-base sm:text-sm transition-all focus:outline-none border ${
+                            className={`w-full px-4 py-2.5 pr-10 rounded-xl bg-[#FAF8F5] text-base sm:text-sm text-[#0B2B33] transition-all focus:outline-none border ${
                               emailTouched && draft.email.trim()
                                 ? emailFeedback.isValid
                                   ? "border-green-500 focus:ring-2 focus:ring-green-500/20 bg-green-50/20"
                                   : "border-red-400 focus:ring-2 focus:ring-red-400/20 bg-red-50/20"
-                                : "border-[#D49B4B]/40 focus:ring-1 focus:ring-[#27211C]"
+                                : "border-[#035B6B]/25 focus:ring-1 focus:ring-[#035B6B]"
                             }`}
                           />
                           <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
@@ -625,7 +625,7 @@ export default function ContactPage() {
                     {/* Buyer Profile & Category */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label htmlFor="contact-buyer-type" className="block text-xs font-mono font-bold text-[#27211C] mb-1">
+                        <label htmlFor="contact-buyer-type" className="block text-xs font-mono font-bold text-[#0B2B33] mb-1">
                           I am a...
                         </label>
                         <select
@@ -635,7 +635,7 @@ export default function ContactPage() {
                             const upd = saveEnquiryDraft({ buyerType: e.target.value });
                             setDraft(upd);
                           }}
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#D49B4B]/40 text-base sm:text-xs focus:outline-none focus:ring-1 focus:ring-[#27211C]"
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#035B6B]/25 text-base sm:text-xs text-[#0B2B33] focus:outline-none focus:ring-1 focus:ring-[#035B6B]"
                         >
                           <option value="Homeowner">Homeowner</option>
                           <option value="Architect & Designer">Architect &amp; Designer</option>
@@ -647,7 +647,7 @@ export default function ContactPage() {
                       </div>
 
                       <div>
-                        <label htmlFor="contact-interest" className="block text-xs font-mono font-bold text-[#27211C] mb-1">
+                        <label htmlFor="contact-interest" className="block text-xs font-mono font-bold text-[#0B2B33] mb-1">
                           Interested In
                         </label>
                         <select
@@ -657,7 +657,7 @@ export default function ContactPage() {
                             const upd = saveEnquiryDraft({ interestedIn: e.target.value });
                             setDraft(upd);
                           }}
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#D49B4B]/40 text-base sm:text-xs focus:outline-none focus:ring-1 focus:ring-[#27211C]"
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#035B6B]/25 text-base sm:text-xs text-[#0B2B33] focus:outline-none focus:ring-1 focus:ring-[#035B6B]"
                         >
                           <option value="Plywood & Block Boards">Plywood &amp; Block Boards</option>
                           <option value="Laminates & Veneers">Laminates &amp; Veneers</option>
@@ -676,7 +676,7 @@ export default function ContactPage() {
 
                     {/* Requirement Message */}
                     <div>
-                      <label htmlFor="contact-msg" className="block text-xs font-mono font-bold text-[#27211C] mb-1">
+                      <label htmlFor="contact-msg" className="block text-xs font-mono font-bold text-[#0B2B33] mb-1">
                         Requirement Details / Cut-List / Quantities
                       </label>
                       <textarea
@@ -688,7 +688,7 @@ export default function ContactPage() {
                           setDraft(upd);
                         }}
                         placeholder="Mention sheet quantities, thickness (e.g., 18mm BWP), preferred brands (CenturyPly, Greenply, Royale Touche), or delivery site location in Pune..."
-                        className="w-full px-4 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#D49B4B]/40 text-base sm:text-sm focus:outline-none focus:ring-1 focus:ring-[#27211C] resize-none"
+                        className="w-full px-4 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#035B6B]/25 text-base sm:text-sm text-[#0B2B33] focus:outline-none focus:ring-1 focus:ring-[#035B6B] resize-none"
                       />
                     </div>
 
@@ -710,7 +710,7 @@ export default function ContactPage() {
                             window.location.href = res.mailtoUrl;
                           }
                         }}
-                        className="px-6 py-3 rounded-xl bg-[#27211C] text-[#D49B4B] hover:bg-[#181411] hover:text-[#FAF8F5] font-mono text-xs font-bold transition-colors"
+                        className="px-6 py-3 rounded-xl bg-[#035B6B] text-[#DFB47A] hover:bg-[#024552] hover:text-white font-mono text-xs font-bold transition-colors"
                       >
                         Send by Email
                       </button>
@@ -731,9 +731,9 @@ export default function ContactPage() {
 
         {/* Lazy Google Maps Embed Section */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-          <div className="rounded-3xl overflow-hidden border-2 border-[#D49B4B]/40 shadow-xl bg-white space-y-2 p-3">
-            <div className="px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-gray-700">
-              <span className="font-bold text-[#27211C]">📍 PLYDOTCOM Interactive Map</span>
+          <div className="rounded-3xl overflow-hidden border-2 border-[#035B6B]/20 shadow-xl bg-white space-y-2 p-3">
+            <div className="px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#3D555C]">
+              <span className="font-bold text-[#035B6B]">📍 PLYDOTCOM Interactive Map</span>
               <span>Sus-Pashan Road, Sus Gaon, Pune – 411021</span>
             </div>
             <div className="h-64 sm:h-80 lg:h-96 w-full rounded-2xl overflow-hidden">

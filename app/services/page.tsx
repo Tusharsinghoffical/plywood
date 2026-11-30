@@ -25,9 +25,9 @@ export default function ServicesPage() {
   };
 
   const getServiceIcon = (id: string) => {
-    if (id === "carpentry") return <Hammer className="w-6 h-6 text-[#D49B4B]" />;
-    if (id === "architectural-design") return <Compass className="w-6 h-6 text-[#D49B4B]" />;
-    return <Building className="w-6 h-6 text-[#D49B4B]" />;
+    if (id === "carpentry") return <Hammer className="w-6 h-6 text-[#035B6B]" />;
+    if (id === "architectural-design") return <Compass className="w-6 h-6 text-[#035B6B]" />;
+    return <Building className="w-6 h-6 text-[#035B6B]" />;
   };
 
   const servicesJsonLd = {
@@ -50,7 +50,7 @@ export default function ServicesPage() {
   };
 
   return (
-    <div className="min-h-[100dvh] bg-[#FAF8F5] text-[#181411] flex flex-col font-sans selection:bg-[#D49B4B] selection:text-[#27211C]">
+    <div className="min-h-[100dvh] bg-[#FAF8F5] text-[#0B2B33] flex flex-col font-sans selection:bg-[#DFB47A] selection:text-[#023842]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesJsonLd) }}
@@ -63,28 +63,28 @@ export default function ServicesPage() {
 
       <main className="flex-1 overflow-x-clip">
         {/* Header with Blueprint Grid motif */}
-        <section className="bg-gradient-to-b from-[#F4EEE5] to-[#FAF8F5] text-[#27211C] py-14 lg:py-20 border-b border-[#D49B4B]/30 relative overflow-hidden">
+        <section className="bg-gradient-to-b from-[#F5EFE6] to-[#FAF8F5] text-[#0B2B33] py-14 lg:py-20 border-b border-[#035B6B]/15 relative overflow-hidden">
           {/* Blueprint Grid background (Motif 4) */}
           <div
             className="absolute inset-0 opacity-15 pointer-events-none"
             style={{
               backgroundImage:
-                "linear-gradient(rgba(140, 94, 48, 0.16) 1px, transparent 1px), linear-gradient(90deg, rgba(140, 94, 48, 0.16) 1px, transparent 1px)",
+                "linear-gradient(rgba(3, 91, 107, 0.16) 1px, transparent 1px), linear-gradient(90deg, rgba(3, 91, 107, 0.16) 1px, transparent 1px)",
               backgroundSize: "32px 32px",
             }}
           />
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 relative z-10">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <span className="text-xs font-mono font-bold tracking-widest text-[#8C5E30] uppercase bg-white px-3 py-1 rounded-full border border-[#D49B4B]/35 shadow-xs self-start">
+              <span className="text-xs font-mono font-bold tracking-widest text-[#035B6B] uppercase bg-white px-3 py-1 rounded-full border border-[#DFB47A]/55 shadow-xs self-start">
                 CRAFTSMANSHIP &amp; SPATIAL PLANNING
               </span>
               <PlydotcomWatermark variant="hero-badge" />
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black text-[#27211C] leading-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black text-[#0B2B33] leading-tight">
               Woodworking &amp; Interior Services
             </h1>
-            <p className="text-sm sm:text-base text-gray-700 max-w-2xl leading-relaxed">
+            <p className="text-sm sm:text-base text-[#3D555C] max-w-2xl leading-relaxed">
               Bridging direct wholesale plywood supply with on-site carpentry precision, architectural layout drawings, and complete residential &amp; commercial interior coordination in Pune.
             </p>
           </div>
@@ -98,12 +98,12 @@ export default function ServicesPage() {
             <div
               key={srv.id}
               id={srv.id}
-              className="p-5 sm:p-8 lg:p-10 rounded-3xl bg-white border border-[#D49B4B]/40 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 items-center relative overflow-hidden"
+              className="p-5 sm:p-8 lg:p-10 rounded-3xl bg-white border border-[#035B6B]/18 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 items-center relative overflow-hidden"
             >
               {/* Left Column: Visual representation */}
               <div className={`lg:col-span-5 space-y-4 ${idx % 2 === 1 ? "lg:order-2" : ""}`}>
                 <div
-                  className={`relative w-full mx-auto rounded-2xl overflow-hidden bg-[#FAF8F5] border border-[#D49B4B]/40 shadow-sm ${
+                  className={`relative w-full mx-auto rounded-2xl overflow-hidden bg-[#FAF8F5] border border-[#035B6B]/15 shadow-sm ${
                     srv.aspectRatio === "2/3"
                       ? "max-w-[260px] sm:max-w-xs aspect-[2/3]"
                       : srv.aspectRatio === "16/9"
@@ -119,7 +119,7 @@ export default function ServicesPage() {
                     referrerPolicy="no-referrer"
                   />
                   <PlydotcomWatermark variant="stamp" position="bottom-right" className="m-2" />
-                  <div className="absolute top-3 left-3 p-2.5 rounded-xl bg-white/95 border border-[#D49B4B]/40 shadow-xs">
+                  <div className="absolute top-3 left-3 p-2.5 rounded-xl bg-white/95 border border-[#DFB47A]/55 shadow-xs">
                     {getServiceIcon(srv.id)}
                   </div>
                 </div>
@@ -128,30 +128,30 @@ export default function ServicesPage() {
               {/* Right Column: Description, Scope & Deliverables */}
               <div className={`lg:col-span-7 space-y-5 ${idx % 2 === 1 ? "lg:order-1" : ""}`}>
                 <div className="space-y-1">
-                  <span className="text-xs font-mono font-bold text-[#27211C] uppercase tracking-wider">
+                  <span className="text-xs font-mono font-bold text-[#035B6B] uppercase tracking-wider">
                     SERVICE 0{idx + 1} • PUNE
                   </span>
-                  <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#27211C]">
+                  <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#0B2B33]">
                     {srv.title}
                   </h2>
-                  <p className="text-xs font-mono text-[#D49B4B] font-semibold">
+                  <p className="text-xs font-mono text-[#8F6832] font-semibold">
                     {srv.subtitle}
                   </p>
                 </div>
 
-                <p className="text-sm text-gray-700 leading-relaxed">
+                <p className="text-sm text-[#3D555C] leading-relaxed">
                   {srv.overview}
                 </p>
 
                 {/* Scope Points */}
                 <div className="space-y-2">
-                  <h3 className="text-xs font-mono font-bold text-[#27211C] uppercase">
+                  <h3 className="text-xs font-mono font-bold text-[#035B6B] uppercase">
                     Core Capabilities:
                   </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-gray-700">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#0B2B33]">
                     {srv.scopePoints.map((pt, i) => (
                       <div key={i} className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#27211C] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#035B6B] shrink-0 mt-0.5" />
                         <span>{pt}</span>
                       </div>
                     ))}
@@ -159,14 +159,14 @@ export default function ServicesPage() {
                 </div>
 
                 {/* Deliverables */}
-                <div className="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#D49B4B]/30 space-y-1.5">
-                  <span className="text-[11px] font-mono font-bold text-[#27211C] uppercase">
+                <div className="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#035B6B]/15 space-y-1.5">
+                  <span className="text-[11px] font-mono font-bold text-[#035B6B] uppercase">
                     Key Deliverables:
                   </span>
-                  <ul className="text-xs text-gray-700 space-y-1">
+                  <ul className="text-xs text-[#3D555C] space-y-1">
                     {srv.deliverables.map((del, i) => (
                       <li key={i} className="flex items-center gap-1.5">
-                        <span className="text-[#D49B4B] font-bold">›</span>
+                        <span className="text-[#8F6832] font-bold">›</span>
                         <span>{del}</span>
                       </li>
                     ))}
@@ -177,7 +177,7 @@ export default function ServicesPage() {
                 <div className="pt-2 flex flex-wrap gap-3">
                   <button
                     onClick={() => openEnquiry(srv.enquiryPrefill)}
-                    className="px-6 py-2.5 rounded-xl bg-[#27211C] text-[#D49B4B] hover:bg-[#181411] hover:text-[#FAF8F5] font-bold text-xs font-mono transition-colors shadow-md"
+                    className="px-6 py-2.5 rounded-xl bg-[#035B6B] text-[#DFB47A] hover:bg-[#024552] hover:text-[#FAF8F5] font-bold text-xs font-mono transition-colors shadow-md"
                   >
                     Enquire {srv.enquiryPrefill}
                   </button>
@@ -198,14 +198,14 @@ export default function ServicesPage() {
 
               {/* Full-Width Matched Wholesale Materials Used in This Service */}
               {srv.featuredMaterials && srv.featuredMaterials.length > 0 && (
-                <div className="lg:col-span-12 lg:order-3 pt-6 border-t border-[#D49B4B]/30 space-y-4">
+                <div className="lg:col-span-12 lg:order-3 pt-6 border-t border-[#035B6B]/12 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-mono font-bold text-[#27211C] uppercase tracking-wider">
+                    <span className="text-xs font-mono font-bold text-[#035B6B] uppercase tracking-wider">
                       WHOLESALE PRODUCTS &amp; MATERIALS USED IN {srv.title.toUpperCase()}:
                     </span>
                     <Link
                       href="/products"
-                      className="text-xs font-mono font-bold text-[#D49B4B] hover:underline"
+                      className="text-xs font-mono font-bold text-[#8F6832] hover:underline"
                     >
                       View All Specifications →
                     </Link>
@@ -215,7 +215,7 @@ export default function ServicesPage() {
                       <div
                         key={mIdx}
                         onClick={() => openEnquiry(`${srv.title} — ${mat.name}`)}
-                        className="rounded-2xl bg-[#FAF8F5] border border-[#D49B4B]/40 overflow-hidden flex flex-col justify-between group cursor-pointer hover:border-[#27211C] hover:shadow-md transition-all"
+                        className="rounded-2xl bg-[#FAF8F5] border border-[#035B6B]/15 overflow-hidden flex flex-col justify-between group cursor-pointer hover:border-[#035B6B] hover:shadow-md transition-all"
                       >
                         <div className="relative aspect-[4/3] w-full bg-white overflow-hidden">
                           <Image
@@ -227,8 +227,8 @@ export default function ServicesPage() {
                           />
                           <PlydotcomWatermark variant="stamp" position="bottom-right" className="m-1" />
                         </div>
-                        <div className="p-2.5 text-center border-t border-[#D49B4B]/20">
-                          <h4 className="text-xs font-bold text-[#27211C] group-hover:text-[#181411] leading-snug">
+                        <div className="p-2.5 text-center border-t border-[#035B6B]/10">
+                          <h4 className="text-xs font-bold text-[#0B2B33] group-hover:text-[#035B6B] leading-snug">
                             {mat.name}
                           </h4>
                         </div>
@@ -243,25 +243,25 @@ export default function ServicesPage() {
 
         {/* Quick Help Desk Assistant Callout */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-          <div className="p-6 sm:p-8 rounded-2xl bg-[#F3EDE4] border border-[#1C1714]/12 text-[#1C1714] shadow-xs flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="p-6 sm:p-8 rounded-2xl bg-[#F5EFE6] border border-[#035B6B]/15 text-[#0B2B33] shadow-xs flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="space-y-2 max-w-xl">
               <div className="flex items-center gap-2">
-                <BotMessageSquare className="w-5 h-5 text-[#8C5E30]" />
-                <span className="text-xs font-mono font-bold text-[#8C5E30] tracking-wider">
+                <BotMessageSquare className="w-5 h-5 text-[#035B6B]" />
+                <span className="text-xs font-mono font-bold text-[#035B6B] tracking-wider">
                   PLYDOTCOM Help Desk
                 </span>
               </div>
-              <h3 className="text-lg font-bold text-[#1C1714]">
+              <h3 className="text-lg font-bold text-[#0B2B33]">
                 Need Quick Help with Materials, Services or Quotes?
               </h3>
-              <p className="text-xs sm:text-sm text-[#52483F] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#3D555C] leading-relaxed">
                 Open our PLYDOTCOM Assistant for instant product information, carpentry service details, Sus Gaon depot directions, or direct WhatsApp handoff.
               </p>
             </div>
             <button
               type="button"
               onClick={() => setActivePanel("chat")}
-              className="px-6 py-3 rounded-xl bg-[#1C1714] text-[#FAF8F5] font-semibold text-xs hover:bg-[#322923] transition-colors shrink-0 whitespace-nowrap"
+              className="px-6 py-3 rounded-xl bg-[#035B6B] text-[#FAF8F5] font-semibold text-xs hover:bg-[#024552] transition-colors shrink-0 whitespace-nowrap"
             >
               Open Assistant
             </button>

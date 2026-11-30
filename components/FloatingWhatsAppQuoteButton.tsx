@@ -19,7 +19,7 @@ export default function FloatingWhatsAppQuoteButton() {
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp for wholesale quotes"
         title="Chat on WhatsApp for wholesale quotes"
-        className="group inline-flex items-center justify-center gap-2.5 h-12 w-12 sm:w-auto sm:px-4 rounded-full bg-gradient-to-br from-[#25D366] to-[#128C7E] text-white border border-white/60 shadow-[0_10px_28px_rgba(18,140,126,0.38)] hover:shadow-[0_14px_32px_rgba(18,140,126,0.52)] hover:-translate-y-0.5 hover:scale-[1.03] active:scale-95 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D49B4B] focus-visible:ring-offset-2"
+        className="group inline-flex items-center justify-center gap-2.5 h-12 w-12 sm:w-auto sm:px-4 rounded-full bg-gradient-to-br from-[#25D366] to-[#128C7E] text-white border border-white/60 shadow-[0_10px_28px_rgba(18,140,126,0.38)] hover:shadow-[0_14px_32px_rgba(18,140,126,0.52)] hover:-translate-y-0.5 hover:scale-[1.03] active:scale-95 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DFB47A] focus-visible:ring-offset-2"
       >
         <MessageCircle className="w-5 h-5 fill-current shrink-0 transition-transform duration-200 group-hover:scale-110" />
         <span className="hidden sm:inline text-xs font-bold tracking-wide whitespace-nowrap">

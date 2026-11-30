@@ -28,7 +28,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#181411",
+  themeColor: "#035B6B",
 };
 
 export const metadata: Metadata = {
@@ -258,7 +258,7 @@ export default function RootLayout({
       lang="en"
       className={`${playfair.variable} ${jakarta.variable} ${jetbrains.variable} scroll-smooth`}
     >
-      <body className="font-sans antialiased bg-[#FAF8F5] text-[#181411]" suppressHydrationWarning>
+      <body className="font-sans antialiased bg-[#FAF8F5] text-[#0B2B33]" suppressHydrationWarning>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

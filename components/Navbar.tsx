@@ -107,26 +107,26 @@ export default function Navbar({
   ];
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-[#1E1915]/95 backdrop-blur-md border-b border-[#D49B4B]/25 shadow-md transition-all">
+    <header className="sticky top-0 z-40 w-full bg-[#035B6B]/95 backdrop-blur-md border-b border-[#DFB47A]/30 shadow-md transition-all">
       {/* Top Trade Announcement Bar */}
-      <div className="bg-[#14110E] border-b border-[#D49B4B]/20 px-4 py-1.5 text-xs text-[#D8CEC2] hidden md:flex items-center justify-between gap-4">
+      <div className="bg-[#024552] border-b border-[#DFB47A]/20 px-4 py-1.5 text-xs text-[#DCE8EA] hidden md:flex items-center justify-between gap-4">
         <div className="flex items-center gap-3 min-w-0">
-          <span className="font-mono text-[#E6C38E] font-semibold truncate">📍 Sus-Pashan Road, Sus Gaon, Pune</span>
-          <span className="text-[#D49B4B]/45 hidden lg:inline">|</span>
-          <span className="text-[#CFC5B9] hidden lg:inline truncate">Authorised Distributor: CenturyPly • ArchidPly • Greenply • Royale Touche • Recold Ply</span>
+          <span className="font-mono text-[#DFB47A] font-semibold truncate">📍 Sus-Pashan Road, Sus Gaon, Pune</span>
+          <span className="text-[#DFB47A]/45 hidden lg:inline">|</span>
+          <span className="text-[#DCE8EA] hidden lg:inline truncate">Authorised Distributor: CenturyPly • ArchidPly • Greenply • Royale Touche • Recold Ply</span>
         </div>
         <div className="flex items-center gap-3 shrink-0">
           <a
             href={BUSINESS.phones.primary.link}
-            className="flex items-center gap-1.5 text-[#FAF8F5] hover:text-[#E6C38E] transition-colors font-mono font-semibold"
+            className="flex items-center gap-1.5 text-white hover:text-[#DFB47A] transition-colors font-mono font-semibold"
           >
-            <Phone className="w-3.5 h-3.5 text-[#D49B4B]" />
+            <Phone className="w-3.5 h-3.5 text-[#DFB47A]" />
             <span>{BUSINESS.phones.primary.display}</span>
           </a>
-          <span className="text-[#D49B4B]/45">|</span>
+          <span className="text-[#DFB47A]/45">|</span>
           <a
             href={BUSINESS.phones.alternative.link}
-            className="text-[#CFC5B9] hover:text-[#FAF8F5] transition-colors font-mono"
+            className="text-[#DCE8EA] hover:text-white transition-colors font-mono"
           >
             {BUSINESS.phones.alternative.display}
           </a>
@@ -136,7 +136,7 @@ export default function Navbar({
       {/* Main Navbar */}
       <nav className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-2" aria-label="Main Navigation">
         {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-3 py-1.5 group focus:outline-none focus:ring-2 focus:ring-[#D49B4B] rounded-lg shrink-0">
+        <Link href="/" className="flex items-center gap-3 py-1.5 group focus:outline-none focus:ring-2 focus:ring-[#DFB47A] rounded-lg shrink-0">
           <div className="relative w-36 sm:w-48 lg:w-52 h-11 sm:h-14">
             <Image
               src="/assets/aistudio/file_00000000f38c82118b091ee25a335375_a48a552e.png"
@@ -166,13 +166,13 @@ export default function Navbar({
                   <div
                     className={`flex items-center rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
                       isActive || productsDropdownOpen
-                        ? "text-[#E6C38E] bg-[#2D251E] font-semibold"
-                        : "text-[#ECE5DC] hover:text-[#E6C38E] hover:bg-white/5"
+                        ? "text-[#DFB47A] bg-[#024552] font-semibold"
+                        : "text-[#F2F7F8] hover:text-[#DFB47A] hover:bg-white/10"
                     }`}
                   >
                     <Link
                       href={link.href}
-                      className="pl-3 pr-1 py-2 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D49B4B] rounded-l-lg"
+                      className="pl-3 pr-1 py-2 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DFB47A] rounded-l-lg"
                     >
                       {link.label}
                     </Link>
@@ -185,7 +185,7 @@ export default function Navbar({
                       }
                       aria-label="Toggle Product Categories"
                       aria-expanded={productsDropdownOpen}
-                      className="pr-2.5 pl-1 py-2 rounded-r-lg text-[#D49B4B] hover:text-[#FAF8F5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D49B4B]"
+                      className="pr-2.5 pl-1 py-2 rounded-r-lg text-[#DFB47A] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DFB47A]"
                     >
                       <ChevronDown
                         className={`w-3.5 h-3.5 transition-transform duration-200 ${
@@ -195,19 +195,19 @@ export default function Navbar({
                     </button>
                   </div>
 
-                  {/* Zero-gap hover bridge + Dark Dropdown Menu */}
+                  {/* Zero-gap hover bridge + Deep Teal Dropdown Menu */}
                   {productsDropdownOpen && (
                     <div
                       onMouseEnter={openProductsDropdown}
                       onMouseLeave={scheduleCloseProductsDropdown}
                       className="absolute top-full left-0 pt-2 w-80 z-50"
                     >
-                      <div className="bg-[#1E1915] border border-[#D49B4B]/35 rounded-2xl shadow-2xl p-2.5 animate-in fade-in slide-in-from-top-1 duration-150">
-                        <div className="px-3 py-1.5 border-b border-[#D49B4B]/20 mb-1.5 flex items-center justify-between">
-                          <span className="text-[11px] font-mono font-bold tracking-widest text-[#E6C38E] uppercase">
+                      <div className="bg-[#024552] border border-[#DFB47A]/35 rounded-2xl shadow-2xl p-2.5 animate-in fade-in slide-in-from-top-1 duration-150">
+                        <div className="px-3 py-1.5 border-b border-[#DFB47A]/20 mb-1.5 flex items-center justify-between">
+                          <span className="text-[11px] font-mono font-bold tracking-widest text-[#DFB47A] uppercase">
                             Product Categories
                           </span>
-                          <span className="text-[10px] font-mono text-[#B8ACA0]">
+                          <span className="text-[10px] font-mono text-[#BFD4D8]">
                             {PRODUCT_CATEGORIES.length} Lines
                           </span>
                         </div>
@@ -217,18 +217,18 @@ export default function Navbar({
                               key={cat.id}
                               href={`/products?category=${cat.slug}`}
                               onClick={() => setProductsDropdownOpen(false)}
-                              className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-medium text-[#F5EFE6] bg-[#27211C] hover:bg-[#332B24] hover:text-[#E6C38E] border border-transparent hover:border-[#D49B4B]/35 transition-all group/cat"
+                              className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-medium text-[#F2F7F8] bg-[#035B6B]/75 hover:bg-[#056D80] hover:text-[#DFB47A] border border-transparent hover:border-[#DFB47A]/35 transition-all group/cat"
                             >
                               <span className="truncate">{cat.name}</span>
-                              <ChevronRight className="w-3.5 h-3.5 text-[#D49B4B] group-hover/cat:text-[#E6C38E] group-hover/cat:translate-x-0.5 transition-all shrink-0" />
+                              <ChevronRight className="w-3.5 h-3.5 text-[#DFB47A] group-hover/cat:text-[#EAD0A8] group-hover/cat:translate-x-0.5 transition-all shrink-0" />
                             </Link>
                           ))}
                         </div>
-                        <div className="mt-2 pt-2 border-t border-[#D49B4B]/20">
+                        <div className="mt-2 pt-2 border-t border-[#DFB47A]/20">
                           <Link
                             href="/products"
                             onClick={() => setProductsDropdownOpen(false)}
-                            className="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#D49B4B] hover:bg-[#E6C38E] text-[#181411] text-xs font-mono font-bold transition-colors"
+                            className="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#DFB47A] hover:bg-[#EAD0A8] text-[#023842] text-xs font-mono font-bold transition-colors"
                           >
                             <span>View Full Catalog</span>
                             <ChevronRight className="w-3.5 h-3.5" />
@@ -247,8 +247,8 @@ export default function Navbar({
                 href={link.href}
                 className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
                   isActive
-                    ? "text-[#E6C38E] bg-[#2D251E] font-semibold"
-                    : "text-[#ECE5DC] hover:text-[#E6C38E] hover:bg-white/5"
+                    ? "text-[#DFB47A] bg-[#024552] font-semibold"
+                    : "text-[#F2F7F8] hover:text-[#DFB47A] hover:bg-white/10"
                 }`}
               >
                 {link.label}
@@ -263,15 +263,15 @@ export default function Navbar({
           <div className="relative">
             <button
               onClick={() => setLangMenuOpen(!langMenuOpen)}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-mono text-[#F5EFE6] hover:bg-white/10 border border-[#D49B4B]/35 transition-colors"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-mono text-[#F2F7F8] hover:bg-white/10 border border-[#DFB47A]/35 transition-colors"
               aria-label="Change Language"
             >
-              <Globe className="w-3.5 h-3.5 text-[#D49B4B]" />
+              <Globe className="w-3.5 h-3.5 text-[#DFB47A]" />
               <span>{localeLabels[currentLocale]}</span>
-              <ChevronDown className="w-3 h-3 opacity-70" />
+              <ChevronDown className="w-3 h-3 opacity-75" />
             </button>
             {langMenuOpen && (
-              <div className="absolute right-0 mt-1 w-28 bg-[#1E1915] border border-[#D49B4B]/35 rounded-lg shadow-2xl p-1 z-50">
+              <div className="absolute right-0 mt-1 w-28 bg-[#024552] border border-[#DFB47A]/35 rounded-lg shadow-2xl p-1 z-50">
                 {(["en", "hi", "mr"] as Locale[]).map((loc) => (
                   <button
                     key={loc}
@@ -281,8 +281,8 @@ export default function Navbar({
                     }}
                     className={`w-full text-left px-2.5 py-1.5 rounded text-xs font-medium transition-colors ${
                       currentLocale === loc
-                        ? "bg-[#D49B4B] text-[#181411] font-bold"
-                        : "text-[#ECE5DC] hover:bg-[#2D251E] hover:text-[#E6C38E]"
+                        ? "bg-[#DFB47A] text-[#023842] font-bold"
+                        : "text-[#F2F7F8] hover:bg-[#035B6B] hover:text-[#DFB47A]"
                     }`}
                   >
                     {localeLabels[loc]}
@@ -295,7 +295,7 @@ export default function Navbar({
           {/* Quick Quote Button */}
           <button
             onClick={onOpenQuickEnquiry}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#D49B4B] text-[#181411] text-sm font-bold tracking-wide hover:bg-[#E6C38E] transition-all shadow-sm active:scale-95 whitespace-nowrap"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#DFB47A] text-[#023842] text-sm font-bold tracking-wide hover:bg-[#EAD0A8] transition-all shadow-sm active:scale-95 whitespace-nowrap"
           >
             <MessageSquareQuote className="w-4 h-4" />
             <span>{t.nav.getQuote}</span>
@@ -308,7 +308,7 @@ export default function Navbar({
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={mobileMenuOpen ? "Close Menu" : "Open Menu"}
             aria-expanded={mobileMenuOpen}
-            className="p-2.5 rounded-lg bg-[#27211C] text-[#FAF8F5] border border-[#D49B4B]/35 hover:bg-[#332B24] transition-colors"
+            className="p-2.5 rounded-lg bg-[#024552] text-white border border-[#DFB47A]/40 hover:bg-[#056D80] transition-colors"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -316,25 +316,25 @@ export default function Navbar({
       </nav>
 
       {/* Tape-Measure Progress Bar Motif */}
-      <div className="relative w-full h-1 bg-[#2A231D] overflow-hidden" role="progressbar" aria-valuenow={Math.round(scrollProgress)} aria-valuemin={0} aria-valuemax={100}>
+      <div className="relative w-full h-1 bg-[#023842] overflow-hidden" role="progressbar" aria-valuenow={Math.round(scrollProgress)} aria-valuemin={0} aria-valuemax={100}>
         <div
-          className="h-full bg-gradient-to-r from-[#B88644] via-[#D49B4B] to-[#E6C38E] transition-all duration-100 ease-out"
+          className="h-full bg-gradient-to-r from-[#C49658] via-[#DFB47A] to-[#EAD0A8] transition-all duration-100 ease-out"
           style={{ width: `${scrollProgress}%` }}
         />
       </div>
 
-      {/* Dark Mobile Drawer */}
+      {/* Deep Teal Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden max-h-[calc(100dvh-4.5rem)] overflow-y-auto bg-[#1A1512] border-b border-[#D49B4B]/30 px-4 pt-4 pb-6 space-y-3 animate-in fade-in duration-200 shadow-2xl">
-          <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#D49B4B]/20">
-            <span className="text-xs font-mono text-[#E6C38E] font-semibold">Language:</span>
+        <div className="lg:hidden max-h-[calc(100dvh-4.5rem)] overflow-y-auto bg-[#024552] border-b border-[#DFB47A]/30 px-4 pt-4 pb-6 space-y-3 animate-in fade-in duration-200 shadow-2xl">
+          <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#DFB47A]/20">
+            <span className="text-xs font-mono text-[#DFB47A] font-semibold">Language:</span>
             <div className="flex items-center gap-1.5">
               {(["en", "hi", "mr"] as Locale[]).map((loc) => (
                 <button
                   key={loc}
                   onClick={() => onLocaleChange?.(loc)}
                   className={`px-2.5 py-1 rounded text-xs font-mono font-medium transition-colors ${
-                    currentLocale === loc ? "bg-[#D49B4B] text-[#181411] font-bold" : "text-[#ECE5DC] bg-[#27211C] hover:bg-[#332B24]"
+                    currentLocale === loc ? "bg-[#DFB47A] text-[#023842] font-bold" : "text-[#F2F7F8] bg-[#035B6B] hover:bg-[#056D80]"
                   }`}
                 >
                   {localeLabels[loc]}
@@ -354,8 +354,8 @@ export default function Navbar({
                         onClick={() => setMobileMenuOpen(false)}
                         className={`flex-1 block px-3 py-2.5 rounded-lg text-base font-medium ${
                           pathname.startsWith(link.href)
-                            ? "bg-[#2D251E] text-[#E6C38E] font-semibold"
-                            : "text-[#ECE5DC] hover:bg-white/5"
+                            ? "bg-[#035B6B] text-[#DFB47A] font-semibold"
+                            : "text-[#F2F7F8] hover:bg-white/10"
                         }`}
                       >
                         {link.label}
@@ -365,7 +365,7 @@ export default function Navbar({
                         onClick={() => setMobileCategoriesOpen(!mobileCategoriesOpen)}
                         aria-label="Toggle Mobile Product Categories"
                         aria-expanded={mobileCategoriesOpen}
-                        className="p-2.5 rounded-lg bg-[#27211C] border border-[#D49B4B]/30 text-[#E6C38E]"
+                        className="p-2.5 rounded-lg bg-[#035B6B] border border-[#DFB47A]/35 text-[#DFB47A]"
                       >
                         <ChevronDown
                           className={`w-4 h-4 transition-transform duration-200 ${
@@ -376,13 +376,13 @@ export default function Navbar({
                     </div>
 
                     {mobileCategoriesOpen && (
-                      <div className="mt-1 ml-3 pl-3 border-l border-[#D49B4B]/40 space-y-1 py-1">
+                      <div className="mt-1 ml-3 pl-3 border-l border-[#DFB47A]/40 space-y-1 py-1">
                         {PRODUCT_CATEGORIES.map((cat) => (
                           <Link
                             key={cat.id}
                             href={`/products?category=${cat.slug}`}
                             onClick={() => setMobileMenuOpen(false)}
-                            className="block px-3 py-2 rounded-lg text-xs font-medium text-[#D8CEC2] hover:bg-[#2D251E] hover:text-[#E6C38E]"
+                            className="block px-3 py-2 rounded-lg text-xs font-medium text-[#DCE8EA] hover:bg-[#035B6B] hover:text-[#DFB47A]"
                           >
                             {cat.name}
                           </Link>
@@ -399,7 +399,7 @@ export default function Navbar({
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
                   className={`block px-3 py-2.5 rounded-lg text-base font-medium ${
-                    pathname === link.href ? "bg-[#2D251E] text-[#E6C38E] font-semibold" : "text-[#ECE5DC] hover:bg-white/5"
+                    pathname === link.href ? "bg-[#035B6B] text-[#DFB47A] font-semibold" : "text-[#F2F7F8] hover:bg-white/10"
                   }`}
                 >
                   {link.label}
@@ -414,14 +414,14 @@ export default function Navbar({
                 setMobileMenuOpen(false);
                 onOpenQuickEnquiry?.();
               }}
-              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[#D49B4B] hover:bg-[#E6C38E] text-[#181411] font-bold text-base shadow-sm transition-colors"
+              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[#DFB47A] hover:bg-[#EAD0A8] text-[#023842] font-bold text-base shadow-sm transition-colors"
             >
               <MessageSquareQuote className="w-5 h-5" />
               <span>{t.nav.getQuote}</span>
             </button>
           </div>
 
-          <div className="pt-2 text-center text-xs font-mono text-[#B8ACA0]">
+          <div className="pt-2 text-center text-xs font-mono text-[#BFD4D8]">
             Call: {BUSINESS.phones.primary.display} • {BUSINESS.phones.alternative.display}
           </div>
         </div>

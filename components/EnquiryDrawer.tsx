@@ -59,27 +59,27 @@ export default function EnquiryDrawer({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-xs animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex justify-end bg-[#022930]/50 backdrop-blur-xs animate-in fade-in duration-200"
     >
-      <div className="w-full max-w-[min(28rem,100vw)] h-[100dvh] bg-white border-l border-[#D49B4B]/40 shadow-2xl flex flex-col pb-[env(safe-area-inset-bottom)]">
+      <div className="w-full max-w-[min(28rem,100vw)] h-[100dvh] bg-white border-l border-[#035B6B]/20 shadow-2xl flex flex-col pb-[env(safe-area-inset-bottom)]">
         {/* Header */}
-        <div className="p-4 bg-[#F4EEE5] border-b border-[#D49B4B]/30 flex items-center justify-between">
+        <div className="p-4 bg-[#035B6B] border-b border-[#DFB47A]/25 flex items-center justify-between text-white">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#D49B4B]/20 border border-[#D49B4B]/40 flex items-center justify-center text-[#8C5E30]">
+            <div className="w-8 h-8 rounded-lg bg-[#024552] border border-[#DFB47A]/40 flex items-center justify-center text-[#DFB47A]">
               <PackagePlus className="w-4 h-4" />
             </div>
             <div>
-              <h2 id="enquiry-drawer-title" className="text-sm font-bold text-[#27211C]">
+              <h2 id="enquiry-drawer-title" className="text-sm font-bold text-white">
                 Product Enquiry List ({items.length})
               </h2>
-              <p className="text-[11px] text-[#8C5E30]">Consolidated quote request tool</p>
+              <p className="text-[11px] text-[#DFB47A]">Consolidated quote request tool</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close enquiry list"
-            className="p-1.5 rounded-lg text-[#27211C]/70 hover:text-[#27211C] hover:bg-[#EFE6D8] transition-colors"
+            className="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -88,16 +88,16 @@ export default function EnquiryDrawer({
         {/* Content list */}
         <div className="flex-1 p-4 overflow-y-auto space-y-2.5 bg-[#FAF8F5]">
           {items.length === 0 ? (
-            <div className="text-center py-12 text-gray-600 space-y-3">
-              <PackagePlus className="w-10 h-10 mx-auto text-[#D49B4B]" />
-              <p className="text-sm text-[#27211C] font-semibold">Your enquiry list is empty</p>
-              <p className="text-xs text-gray-600 max-w-xs mx-auto leading-relaxed">
+            <div className="text-center py-12 text-[#4A6269] space-y-3">
+              <PackagePlus className="w-10 h-10 mx-auto text-[#035B6B]" />
+              <p className="text-sm text-[#0B2B33] font-semibold">Your enquiry list is empty</p>
+              <p className="text-xs text-[#4A6269] max-w-xs mx-auto leading-relaxed">
                 Click &ldquo;+ Add to Enquiry List&rdquo; on any plywood, laminate, hardware or door product to request a combined quote.
               </p>
               <Link
                 href="/products"
                 onClick={onClose}
-                className="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-[#D49B4B] hover:bg-[#E6C38E] text-[#27211C] font-bold text-xs shadow-xs transition-colors"
+                className="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-[#035B6B] hover:bg-[#024552] text-[#DFB47A] hover:text-white font-bold text-xs shadow-xs transition-colors"
               >
                 Browse Products Catalog
               </Link>
@@ -106,10 +106,10 @@ export default function EnquiryDrawer({
             items.map((item, idx) => (
               <div
                 key={idx}
-                className="p-3 rounded-xl bg-white border border-[#D49B4B]/30 shadow-xs flex items-center justify-between gap-3"
+                className="p-3 rounded-xl bg-white border border-[#035B6B]/18 shadow-xs flex items-center justify-between gap-3"
               >
-                <div className="flex items-center gap-2 text-xs text-[#27211C]">
-                  <span className="font-mono text-[#8C5E30] font-bold">{idx + 1}.</span>
+                <div className="flex items-center gap-2 text-xs text-[#0B2B33]">
+                  <span className="font-mono text-[#8F6832] font-bold">{idx + 1}.</span>
                   <span className="font-medium leading-snug">{item}</span>
                 </div>
                 <button
@@ -127,8 +127,8 @@ export default function EnquiryDrawer({
 
         {/* Footer Actions */}
         {items.length > 0 && (
-          <div className="p-4 bg-[#F4EEE5] border-t border-[#D49B4B]/30 space-y-2.5">
-            <div className="flex items-center justify-between text-xs text-[#27211C] font-mono">
+          <div className="p-4 bg-[#F5EFE6] border-t border-[#035B6B]/15 space-y-2.5">
+            <div className="flex items-center justify-between text-xs text-[#0B2B33] font-mono">
               <span>{items.length} items ready for quotation</span>
               <button
                 type="button"
@@ -152,7 +152,7 @@ export default function EnquiryDrawer({
               <button
                 type="button"
                 onClick={handleEmailSend}
-                className="flex-1 py-2 rounded-xl bg-white hover:bg-[#EFE6D8] text-[#27211C] border border-[#D49B4B]/40 text-xs font-mono font-semibold transition-colors"
+                className="flex-1 py-2 rounded-xl bg-white hover:bg-[#F2EAE0] text-[#035B6B] border border-[#035B6B]/25 text-xs font-mono font-semibold transition-colors"
               >
                 Send via Email
               </button>
@@ -162,7 +162,7 @@ export default function EnquiryDrawer({
                   onClose();
                   onOpenQuickEnquiry();
                 }}
-                className="flex-1 py-2 rounded-xl bg-[#D49B4B] hover:bg-[#E6C38E] text-[#27211C] font-bold text-xs transition-colors"
+                className="flex-1 py-2 rounded-xl bg-[#DFB47A] hover:bg-[#EAD0A8] text-[#023842] font-bold text-xs transition-colors"
               >
                 Fill Contact Form
               </button>
